@@ -355,6 +355,73 @@ export const features = {
   ],
 }
 
+export const recentWork = {
+  id: 'work',
+  eyebrow: 'Recent work',
+  heading: 'Rooms across Glasgow',
+  headingItalic: 'Glasgow',
+  sub: 'Drag the handle to compare preparation work against a finished interior, then browse six decorating examples from across the city.',
+  comparison: {
+    ariaLabel: 'Compare skim-coat wall preparation and finished interior decorating',
+    beforeLabel: 'Before · Prep',
+    afterLabel: 'After · Finish',
+    beforeAlt:
+      'Decorator skimming a Glasgow tenement wall with fresh plaster during surface preparation',
+    afterAlt:
+      'Freshly decorated Glasgow sandstone tenement bay-window room with finished walls, painted woodwork and canvas dust sheets',
+  },
+  items: [
+    {
+      number: '01',
+      title: 'Sitting room',
+      area: 'West End',
+      imageKey: 'marquee',
+      objectPosition: 'object-center',
+      imageAlt: 'Glasgow tenement bay-window sitting room freshly decorated with ornate cornicing',
+    },
+    {
+      number: '02',
+      title: 'Shopfront woodwork',
+      area: 'Shawlands',
+      imageKey: 'commercial',
+      objectPosition: 'object-center',
+      imageAlt: 'Decorator painting a deep burgundy timber shopfront on a Glasgow sandstone street',
+    },
+    {
+      number: '03',
+      title: 'Floor restoration',
+      area: 'Dennistoun',
+      imageKey: 'floor',
+      objectPosition: 'object-center',
+      imageAlt: 'Timber floorboards being sanded inside a bright Glasgow flat with tall sash windows',
+    },
+    {
+      number: '04',
+      title: 'Exterior door',
+      area: 'Hyndland',
+      imageKey: 'door',
+      objectPosition: 'object-center',
+      imageAlt: 'Freshly painted Glasgow sandstone tenement front door with wrought iron railings',
+    },
+    {
+      number: '05',
+      title: 'Wall skim & prep',
+      area: 'Bearsden',
+      imageKey: 'plaster',
+      objectPosition: 'object-center',
+      imageAlt: 'Plasterer skimming a tall bay-window wall before priming and painting',
+    },
+    {
+      number: '06',
+      title: 'Bay window shutters',
+      area: 'Partick',
+      imageKey: 'marquee',
+      objectPosition: 'object-right',
+      imageAlt: 'Painted timber window shutters and deep architrave around a Glasgow bay window',
+    },
+  ],
+}
+
 export const areas = {
   id: 'areas',
   eyebrow: 'Areas we cover',

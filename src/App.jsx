@@ -8,6 +8,7 @@ import AboutSection from './sections/AboutSection.jsx'
 import SpacesSection from './sections/SpacesSection.jsx'
 import ProcessSection from './sections/ProcessSection.jsx'
 import WhyChooseUs from './sections/WhyChooseUs.jsx'
+import RecentWorkSection from './sections/RecentWorkSection.jsx'
 import Pricing from './sections/Pricing.jsx'
 import Testimonials from './sections/Testimonials.jsx'
 import Faq from './sections/Faq.jsx'
@@ -32,6 +33,7 @@ export default function App() {
         <SpacesSection />
         <ProcessSection />
         <WhyChooseUs />
+        <RecentWorkSection />
         <Pricing />
         <Testimonials />
         <Faq />
