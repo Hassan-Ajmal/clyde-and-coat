@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — re-skin a client by changing values HERE only.
+  One accent color. Warm neutrals. No gradients.
+  Usage in JSX: bg-paper, text-ink, text-muted, bg-accent, border-line, font-display, rounded-card
+*/
+@theme {
+  --color-paper: #faf9f6;
+  --color-surface: #ffffff;
+  --color-ink: #1c1f23;
+  --color-muted: #5c6470;
+  --color-line: #e6e2d9;
+  --color-accent: #0f766e;
+  --color-accent-dark: #115e59;
+  --color-accent-soft: #e6f2f0;
+
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --radius-card: 1rem;
+  --radius-btn: 0.625rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+/* Consistent section rhythm — use the Section component, don't invent paddings */
+::selection {
+  background: var(--color-accent-soft);
+}

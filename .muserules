@@ -1,0 +1,11 @@
+# Follow AGENTS.md in the repo root — it is the source of truth.
+# Essentials, in case you cannot read it:
+
+- Stack: Vite + React (JavaScript only, no TypeScript) + Tailwind v4 + lucide-react. No new dependencies without need.
+- ALL text/business info lives in src/content.js. Edit there first; never hard-code copy, prices or phone numbers in components.
+- Design tokens (colors/fonts/radius) live in src/index.css @theme. One accent color. No gradients, no glassmorphism, no emoji icons.
+- Reuse src/components/ui/ (Button, Card, Section, Container, Icon) before creating anything new.
+- Sections live in src/sections/, stacked in src/App.jsx. One section per task; commit after each good section.
+- Never invent client facts, prices or reviews. Leave marked placeholders and list what's missing.
+- Clean design: generous whitespace via the Section component, left-aligned Fraunces headings, plain specific copy (no "elevate/seamless/unlock").
+- Verify mobile layout (375px) and run npm run build after structural changes.
