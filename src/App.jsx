@@ -7,6 +7,7 @@ import Features from './sections/Features.jsx'
 import BentoServices from './sections/BentoServices.jsx'
 import AboutSection from './sections/AboutSection.jsx'
 import SpacesSection from './sections/SpacesSection.jsx'
+import ProcessSection from './sections/ProcessSection.jsx'
 import Pricing from './sections/Pricing.jsx'
 import Testimonials from './sections/Testimonials.jsx'
 import Faq from './sections/Faq.jsx'
@@ -29,6 +30,7 @@ export default function App() {
         <BentoServices />
         <AboutSection />
         <SpacesSection />
+        <ProcessSection />
         <Features />
         <Pricing />
         <Testimonials />

@@ -277,22 +277,49 @@ export const services = {
 export const process = {
   id: 'process',
   eyebrow: 'How we work',
-  heading: 'Three steps, one tidy job',
+  heading: 'From colour to finish',
+  headingItalic: 'finish',
+  sub: 'Every project follows a calm, predictable sequence so you always know what happens next and when the space will be ready.',
+  ctaLabel: 'Get a free quote',
+  ctaHref: '#quote',
+  marqueeWord: 'CLYDE & COAT',
+  accordion: [
+    {
+      number: '01',
+      title: 'Colour consultation',
+      text: 'We talk through sheen levels, undertones and natural light in each room, and bring sample pots so you can test finishes on your own walls before committing.',
+    },
+    {
+      number: '02',
+      title: 'Surface preparation',
+      text: 'Cracks are raked and filled, woodwork is rubbed down, and bare patches are primed properly so finish coats go onto a sound, even base.',
+    },
+    {
+      number: '03',
+      title: 'Protecting your home',
+      text: 'Smaller items are moved aside, furniture is wrapped, and clean canvas dust sheets cover floors, stairs and fittings throughout the job.',
+    },
+    {
+      number: '04',
+      title: 'Final walkthrough',
+      text: 'Once the last coat dries, tools and sheets are cleared away, rooms are left tidy, and we walk through every surface together before signing off.',
+    },
+  ],
   items: [
     {
       number: '01',
       title: 'Choose your colours',
-      text: 'We talk through finishes and sheen levels and help you settle on a palette that suits the room and the light.',
+      text: 'Finishes and sample pots matched to your room and light.',
     },
     {
       number: '02',
       title: 'Prepare the surfaces',
-      text: 'Furniture is moved and covered, then walls, woodwork and floors are filled, sanded and primed.',
+      text: 'Furniture covered, surfaces filled, sanded and primed.',
     },
     {
       number: '03',
       title: 'Paint and finish',
-      text: 'Coats go on in the right order, we clean up after each day, and you get a final walkthrough before we leave.',
+      text: 'Even coats, daily tidy-up and a final walkthrough.',
     },
   ],
 }
