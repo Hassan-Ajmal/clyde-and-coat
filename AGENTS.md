@@ -86,3 +86,22 @@ and put each page's copy in `content.js`. Ask before adding routing.
 3. `index.html` — title + meta description.
 4. `public/` — swap in client photos; set `hero.image` in content.js.
 5. `npm run build`, check mobile, deploy.
+
+## Project: Clyde & Coat (fictional test site)
+- Fictional Glasgow painters & decorators. Test site, no real company.
+- Palette: canvas #F6F3EE, sand #E9E2D6, deep teal #123332,
+  ink #1C2424, muted #5E6462, hairline #D4CBBF,
+  copper #B86B43 (accent only, about 5% of screen),
+  copper-hover #9A5532. No pure black or white.
+- Fonts: Cormorant Garamond headlines with italic accent words,
+  Plus Jakarta Sans body.
+- All copy lives in src/content.js. Dummy phone 0141 000 0000
+  and dummy email hello@example.com stay marked dummy.
+- Never invent reviews, star ratings, years in business or prices.
+  Testimonials are labelled sample placeholders only.
+- JavaScript project: .jsx components, no TypeScript files.
+- Images imported in code, never '/src/assets/...' string paths.
+  Placeholder panels keep explicit aspect-ratio classes.
+- One section per task. After any change run npm run build
+  and report the result.
+- Never read or commit .env files. Never git push.
