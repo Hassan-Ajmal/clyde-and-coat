@@ -168,6 +168,50 @@ export const bentoServices = {
   ],
 }
 
+export const spaces = {
+  id: 'spaces',
+  readMoreLabel: 'Read more',
+  readLessLabel: 'Read less',
+  rows: [
+    {
+      id: 'interiors',
+      eyebrow: 'Interiors',
+      heading: 'Calm, lasting interiors',
+      headingItalic: 'interiors',
+      text: 'Walls, ceilings, woodwork and radiators prepped properly and finished in the colour you choose.',
+      moreText:
+        'From single bay-window rooms to full tenement flats, every surface is filled, sanded and primed before finish coats go on so sheen and tone stay even in changing light.',
+      imageAlt:
+        'Decorator sanding traditional timber floorboards inside a bright Glasgow tenement room with tall sash window and ornate cornicing',
+    },
+    {
+      id: 'exteriors',
+      eyebrow: 'Exteriors',
+      heading: 'Weather-ready exteriors',
+      headingItalic: 'exteriors',
+      text: 'Render, stonework, fascia, doors and window frames cleaned back and coated to stand up to Glasgow weather.',
+      moreText:
+        'We check timber and masonry joints first, repair loose areas, and apply breathable primer and weather-resistant finish coats suited to Scottish rain and wind.',
+      imageAlt:
+        'Freshly painted Glasgow sandstone tenement entrance door with black iron railings in overcast daylight',
+    },
+  ],
+  portals: [
+    {
+      eyebrow: 'Homes & flats',
+      title: 'Domestic Decorating',
+      text: 'Single rooms, bay-window lounges, full tenement flats and exteriors quoted in writing.',
+      href: '#quote',
+    },
+    {
+      eyebrow: 'Business spaces',
+      title: 'Commercial Decorating',
+      text: 'Offices, cafes and shopfronts painted around your opening hours with low-odour finishes.',
+      href: '#quote',
+    },
+  ],
+}
+
 export const featuredServices = {
   id: 'featured-services',
   eyebrow: 'What we do',

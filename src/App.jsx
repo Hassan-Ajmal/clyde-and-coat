@@ -6,6 +6,7 @@ import PhotoMarquee from './sections/PhotoMarquee.jsx'
 import Features from './sections/Features.jsx'
 import BentoServices from './sections/BentoServices.jsx'
 import AboutSection from './sections/AboutSection.jsx'
+import SpacesSection from './sections/SpacesSection.jsx'
 import Pricing from './sections/Pricing.jsx'
 import Testimonials from './sections/Testimonials.jsx'
 import Faq from './sections/Faq.jsx'
@@ -27,6 +28,7 @@ export default function App() {
         <PhotoMarquee />
         <BentoServices />
         <AboutSection />
+        <SpacesSection />
         <Features />
         <Pricing />
         <Testimonials />
