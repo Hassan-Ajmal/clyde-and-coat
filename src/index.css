@@ -29,6 +29,13 @@ html {
 
 body {
   @apply bg-paper text-ink font-sans antialiased;
+  padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-bottom: 0;
+  }
 }
 
 /* Consistent section rhythm — use the Section component, don't invent paddings */

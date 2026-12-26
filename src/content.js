@@ -25,10 +25,19 @@ export const business = {
 
 export const navLinks = [
   { label: 'Services', href: '#services' },
-  { label: 'Why us', href: '#why-us' },
-  { label: 'Reviews', href: '#reviews' },
+  { label: 'Work', href: '#work' },
+  { label: 'Areas', href: '#areas' },
   { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#quote' },
 ]
+
+export const quoteCta = { label: 'Get a free quote', href: '#quote' }
+
+export const mobileBar = {
+  call: 'Call',
+  email: 'Email',
+  quote: 'Quote',
+}
 
 export const hero = {
   eyebrow: 'Clyde & Coat · Glasgow',

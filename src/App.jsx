@@ -1,4 +1,5 @@
 import Navbar from './sections/Navbar.jsx'
+import MobileContactBar from './components/MobileContactBar.jsx'
 import Hero from './sections/Hero.jsx'
 import Features from './sections/Features.jsx'
 import Services from './sections/Services.jsx'
@@ -29,6 +30,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <MobileContactBar />
     </>
   )
 }
