@@ -42,14 +42,18 @@ export const mobileBar = {
 export const hero = {
   eyebrow: 'Clyde & Coat · Glasgow',
   heading: 'Trusted painters & decorators in Glasgow',
+  headingItalic: '& decorators',
   sub: 'From a single bay-window room to a full tenement flat or shopfront. Careful preparation, tidy dust sheets, and a written quote before any work begins.',
   trustLine: 'Written quotes · Full surface prep · Interior & exterior',
-  primaryCta: { label: 'Get a free quote', href: '#contact' },
-  secondaryCta: { label: 'See services', href: '#services' },
+  primaryCta: { label: 'Get a free quote', href: '#quote' },
+  secondaryCta: { label: 'Call', href: business.phoneHref },
   points: ['Written quotes', 'Full surface prep', 'Interior & exterior'],
   // Swap for a real client photo: put the file in /public and set e.g. '/hero.jpg'
   image: null,
-  imageAlt: 'Placeholder photo — Clyde & Coat painters at work in a Glasgow room (photo to be supplied)',
+  imageAlt: 'Glasgow sandstone tenement street, freshly painted deep teal front door, black iron railings, overcast Scottish light',
+  imagePlaceholder: {
+    label: 'Glasgow sandstone tenement street, freshly painted deep teal front door, black iron railings, overcast Scottish light',
+  },
 }
 
 export const about = {
