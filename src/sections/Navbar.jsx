@@ -19,7 +19,7 @@ export default function Navbar() {
   const [brandStart, brandEnd] = hasAmpersand ? business.name.split('&') : [business.name, '']
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-xs">
+    <header className="sticky top-0 z-50 border-b border-[#790B13]/12 bg-paper/95 backdrop-blur-xs">
       <Container className="flex h-[72px] items-center justify-between gap-4">
         <a
           href="#top"

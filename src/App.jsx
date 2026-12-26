@@ -10,8 +10,6 @@ import ProcessSection from './sections/ProcessSection.jsx'
 import WhyChooseUs from './sections/WhyChooseUs.jsx'
 import RecentWorkSection from './sections/RecentWorkSection.jsx'
 import AreasFaqSection from './sections/AreasFaqSection.jsx'
-import Pricing from './sections/Pricing.jsx'
-import Cta from './sections/Cta.jsx'
 import Contact from './sections/Contact.jsx'
 import Footer from './sections/Footer.jsx'
 
@@ -24,7 +22,7 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
         <PhotoMarquee />
         <BentoServices />
@@ -34,8 +32,6 @@ export default function App() {
         <WhyChooseUs />
         <RecentWorkSection />
         <AreasFaqSection />
-        <Pricing />
-        <Cta />
         <Contact />
       </main>
       <Footer />

@@ -129,7 +129,7 @@ export default function BentoServices() {
                 <p className="text-sm leading-relaxed text-[#790B13]/80">{card.text}</p>
                 <a
                   href={card.href}
-                  className="inline-flex min-h-10 w-fit items-center gap-2 rounded-full bg-[#790B13] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+                  className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#790B13] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
                 >
                   {bentoServices.readMoreLabel}
                   <Icon name="ArrowRight" className="h-3.5 w-3.5" />

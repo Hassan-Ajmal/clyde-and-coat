@@ -4,7 +4,7 @@ import Icon from './ui/Icon.jsx'
 export default function MobileContactBar() {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-teal pb-[env(safe-area-inset-bottom)] text-paper lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-paper/22 bg-deep pb-[env(safe-area-inset-bottom)] text-paper md:hidden"
       aria-label="Quick contact"
     >
       <div className="grid grid-cols-3 divide-x divide-paper/20">

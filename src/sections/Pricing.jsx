@@ -17,7 +17,7 @@ export default function Pricing() {
             <div className="flex items-center justify-between">
               <h3 className="font-semibold">{plan.name}</h3>
               {plan.featured && (
-                <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-white">
+                <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-paper">
                   Most popular
                 </span>
               )}

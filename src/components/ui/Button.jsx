@@ -3,9 +3,9 @@
   Renders an <a> when href is given, otherwise a <button>.
 */
 const styles = {
-  primary: 'bg-accent text-white hover:bg-accent-dark',
-  secondary: 'border border-line bg-surface text-ink hover:border-ink/30',
-  ghost: 'text-ink hover:text-accent',
+  primary: 'bg-accent text-paper hover:bg-accent-dark',
+  secondary: 'border border-line bg-surface text-ink hover:border-ink/35',
+  ghost: 'text-ink hover:text-accent-dark',
 }
 
 export default function Button({ href, variant = 'primary', className = '', children, ...props }) {

@@ -1,4 +1,4 @@
-import { business, hero } from '../content.js'
+import { hero } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import ImagePlaceholder from '../components/ImagePlaceholder.jsx'
@@ -12,7 +12,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative scroll-mt-20 overflow-x-clip border-b border-line bg-paper"
+      className="relative scroll-mt-24 overflow-x-clip border-b border-line bg-paper"
     >
       {/* Subtle organic plaster texture over warm canvas */}
       <div
@@ -21,50 +21,58 @@ export default function Hero() {
         style={{ backgroundImage: grainTexture }}
       />
 
-      {/* Warm sand architectural backing panel on desktop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[34%] border-l border-line bg-surface lg:block"
-      />
-
-      <Container className="relative z-10 py-14 sm:py-18 lg:py-20">
+      <Container className="relative z-10 py-20 md:py-28 lg:py-32">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-          {/* Left hero: warm off-white canvas, deep teal headline, copper accent */}
+          {/* Left hero: warm ivory cream canvas, deep burgundy headline */}
           <div className="animate-gentle-rise lg:col-span-7">
-            <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-accent uppercase">
-              <span aria-hidden="true" className="inline-block h-px w-8 bg-accent" />
-              {hero.eyebrow}
-            </p>
+            <p className="eyebrow mb-6">{hero.eyebrow}</p>
 
-            <h1 className="font-display text-[clamp(2.65rem,5.8vw,4.6rem)] leading-[1.03] font-semibold tracking-[-0.015em] text-balance text-ink">
+            <h1 className="heading-hero font-bold text-balance text-[#790B13]">
               {headingStart}
-              <span className="font-medium text-accent italic">{hero.headingItalic}</span>
+              <span className="heading-accent">{hero.headingItalic}</span>
               {headingEnd}
             </h1>
 
-            <span aria-hidden="true" className="mt-7 block h-px w-20 bg-line" />
+            <span aria-hidden="true" className="mt-8 block h-px w-20 bg-line" />
 
-            <p className="mt-6 max-w-xl text-base leading-[1.7] text-muted sm:text-[1.0625rem]">
+            <p className="mt-7 max-w-xl text-base leading-[1.65] text-muted sm:text-[1.0625rem]">
               {hero.sub}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
               <a
                 href={hero.primaryCta.href}
-                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-btn bg-accent px-6 py-3 text-sm font-semibold tracking-[0.01em] text-paper transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="group inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#790B13] py-1.5 pr-6 pl-1.5 text-sm font-semibold tracking-[0.01em] text-[#FFF0DC] transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
               >
-                {hero.primaryCta.label}
-                <Icon
-                  name="ArrowRight"
-                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45">
+                  <Icon name="ArrowUpRight" className="h-4 w-4" />
+                </span>
+                <span>{hero.primaryCta.label}</span>
               </a>
+
               <a
-                href={hero.secondaryCta.href}
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-btn border border-line bg-paper px-6 py-3 text-sm font-semibold tracking-[0.01em] text-ink transition-colors hover:border-ink/40 hover:bg-surface/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                href={hero.exploreCta.href}
+                className="group inline-flex min-h-12 w-fit items-center gap-3 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:text-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13]"
               >
-                <Icon name="Phone" className="h-4 w-4 text-accent" />
-                {hero.secondaryCta.label} {business.phone}
+                <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-line bg-surface">
+                  {hero.image && (
+                    <img
+                      src={hero.image}
+                      alt=""
+                      width="44"
+                      height="44"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:scale-110"
+                    />
+                  )}
+                </span>
+                <span className="inline-flex items-center gap-1 border-b border-transparent pb-0.5 transition-colors group-hover:border-[#790B13]">
+                  {hero.exploreCta.label}
+                  <Icon
+                    name="ArrowUpRight"
+                    className="h-4 w-4 text-[#790B13] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
               </a>
             </div>
 
@@ -72,7 +80,7 @@ export default function Hero() {
               {hero.points.map((point, index) => (
                 <li key={point} className="flex items-center gap-4">
                   {index > 0 && (
-                    <span aria-hidden="true" className="h-1 w-1 shrink-0 rounded-full bg-accent" />
+                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   )}
                   {point}
                 </li>
@@ -80,16 +88,16 @@ export default function Hero() {
             </ul>
           </div>
 
-          {/* Right hero: arched deep-teal door photo framed on warm sand */}
+          {/* Right hero: full-bleed rounded-[28px] photo framed on soft ivory blush */}
           <div className="animate-gentle-rise-delay lg:col-span-5">
-            <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[390px] lg:max-w-none">
-              {/* Offset brushed-copper hairline arch */}
+            <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[420px] lg:max-w-none">
+              {/* Offset burgundy hairline frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-t-full border border-accent/55 sm:translate-x-3.5 sm:translate-y-3.5"
+                className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[28px] border border-accent/35 sm:translate-x-3.5 sm:translate-y-3.5"
               />
 
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full border border-line bg-surface">
+              <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-surface">
                 {hero.image ? (
                   <img
                     src={hero.image}
@@ -99,13 +107,13 @@ export default function Hero() {
                     loading="eager"
                     fetchPriority="high"
                     decoding="async"
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
                   />
                 ) : (
                   <ImagePlaceholder
                     label={hero.imagePlaceholder.label}
                     aspectClass="aspect-[4/5]"
-                    shapeClass="rounded-t-full"
+                    shapeClass="rounded-[28px]"
                   />
                 )}
               </div>

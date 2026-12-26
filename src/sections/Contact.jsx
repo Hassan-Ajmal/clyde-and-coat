@@ -1,131 +1,320 @@
 import { useState } from 'react'
 import { business, contact } from '../content.js'
-import Section from '../components/ui/Section.jsx'
-import Button from '../components/ui/Button.jsx'
+import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
 
-const inputClasses =
-  'w-full rounded-btn border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted/70 focus:border-accent'
+const inputBase =
+  'h-12 w-full rounded-xl bg-[#FFF0DC] pl-11 pr-4 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/55 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70'
+
+const initialForm = {
+  name: '',
+  phone: '',
+  email: '',
+  area: '',
+  service: contact.services[0],
+  message: '',
+}
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
+  const [form, setForm] = useState(initialForm)
+  const [error, setError] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  function updateField(e) {
+    const { name, value } = e.target
+    setForm((prev) => ({ ...prev, [name]: value }))
+    if (error) setError('')
+  }
+
+  function buildSummary() {
+    return [
+      `Quote request — ${business.name}`,
+      `Name: ${form.name.trim()}`,
+      `Phone: ${form.phone.trim()}`,
+      `Email: ${form.email.trim() || 'Not provided'}`,
+      `Postcode / Area: ${form.area.trim() || 'Not provided'}`,
+      `Work needed: ${form.service}`,
+      `Details: ${form.message.trim() || 'Not provided'}`,
+    ].join('\n')
+  }
 
   function handleSubmit(e) {
-    if (!contact.formAction) {
-      // No backend wired yet — show confirmation locally.
-      e.preventDefault()
-      setSent(true)
+    e.preventDefault()
+
+    if (!form.name.trim() || !form.phone.trim()) {
+      setError('Please enter your name and phone number.')
+      return
+    }
+
+    const subject = encodeURIComponent(`Quote request — ${form.service} (${form.name.trim()})`)
+    const body = encodeURIComponent(buildSummary())
+    const mailtoHref = `mailto:${business.email}?subject=${subject}&body=${body}`
+
+    setError('')
+    setSubmitted(true)
+    setCopied(false)
+    window.location.href = mailtoHref
+  }
+
+  async function handleCopySummary() {
+    try {
+      await navigator.clipboard.writeText(buildSummary())
+      setCopied(true)
+    } catch {
+      setCopied(false)
     }
   }
 
   return (
-    <Section id={contact.id} eyebrow={contact.eyebrow} heading={contact.heading} sub={contact.sub} tone="surface">
-      <div className="grid gap-12 lg:grid-cols-5">
-        <div className="space-y-8 lg:col-span-2">
-          <div>
-            <h3 className="mb-3 flex items-center gap-2 font-semibold">
-              <Icon name="Phone" className="h-4 w-4 text-accent" /> Call us
-            </h3>
-            <a href={business.phoneHref} className="text-muted hover:text-ink">
-              {business.phone}
-            </a>
-          </div>
-          <div>
-            <h3 className="mb-3 flex items-center gap-2 font-semibold">
-              <Icon name="Mail" className="h-4 w-4 text-accent" /> Email
-            </h3>
-            <a href={`mailto:${business.email}`} className="text-muted hover:text-ink">
-              {business.email}
-            </a>
-          </div>
-          <div>
-            <h3 className="mb-3 flex items-center gap-2 font-semibold">
-              <Icon name="MapPin" className="h-4 w-4 text-accent" /> Visit
-            </h3>
-            <p className="text-muted">{business.address}</p>
-            <p className="mt-1 text-sm text-muted">{business.serviceArea}</p>
-          </div>
-          <div>
-            <h3 className="mb-3 flex items-center gap-2 font-semibold">
-              <Icon name="Clock" className="h-4 w-4 text-accent" /> Opening hours
-            </h3>
-            <ul className="space-y-1.5 text-muted">
-              {business.hours.map((row) => (
-                <li key={row.days} className="flex justify-between gap-6">
-                  <span>{row.days}</span>
-                  <span className="font-medium text-ink">{row.time}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+    <section
+      id={contact.id}
+      className="scroll-mt-24 bg-[#790B13] py-20 text-[#FFF0DC] md:py-28 lg:py-32"
+    >
+      <Container>
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left column */}
+          <div className="lg:col-span-5">
+            <h2 className="font-sans text-[clamp(2.5rem,5vw,4rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance text-[#FFF0DC]">
+              {contact.heading}
+            </h2>
 
-        <div className="lg:col-span-3">
-          {sent ? (
-            <div className="flex h-full flex-col items-start justify-center rounded-card border border-line bg-accent-soft/60 p-8">
-              <Icon name="Check" className="h-8 w-8 text-accent" />
-              <h3 className="mt-4 font-display text-2xl font-semibold">Thanks — request received.</h3>
-              <p className="mt-2 text-muted">
-                We usually reply within one business day. Need us sooner? Call {business.phone}.
+            {/* Tapered warm ivory SVG brush-stroke underline */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 260 18"
+              fill="none"
+              className="mt-5 h-4 w-56 sm:w-64"
+            >
+              <path
+                d="M2 10.5C58 4.2 152 2.4 257 6.8C258.5 6.9 258.4 9.3 256.8 9.6C188 12.8 96 14.2 4 15.2C1.2 15.2 0.2 10.7 2 10.5Z"
+                fill="#FFF0DC"
+              />
+            </svg>
+
+            <p className="mt-6 max-w-md text-base leading-[1.65] text-[#FFF0DC]/78">
+              {contact.sub}
+            </p>
+
+            <div className="mt-10 border-t border-[#FFF0DC]/22 pt-8">
+              <p className="text-xs font-semibold tracking-[0.18em] text-[#FFF0DC]/78 uppercase">
+                {contact.talkLabel}
+              </p>
+              <a
+                href={business.phoneHref}
+                className="group mt-4 inline-flex min-h-12 items-center gap-4 text-[#FFF0DC] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF0DC]"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/35 transition-colors group-hover:bg-[#FFF0DC] group-hover:text-[#790B13]">
+                  <Icon name="Phone" className="h-5 w-5" />
+                </span>
+                <span className="font-sans text-xl font-semibold tracking-[-0.01em] tabular-nums sm:text-2xl">
+                  {business.phone}
+                </span>
+              </a>
+              <p className="mt-2 text-xs text-[#FFF0DC]/60">
+                Dummy contact details for test site ({business.email})
               </p>
             </div>
-          ) : (
-            <form
-              action={contact.formAction || undefined}
-              method={contact.formAction ? 'POST' : undefined}
-              onSubmit={handleSubmit}
-              className="grid gap-4 sm:grid-cols-2"
-            >
-              <div>
-                <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
-                  Name
-                </label>
-                <input id="name" name="name" required placeholder="Your name" className={inputClasses} />
+          </div>
+
+          {/* Right column: solid warm ivory inputs */}
+          <div className="lg:col-span-7">
+            {submitted ? (
+              <div className="rounded-[24px] border border-[#FFF0DC]/22 bg-[#FFF0DC]/10 p-8 sm:p-10">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13]">
+                  <Icon name="Check" className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 font-display text-3xl font-semibold text-[#FFF0DC]">
+                  Draft email opened
+                </h3>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#FFF0DC]/78">
+                  Your mail app should open a pre-filled quote request to{' '}
+                  <span className="font-medium text-[#FFF0DC]">{business.email}</span> (dummy).
+                  If it did not open, copy the summary below.
+                </p>
+
+                <pre className="mt-5 overflow-x-auto rounded-xl bg-[#5B080E]/65 p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#FFF0DC]/90">
+                  {buildSummary()}
+                </pre>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FFF0DC] px-5 py-2.5 text-sm font-semibold text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+                  >
+                    <Icon name={copied ? 'Check' : 'Copy'} className="h-4 w-4" />
+                    {copied ? 'Summary copied' : 'Copy quote summary'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FFF0DC]/35 px-5 py-2.5 text-sm font-semibold text-[#FFF0DC] transition-colors hover:border-[#FFF0DC]/70"
+                  >
+                    Edit details
+                  </button>
+                </div>
               </div>
-              <div>
-                <label htmlFor="phone" className="mb-1.5 block text-sm font-medium">
-                  Phone
-                </label>
-                <input id="phone" name="phone" type="tel" required placeholder="Best number to reach you" className={inputClasses} />
-              </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
-                  Email
-                </label>
-                <input id="email" name="email" type="email" placeholder="you@example.com" className={inputClasses} />
-              </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="service" className="mb-1.5 block text-sm font-medium">
-                  What do you need?
-                </label>
-                <select id="service" name="service" className={inputClasses} defaultValue={contact.services[0]}>
-                  {contact.services.map((service) => (
-                    <option key={service}>{service}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
-                  Tell us about the job
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="4"
-                  placeholder="What needs doing, where, and any timing that matters…"
-                  className={inputClasses}
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <Button type="submit" className="w-full sm:w-auto">
-                  Send request
-                  <Icon name="ArrowRight" className="h-4 w-4" />
-                </Button>
-              </div>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="quote-name" className="sr-only">
+                    Full Name
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="User"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <input
+                      id="quote-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={updateField}
+                      placeholder="Full Name *"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="quote-phone" className="sr-only">
+                    Phone Number
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="Phone"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <input
+                      id="quote-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      value={form.phone}
+                      onChange={updateField}
+                      placeholder="Phone Number *"
+                      className={`${inputBase} tabular-nums`}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="quote-email" className="sr-only">
+                    Email
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="AtSign"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <input
+                      id="quote-email"
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={updateField}
+                      placeholder="Email Address"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="quote-area" className="sr-only">
+                    Postcode / Area
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="MapPin"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <input
+                      id="quote-area"
+                      name="area"
+                      type="text"
+                      value={form.area}
+                      onChange={updateField}
+                      placeholder="Postcode / Area (e.g. G12)"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="quote-service" className="sr-only">
+                    Work needed
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="Briefcase"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <select
+                      id="quote-service"
+                      name="service"
+                      value={form.service}
+                      onChange={updateField}
+                      className={`${inputBase} appearance-none pr-10`}
+                    >
+                      {contact.services.map((service) => (
+                        <option key={service} value={service}>
+                          {service}
+                        </option>
+                      ))}
+                    </select>
+                    <Icon
+                      name="ChevronDown"
+                      className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="quote-message" className="sr-only">
+                    Message
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="MessageSquare"
+                      className="pointer-events-none absolute top-4 left-3.5 h-4 w-4 text-[#790B13]/55"
+                    />
+                    <textarea
+                      id="quote-message"
+                      name="message"
+                      rows="4"
+                      value={form.message}
+                      onChange={updateField}
+                      placeholder="Tell us what needs doing, rooms or surfaces, and any timing that matters…"
+                      className="w-full rounded-xl bg-[#FFF0DC] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/55 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70"
+                    />
+                  </div>
+                </div>
+
+                {error && (
+                  <p role="alert" className="text-sm font-medium text-[#FFF0DC] sm:col-span-2">
+                    {error}
+                  </p>
+                )}
+
+                <div className="pt-2 sm:col-span-2">
+                  <button
+                    type="submit"
+                    className="group inline-flex min-h-14 w-full items-center justify-center gap-3.5 rounded-full bg-[#FFF0DC] py-2 pr-7 pl-2 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC] sm:w-auto"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#790B13] text-[#FFF0DC] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45">
+                      <Icon name="ArrowUpRight" className="h-4 w-4" />
+                    </span>
+                    Send quote request
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
-      </div>
-    </Section>
+      </Container>
+    </section>
   )
 }

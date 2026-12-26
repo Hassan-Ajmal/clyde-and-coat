@@ -7,19 +7,18 @@ import Container from './Container.jsx'
 */
 export default function Section({ id, eyebrow, heading, sub, tone, children }) {
   return (
-    <section id={id} className={`${tone === 'surface' ? 'bg-surface' : ''} scroll-mt-20 py-20 sm:py-24`}>
+    <section
+      id={id}
+      className={`${tone === 'surface' ? 'bg-surface' : ''} scroll-mt-24 py-20 md:py-28 lg:py-32`}
+    >
       <Container>
         {(eyebrow || heading) && (
-          <div className="mb-12 max-w-2xl">
-            {eyebrow && (
-              <p className="mb-3 text-sm font-semibold tracking-wide text-accent uppercase">{eyebrow}</p>
-            )}
+          <div className="mb-12 max-w-3xl">
+            {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
             {heading && (
-              <h2 className="font-display text-3xl leading-tight font-semibold text-balance sm:text-4xl">
-                {heading}
-              </h2>
+              <h2 className="heading-section font-semibold text-balance text-ink">{heading}</h2>
             )}
-            {sub && <p className="mt-4 leading-relaxed text-muted">{sub}</p>}
+            {sub && <p className="mt-5 max-w-2xl leading-relaxed text-muted">{sub}</p>}
           </div>
         )}
         {children}

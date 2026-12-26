@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
 /*
-  Design tokens — Clyde & Coat palette.
-  Canvas, sand, deep teal, ink, muted, hairline, copper accent.
-  Usage in JSX: bg-paper, bg-surface, text-ink, text-muted, bg-accent, border-line, font-display, rounded-card
+  Design tokens — Clyde & Coat strict two-color palette.
+  Deep Burgundy (#790B13) + Warm Ivory Cream (#FFF0DC).
+  Hover-only burgundy: #5B080E. All tints derived from opacity only.
+  Usage in JSX: bg-paper, bg-surface, bg-deep, text-ink, text-muted, bg-accent, border-line, font-display, rounded-card
 */
 @theme {
-  --color-paper: #f6f3ee; /* warm off-white canvas */
-  --color-surface: #e9e2d6; /* warm sand alt bands */
-  --color-teal: #123332; /* deep teal */
-  --color-ink: #123332; /* deep teal headline & primary ink */
-  --color-muted: #4e5655; /* muted slate body copy */
-  --color-line: #d4cbbf; /* soft sand hairline border */
-  --color-accent: #b86b43; /* brushed copper (~5%) */
-  --color-accent-dark: #9a5532; /* burnished copper hover */
-  --color-accent-soft: #f3e8de; /* copper tint on canvas */
+  --color-paper: #fff0dc; /* warm ivory cream canvas */
+  --color-surface: rgba(121, 11, 19, 0.05); /* soft blush-ivory alt band */
+  --color-deep: #790b13; /* deep burgundy dark bands */
+  --color-ink: #790b13; /* deep burgundy primary ink */
+  --color-muted: rgba(121, 11, 19, 0.72); /* muted burgundy body copy */
+  --color-line: rgba(121, 11, 19, 0.18); /* burgundy hairline border */
+  --color-accent: #790b13; /* primary accent on light bands */
+  --color-accent-dark: #5b080e; /* darker burgundy hover only */
+  --color-accent-soft: rgba(121, 11, 19, 0.08); /* soft burgundy tint */
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
 
   --radius-card: 1rem;
   --radius-btn: 0.625rem;
+}
+
+:root {
+  --bg: #fff0dc;
+  --surface: rgba(121, 11, 19, 0.05);
+  --deep: #790b13;
+  --ink: #790b13;
+  --muted: rgba(121, 11, 19, 0.72);
+  --line: rgba(121, 11, 19, 0.18);
+  --accent: #790b13;
+  --accent-hover: #5b080e;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -32,15 +45,85 @@ body {
   padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   body {
     padding-bottom: 0;
   }
 }
 
+/* Consistent editorial typography helpers */
+.heading-hero {
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 6.2vw, 5.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.heading-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: #790b13;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #790b13;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #790b13;
+}
+
+.eyebrow-light {
+  color: #fff0dc;
+}
+
+.eyebrow-light::before {
+  background-color: #fff0dc;
+}
+
+/* Floating corner arrow button (↗) */
+.corner-arrow {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #fff0dc;
+  color: #790b13;
+  transition: transform 300ms var(--ease-editorial);
+}
+
+.group:hover .corner-arrow,
+.group:focus-within .corner-arrow {
+  transform: rotate(45deg);
+}
+
 /* Consistent section rhythm — use the Section component, don't invent paddings */
 ::selection {
-  background: var(--color-accent-soft);
+  background: rgba(121, 11, 19, 0.16);
 }
 
 @keyframes gentle-rise {
@@ -55,16 +138,133 @@ body {
 }
 
 .animate-gentle-rise {
-  animation: gentle-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gentle-rise 0.65s var(--ease-editorial) both;
 }
 
 .animate-gentle-rise-delay {
-  animation: gentle-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: gentle-rise 0.75s var(--ease-editorial) 0.1s both;
+}
+
+/* ============================================================
+   Motion System — compositor-only (transform / opacity)
+   Reused across sections; disabled under prefers-reduced-motion.
+   ============================================================ */
+
+/* 1. Seamless horizontal marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll var(--marquee-duration, 28s) linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* 2. Fade-rise scroll reveal (toggled via IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 700ms var(--ease-editorial),
+    transform 700ms var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3. Card hover lift */
+.card-lift {
+  transition: transform 350ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.card-lift:hover,
+.card-lift:focus-within {
+  transform: translate3d(0, -3px, 0);
+}
+
+/* 4. Bento hover/focus drawer slide */
+.bento-drawer {
+  background-color: #fff0dc;
+  color: #790b13;
+  transform: translate3d(0, 100%, 0);
+  transition: transform 420ms var(--ease-editorial);
+}
+
+.group:hover .bento-drawer,
+.group:focus-within .bento-drawer {
+  transform: translate3d(0, 0, 0);
+}
+
+/* 5. Hairline / brush-stroke draw accent */
+.hairline-draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-editorial);
+}
+
+.is-visible .hairline-draw,
+.hairline-draw.is-visible {
+  transform: scaleX(1);
+}
+
+/* 6. Ghosted outline display text (reused in later marquee) */
+.text-outline-canvas {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-paper) 28%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hairline-draw {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .bento-drawer {
+    transform: none;
+    transition: none;
+  }
+
+  .card-lift:hover,
+  .card-lift:focus-within,
+  .group:hover .corner-arrow,
+  .group:focus-within .corner-arrow {
+    transform: none;
   }
 
   *,
