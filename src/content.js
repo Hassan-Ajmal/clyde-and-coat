@@ -326,28 +326,31 @@ export const process = {
 
 export const features = {
   id: 'why-us',
-  eyebrow: 'Why choose us',
-  heading: 'What you can expect from Clyde & Coat',
+  eyebrow: 'Why Clyde & Coat',
+  heading: 'What you can expect',
+  headingItalic: 'expect',
+  ctaLabel: 'Get in touch',
+  ctaHref: '#quote',
   items: [
     {
       icon: 'ReceiptText',
       title: 'A written quote',
-      text: 'You get a clear, itemised quote before any work begins, so you know the cost up front.',
+      text: 'Clear, itemised pricing agreed before any brush touches the wall.',
     },
     {
       icon: 'ShieldCheck',
       title: 'Care for your property',
-      text: 'Dust sheets, protected furniture and a tidy handover are part of every job.',
+      text: 'Furniture masked, floors protected, and rooms left tidy at the end of each day.',
     },
     {
       icon: 'Sparkles',
       title: 'Help choosing finishes',
-      text: 'We bring colour advice and sample pots so you can see a finish on your own walls.',
+      text: 'Practical advice on sheen levels, period colours, and durable primers for Glasgow homes.',
     },
     {
       icon: 'PaintRoller',
       title: 'More than painting',
-      text: 'Plastering, joinery and small repairs can be arranged alongside the decorating.',
+      text: 'Plastering, skimming, sash woodwork, and floor sanding handled by one team.',
     },
   ],
 }

@@ -3,11 +3,11 @@ import MobileContactBar from './components/MobileContactBar.jsx'
 import FloatingDock from './components/FloatingDock.jsx'
 import Hero from './sections/Hero.jsx'
 import PhotoMarquee from './sections/PhotoMarquee.jsx'
-import Features from './sections/Features.jsx'
 import BentoServices from './sections/BentoServices.jsx'
 import AboutSection from './sections/AboutSection.jsx'
 import SpacesSection from './sections/SpacesSection.jsx'
 import ProcessSection from './sections/ProcessSection.jsx'
+import WhyChooseUs from './sections/WhyChooseUs.jsx'
 import Pricing from './sections/Pricing.jsx'
 import Testimonials from './sections/Testimonials.jsx'
 import Faq from './sections/Faq.jsx'
@@ -31,7 +31,7 @@ export default function App() {
         <AboutSection />
         <SpacesSection />
         <ProcessSection />
-        <Features />
+        <WhyChooseUs />
         <Pricing />
         <Testimonials />
         <Faq />
