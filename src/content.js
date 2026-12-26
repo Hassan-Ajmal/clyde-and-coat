@@ -459,51 +459,57 @@ export const pricing = {
 */
 export const testimonials = {
   id: 'reviews',
-  eyebrow: 'Sample placeholders — not real reviews',
+  eyebrow: 'Sample feedback (placeholder)',
   heading: 'Sample testimonials (placeholder)',
   items: [
     {
-      quote: 'Sample placeholder quote — replace with a real client review.',
+      quote:
+        'Sample placeholder — thorough filling and sanding before any paint went on, and every room was left clean each evening.',
       name: 'Sample placeholder A',
-      detail: 'Client name, service and area to be supplied',
+      detail: 'Preparation & interior finish · Replace before launch',
     },
     {
-      quote: 'Sample placeholder quote — replace with a real client review.',
+      quote:
+        'Sample placeholder — the written quote laid out every surface clearly with no surprises when the work finished.',
       name: 'Sample placeholder B',
-      detail: 'Client name, service and area to be supplied',
+      detail: 'Written quote & clarity · Replace before launch',
     },
     {
-      quote: 'Sample placeholder quote — replace with a real client review.',
+      quote:
+        'Sample placeholder — dust sheets went down straight away and the woodwork finish looks crisp in both morning and evening light.',
       name: 'Sample placeholder C',
-      detail: 'Client name, service and area to be supplied',
+      detail: 'Tidy finish · Replace before launch',
     },
   ],
 }
 
 export const faq = {
   id: 'faq',
-  eyebrow: 'FAQ',
-  heading: 'Common questions',
+  eyebrow: 'Planning a project',
+  heading: 'Frequently asked questions',
+  headingItalic: 'questions',
+  imageAlt:
+    'Freshly decorated Glasgow sandstone tenement bay-window room with ornate cornicing, painted woodwork and protective canvas dust sheets',
   items: [
     {
-      q: 'Do you give free quotes?',
-      a: 'Yes — we visit the space, talk through the work and send a written quote with no obligation.',
+      q: 'Do you offer free written quotes?',
+      a: 'Yes. We visit the space, talk through the work and send an itemised written quote with no obligation before any work begins.',
     },
     {
-      q: 'Do you take on single rooms?',
-      a: 'Yes. One room is a normal job for us, from a bay-window bedroom to a small hallway.',
+      q: 'Can you paint just one room?',
+      a: 'Yes. Single rooms are a normal job for us, from a bay-window bedroom or sitting room to a hallway.',
     },
     {
-      q: 'How do you protect floors and furniture?',
-      a: 'We move smaller items, cover furniture and lay dust sheets over floors and stairs before starting.',
+      q: 'How do you protect furniture and floors?',
+      a: 'Smaller items are moved aside, furniture is covered, and clean dust sheets protect floors, stairs and fittings throughout.',
     },
     {
-      q: 'Do you work with business premises?',
-      a: 'Yes — offices, cafes and shopfronts, with timing planned around your opening hours where possible.',
+      q: 'Do you work in commercial premises?',
+      a: 'Yes. We decorate offices, cafes and shopfronts, planned around opening hours with low-odour finishes where needed.',
     },
     {
-      q: 'Can you handle plastering before painting?',
-      a: 'Yes. We can arrange plastering, filling and sanding first so the paint goes onto a sound surface.',
+      q: 'Do you plaster or repair walls before painting?',
+      a: 'Yes. Patching, skimming, filling and sanding can be handled first so the finish coat goes onto a sound, even surface.',
     },
   ],
 }

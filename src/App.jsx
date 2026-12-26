@@ -9,9 +9,8 @@ import SpacesSection from './sections/SpacesSection.jsx'
 import ProcessSection from './sections/ProcessSection.jsx'
 import WhyChooseUs from './sections/WhyChooseUs.jsx'
 import RecentWorkSection from './sections/RecentWorkSection.jsx'
+import AreasFaqSection from './sections/AreasFaqSection.jsx'
 import Pricing from './sections/Pricing.jsx'
-import Testimonials from './sections/Testimonials.jsx'
-import Faq from './sections/Faq.jsx'
 import Cta from './sections/Cta.jsx'
 import Contact from './sections/Contact.jsx'
 import Footer from './sections/Footer.jsx'
@@ -34,9 +33,8 @@ export default function App() {
         <ProcessSection />
         <WhyChooseUs />
         <RecentWorkSection />
+        <AreasFaqSection />
         <Pricing />
-        <Testimonials />
-        <Faq />
         <Cta />
         <Contact />
       </main>
