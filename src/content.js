@@ -1,3 +1,5 @@
+import heroImage from './assets/images/hero-glasgow-door.jpg'
+
 /*
   ============================================================
   EDIT THIS FILE FIRST — all Clyde & Coat copy lives here.
@@ -48,8 +50,8 @@ export const hero = {
   primaryCta: { label: 'Get a free quote', href: '#quote' },
   secondaryCta: { label: 'Call', href: business.phoneHref },
   points: ['Written quotes', 'Full surface prep', 'Interior & exterior'],
-  // Swap for a real client photo: put the file in /public and set e.g. '/hero.jpg'
-  image: null,
+  // Imported from src/assets/images so Vite bundles and hashes it safely
+  image: heroImage,
   imageAlt: 'Glasgow sandstone tenement street, freshly painted deep teal front door, black iron railings, overcast Scottish light',
   imagePlaceholder: {
     label: 'Glasgow sandstone tenement street, freshly painted deep teal front door, black iron railings, overcast Scottish light',
