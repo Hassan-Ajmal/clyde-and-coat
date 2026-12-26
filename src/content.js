@@ -1,4 +1,5 @@
 import heroImage from './assets/images/hero-glasgow-door.jpg'
+import marqueeImage from './assets/images/marquee-decorating.jpg'
 
 /*
   ============================================================
@@ -49,6 +50,7 @@ export const hero = {
   trustLine: 'Written quotes · Full surface prep · Interior & exterior',
   primaryCta: { label: 'Get a free quote', href: '#quote' },
   secondaryCta: { label: 'Call', href: business.phoneHref },
+  exploreCta: { label: 'Explore our recent work', href: '#work' },
   points: ['Written quotes', 'Full surface prep', 'Interior & exterior'],
   // Imported from src/assets/images so Vite bundles and hashes it safely
   image: heroImage,
@@ -58,11 +60,112 @@ export const hero = {
   },
 }
 
+export const photoMarquee = {
+  label: 'Decorating services',
+  image: marqueeImage,
+  imageAlt:
+    'Freshly decorated Glasgow sandstone tenement bay-window room with deep teal woodwork, warm sand walls, ornate cornicing, canvas dust sheets and wooden stepladder',
+  items: [
+    'Exterior decorating',
+    'Wallpaper hanging',
+    'Interior painting',
+    'Floor sanding',
+    'Commercial decorating',
+  ],
+}
+
 export const about = {
   id: 'about',
-  eyebrow: 'About Clyde & Coat',
+  eyebrow: 'Our company',
   heading: 'Quiet, methodical craftsmanship across the city',
+  headingItalic: 'craftsmanship',
   text: 'We decorate homes, offices, cafes and listed interiors across Glasgow. Every job starts with the surfaces: proper filling, sanding and priming before a brush or roller goes near the finish coat.',
+  readMoreLabel: 'Read more',
+  readLessLabel: 'Read less',
+  moreText:
+    'Furniture is moved and sheeted down before any dust is made, and woodwork, cornicing and walls are prepared in sequence so finish coats sit evenly under changing Scottish light. When a room needs plastering, joinery or small repairs first, we coordinate those trades alongside the decorating.',
+  imageAlt:
+    'Decorator skimming a tall wall with a plastering trowel inside a Glasgow sandstone tenement bay-window room with ornate cornicing, wooden shutters and canvas dust sheets',
+  stats: [
+    { value: 9, label: 'Decorating & trade services' },
+    { value: 10, label: 'Glasgow areas covered' },
+    { value: null, display: 'Written quote', label: 'Before any work begins' },
+  ],
+}
+
+export const bentoServices = {
+  id: 'services',
+  eyebrow: 'What we do',
+  heading: 'Painting, decorating',
+  headingItalic: 'and the trades around it',
+  sub: 'Five core jobs we take on most often across Glasgow. Every project starts with a written quote and a clear plan for the space.',
+  allServicesLabel: 'All services',
+  hideServicesLabel: 'Hide full list',
+  readMoreLabel: 'Read more',
+  mapCard: {
+    eyebrow: 'Service coverage',
+    title: 'Areas we cover',
+    text: 'Ten Glasgow neighbourhoods and surrounding towns, quoted in writing.',
+    ctaLabel: 'View all 10 areas',
+    ctaHref: '#areas',
+    pins: [
+      { label: 'Milngavie', x: 38, y: 18 },
+      { label: 'Bearsden', x: 32, y: 31 },
+      { label: 'West End', x: 34, y: 49 },
+      { label: 'Glasgow', x: 52, y: 52, primary: true },
+      { label: 'Paisley', x: 18, y: 66 },
+      { label: 'Shawlands', x: 50, y: 74 },
+    ],
+  },
+  cards: [
+    {
+      index: '01',
+      icon: 'PaintRoller',
+      title: 'Interior Painting',
+      text: 'Walls, ceilings, woodwork and radiators prepped properly and finished in the colour you choose.',
+      href: '#quote',
+      image: marqueeImage,
+      imageAlt:
+        'Freshly painted Glasgow sandstone tenement bay-window room with protected floor sheets',
+    },
+    {
+      index: '02',
+      icon: 'ShieldCheck',
+      title: 'Exterior Painting',
+      text: 'Render, stonework, fascia, doors and window frames cleaned back and coated for Glasgow weather.',
+      href: '#quote',
+      image: heroImage,
+      imageAlt:
+        'Glasgow sandstone tenement front door and iron railings in overcast daylight',
+    },
+    {
+      index: '03',
+      icon: 'Sparkles',
+      title: 'Commercial Decorating',
+      text: 'Offices, cafes and shopfronts painted around opening hours with low-odour finishes where needed.',
+      href: '#quote',
+      image: null,
+      placeholderNote: 'Photo slot — commercial interior',
+    },
+    {
+      index: '04',
+      icon: 'Hammer',
+      title: 'Floor Sanding & Trades',
+      text: 'Timber floor sanding and sealing alongside plastering, joinery and related trades.',
+      href: '#quote',
+      image: null,
+      placeholderNote: 'Photo slot — floor sanding',
+    },
+    {
+      index: '05',
+      icon: 'Wrench',
+      title: 'Stone Cleaning & Plastering',
+      text: 'Gentle masonry cleaning, skimming and surface repairs before finish coats go on.',
+      href: '#quote',
+      image: null,
+      placeholderNote: 'Photo slot — stonework & plastering',
+    },
+  ],
 }
 
 export const featuredServices = {
@@ -267,15 +370,16 @@ export const faq = {
 export const cta = {
   heading: 'Have a room, flat or shopfront in mind?',
   text: 'Tell us what needs painting or decorating and we will arrange a visit and a written quote.',
-  button: { label: 'Get a free quote', href: '#contact' },
+  button: { label: 'Get a free quote', href: '#quote' },
 }
 
 export const contact = {
-  id: 'contact',
+  id: 'quote',
   eyebrow: 'Contact',
   heading: 'Request a free quote',
-  sub: 'Tell us about the space and the work, and we will get back to you to arrange a visit.',
-  // Front-end only form. Wire to Formspree / Netlify Forms / your backend when deploying.
+  sub: 'Tell us about the space and the work needed. We will follow up with a clear written quote before anything begins.',
+  talkLabel: 'Prefer to talk?',
+  // Front-end only form. Opens pre-filled mailto to dummy email on submit.
   formAction: '',
   services: [
     'Domestic Painters',
@@ -289,4 +393,10 @@ export const contact = {
     'Plumbing',
     'Something else',
   ],
+}
+
+export const footer = {
+  location: 'Glasgow, Scotland',
+  copyright: '© 2026 Clyde & Coat · Fictional test site',
+  wordmark: 'GLASGOW',
 }

@@ -18,6 +18,15 @@ import {
   X,
   ChevronDown,
   ArrowRight,
+  ArrowUpRight,
+  ArrowUp,
+  User,
+  AtSign,
+  Briefcase,
+  MessageSquare,
+  Copy,
+  RotateCcw,
+  Plus,
 } from 'lucide-react'
 
 /* content.js refers to icons by name; add new icons here when needed. */
@@ -41,6 +50,15 @@ const icons = {
   X,
   ChevronDown,
   ArrowRight,
+  ArrowUpRight,
+  ArrowUp,
+  User,
+  AtSign,
+  Briefcase,
+  MessageSquare,
+  Copy,
+  RotateCcw,
+  Plus,
 }
 
 export default function Icon({ name, className = 'h-5 w-5', strokeWidth = 1.8 }) {

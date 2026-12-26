@@ -1,8 +1,11 @@
 import Navbar from './sections/Navbar.jsx'
 import MobileContactBar from './components/MobileContactBar.jsx'
+import FloatingDock from './components/FloatingDock.jsx'
 import Hero from './sections/Hero.jsx'
+import PhotoMarquee from './sections/PhotoMarquee.jsx'
 import Features from './sections/Features.jsx'
-import Services from './sections/Services.jsx'
+import BentoServices from './sections/BentoServices.jsx'
+import AboutSection from './sections/AboutSection.jsx'
 import Pricing from './sections/Pricing.jsx'
 import Testimonials from './sections/Testimonials.jsx'
 import Faq from './sections/Faq.jsx'
@@ -21,8 +24,10 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <PhotoMarquee />
+        <BentoServices />
+        <AboutSection />
         <Features />
-        <Services />
         <Pricing />
         <Testimonials />
         <Faq />
@@ -30,6 +35,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <FloatingDock />
       <MobileContactBar />
     </>
   )
