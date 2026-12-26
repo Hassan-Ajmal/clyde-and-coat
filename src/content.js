@@ -1,7 +1,7 @@
 /*
   ============================================================
-  EDIT THIS FILE FIRST — all client text lives here.
-  Re-skinning for a new client = edit this file + colors in
+  EDIT THIS FILE FIRST — all Clyde & Coat copy lives here.
+  Re-skinning for a client = edit this file + colors in
   src/index.css + title/meta in index.html. Nothing else.
   Never invent client facts or prices: replace placeholders
   with real info from the client, or leave them clearly marked.
@@ -9,139 +9,214 @@
 */
 
 export const business = {
-  name: 'Atlas Home Services',
-  shortName: 'Atlas',
-  tagline: 'Repairs, maintenance & small renovations — done properly.',
-  phone: '+1 (555) 014-2200',
-  phoneHref: 'tel:+15550142200',
-  email: 'hello@atlashomeservices.example',
-  address: '214 Mercer Street, Springfield',
+  name: 'Clyde & Coat',
+  shortName: 'Clyde & Coat',
+  tagline: 'Painting & decorating for Glasgow homes and spaces.',
+  phone: '0141 000 0000', // DUMMY — replace with the real number before launch
+  phoneHref: 'tel:01410000000', // DUMMY — matches the dummy number above
+  email: 'hello@example.com', // DUMMY — replace with the real email before launch
+  address: 'Glasgow — full address to be confirmed', // TODO: placeholder, add real address
   hours: [
-    { days: 'Mon – Fri', time: '8:00 AM – 6:00 PM' },
-    { days: 'Saturday', time: '9:00 AM – 2:00 PM' },
-    { days: 'Sunday', time: 'Closed' },
+    // TODO: placeholder — replace with real opening hours
+    { days: 'Opening hours', time: 'To be confirmed' },
   ],
-  serviceArea: 'Serving Springfield and nearby suburbs',
+  serviceArea: 'Serving Glasgow and nearby areas',
 }
 
 export const navLinks = [
   { label: 'Services', href: '#services' },
   { label: 'Why us', href: '#why-us' },
-  { label: 'Pricing', href: '#pricing' },
   { label: 'Reviews', href: '#reviews' },
   { label: 'FAQ', href: '#faq' },
 ]
 
 export const hero = {
-  eyebrow: business.serviceArea,
-  heading: 'A home that works, without the runaround.',
-  sub: 'One call for repairs, maintenance and small renovations. Clear quotes before we start, tidy work while we are there, and a guarantee when we leave.',
+  eyebrow: 'Clyde & Coat · Glasgow',
+  heading: 'Trusted painters & decorators in Glasgow',
+  sub: 'From a single bay-window room to a full tenement flat or shopfront. Careful preparation, tidy dust sheets, and a written quote before any work begins.',
+  trustLine: 'Written quotes · Full surface prep · Interior & exterior',
   primaryCta: { label: 'Get a free quote', href: '#contact' },
   secondaryCta: { label: 'See services', href: '#services' },
-  points: ['Licensed & insured', 'Upfront fixed pricing', '12-month workmanship guarantee'],
+  points: ['Written quotes', 'Full surface prep', 'Interior & exterior'],
   // Swap for a real client photo: put the file in /public and set e.g. '/hero.jpg'
   image: null,
-  imageAlt: 'Atlas technician repairing a kitchen fixture',
+  imageAlt: 'Placeholder photo — Clyde & Coat painters at work in a Glasgow room (photo to be supplied)',
 }
 
-export const features = {
-  id: 'why-us',
-  eyebrow: 'Why Atlas',
-  heading: 'Straightforward from first call to final walkthrough',
+export const about = {
+  id: 'about',
+  eyebrow: 'About Clyde & Coat',
+  heading: 'Quiet, methodical craftsmanship across the city',
+  text: 'We decorate homes, offices, cafes and listed interiors across Glasgow. Every job starts with the surfaces: proper filling, sanding and priming before a brush or roller goes near the finish coat.',
+}
+
+export const featuredServices = {
+  id: 'featured-services',
+  eyebrow: 'What we do',
+  heading: 'Painting, decorating and the trades around it',
+  sub: 'Four of the jobs we take on most often. Each one starts with a written quote and a clear plan for the space.',
   items: [
     {
-      icon: 'ShieldCheck',
-      title: 'Licensed & insured',
-      text: 'Every technician is vetted, licensed and covered, so you never carry the risk.',
+      title: 'Interior Painting',
+      heading: 'Calm, even interiors built to last',
+      text: 'Walls, ceilings, woodwork and radiators prepped properly and finished in the colour you choose.',
+      photo: null,
+      photoDescription:
+        'Placeholder photo — a calm, freshly painted living room with a bay window and dust sheets folded away.',
+      imageAlt: 'Placeholder photo — freshly painted interior room',
     },
     {
-      icon: 'ReceiptText',
-      title: 'Fixed price, in writing',
-      text: 'You approve the exact price before work begins. No hourly meters, no surprises.',
+      title: 'Exterior Painting',
+      heading: 'Weatherproof masonry & woodwork',
+      text: 'Render, stonework, fascia, doors and window frames cleaned back and coated to stand up to Glasgow weather.',
+      photo: null,
+      photoDescription:
+        'Placeholder photo — a tenement exterior with fresh woodwork paint and scaffolding at the edge of frame.',
+      imageAlt: 'Placeholder photo — exterior masonry and painted woodwork',
     },
     {
-      icon: 'Clock',
-      title: 'On time, every time',
-      text: 'Two-hour arrival windows with a text when we are on the way. If we are late, the call-out is free.',
+      title: 'Commercial Decorating',
+      text: 'Offices, cafes and shopfronts painted around your opening hours with low-odour finishes where needed.',
+      photo: null,
+      photoDescription:
+        'Placeholder photo — a cafe interior being painted before opening, counter covered with protective sheets.',
+      imageAlt: 'Placeholder photo — commercial space being decorated',
     },
     {
-      icon: 'Sparkles',
-      title: 'Left cleaner than we found it',
-      text: 'Drop sheets down, debris out, surfaces wiped. It is part of the job, not an extra.',
+      title: 'Floor Sanding & Trades',
+      text: 'Floor sanding and sealing alongside plastering, joinery and other trades so one team handles the sequence.',
+      photo: null,
+      photoDescription:
+        'Placeholder photo — timber floor mid-sanding with a floor sander and extraction hose in a bright room.',
+      imageAlt: 'Placeholder photo — timber floor being sanded',
     },
   ],
 }
 
 export const services = {
   id: 'services',
-  eyebrow: 'What we do',
+  eyebrow: 'Full service list',
   heading: 'Services',
-  sub: 'The jobs we handle every week. Not sure if yours fits? Ask — if we cannot do it well, we will point you to someone who can.',
+  sub: 'Painting and decorating is the core of what we do, with the trades that usually sit alongside it. Ask if your job needs something not listed here.',
+  // No prices invented: each job is covered by a written quote.
   items: [
-    { icon: 'Wrench', title: 'General repairs', text: 'Doors, locks, drywall, fixtures and the long list of small things that never get done.', price: 'From $95' },
-    { icon: 'Droplets', title: 'Plumbing fixes', text: 'Leaks, taps, toilets and water heaters repaired or replaced with quality parts.', price: 'From $120' },
-    { icon: 'Zap', title: 'Electrical', text: 'Lighting, outlets, ceiling fans and panel upgrades by licensed electricians.', price: 'From $110' },
-    { icon: 'PaintRoller', title: 'Painting', text: 'Interior rooms and exteriors with proper prep, so the finish lasts.', price: 'From $350 / room' },
-    { icon: 'Hammer', title: 'Small renovations', text: 'Bathroom refreshes, kitchen updates and flooring, managed end to end.', price: 'Quoted per project' },
-    { icon: 'Leaf', title: 'Seasonal maintenance', text: 'Gutters, pressure washing and pre-winter checks on a simple schedule.', price: 'From $149 / visit' },
+    { icon: 'PaintRoller', title: 'Domestic Painters', text: 'Interior and exterior painting for flats, tenements and houses.' },
+    { icon: 'Sparkles', title: 'Commercial Painters', text: 'Decorating for offices, shops, cafes and other working spaces.' },
+    { icon: 'Hammer', title: 'Floor Sanding', text: 'Sanding, gap filling and sealing for timber floors.' },
+    { icon: 'Wrench', title: 'Tiling & Scaffolding', text: 'Wall and floor tiling, plus scaffolding arranged for taller work.' },
+    { icon: 'Sparkles', title: 'Stone Cleaning', text: 'Gentle cleaning of stonework and masonry to lift built-up grime.' },
+    { icon: 'Hammer', title: 'Plastering', text: 'Patching, skimming and repair work to give paint a sound surface.' },
+    { icon: 'Wrench', title: 'Joinery', text: 'Doors, skirting, shelving and trim fitted or repaired before painting.' },
+    { icon: 'Zap', title: 'Electricians', text: 'Lighting and fittings checked or fitted by a qualified electrician.' },
+    { icon: 'Droplets', title: 'Plumbing', text: 'Small plumbing repairs sorted before decorating starts.' },
   ],
 }
 
+export const process = {
+  id: 'process',
+  eyebrow: 'How we work',
+  heading: 'Three steps, one tidy job',
+  items: [
+    {
+      number: '01',
+      title: 'Choose your colours',
+      text: 'We talk through finishes and sheen levels and help you settle on a palette that suits the room and the light.',
+    },
+    {
+      number: '02',
+      title: 'Prepare the surfaces',
+      text: 'Furniture is moved and covered, then walls, woodwork and floors are filled, sanded and primed.',
+    },
+    {
+      number: '03',
+      title: 'Paint and finish',
+      text: 'Coats go on in the right order, we clean up after each day, and you get a final walkthrough before we leave.',
+    },
+  ],
+}
+
+export const features = {
+  id: 'why-us',
+  eyebrow: 'Why choose us',
+  heading: 'What you can expect from Clyde & Coat',
+  items: [
+    {
+      icon: 'ReceiptText',
+      title: 'A written quote',
+      text: 'You get a clear, itemised quote before any work begins, so you know the cost up front.',
+    },
+    {
+      icon: 'ShieldCheck',
+      title: 'Care for your property',
+      text: 'Dust sheets, protected furniture and a tidy handover are part of every job.',
+    },
+    {
+      icon: 'Sparkles',
+      title: 'Help choosing finishes',
+      text: 'We bring colour advice and sample pots so you can see a finish on your own walls.',
+    },
+    {
+      icon: 'PaintRoller',
+      title: 'More than painting',
+      text: 'Plastering, joinery and small repairs can be arranged alongside the decorating.',
+    },
+  ],
+}
+
+export const areas = {
+  id: 'areas',
+  eyebrow: 'Areas we cover',
+  heading: 'Glasgow and the surrounding towns',
+  sub: 'If you are nearby and do not see your area listed, get in touch and we will let you know.',
+  items: [
+    'West End',
+    'Dennistoun',
+    'Shawlands',
+    'Hyndland',
+    'Partick',
+    'Bearsden',
+    'Milngavie',
+    'Newton Mearns',
+    'Bishopbriggs',
+    'Paisley',
+  ],
+}
+
+/*
+  Pricing was not supplied for Clyde & Coat. Do not invent rates —
+  add real prices or packages here once the client provides them.
+*/
 export const pricing = {
   id: 'pricing',
   eyebrow: 'Pricing',
-  heading: 'Simple packages, no fine print',
-  sub: 'Every job starts with a free, fixed quote. These packages cover the most common requests.',
-  plans: [
-    {
-      name: 'Essential Visit',
-      price: '$95',
-      unit: 'per visit',
-      blurb: 'For the small stuff that keeps piling up.',
-      features: ['Up to 2 hours of handyman work', 'Minor repairs & adjustments', 'Parts at cost, no markup', 'Same-week appointments'],
-      featured: false,
-      cta: 'Book a visit',
-    },
-    {
-      name: 'Home Care Plan',
-      price: '$59',
-      unit: 'per month',
-      blurb: 'Ongoing maintenance so small issues never become big ones.',
-      features: ['Quarterly maintenance visit', 'Priority booking, incl. Saturdays', '15% off all repairs', 'Annual home health report'],
-      featured: true,
-      cta: 'Start the plan',
-    },
-    {
-      name: 'Renovation Project',
-      price: 'Custom',
-      unit: 'fixed quote',
-      blurb: 'Bathrooms, kitchens and flooring, scoped properly.',
-      features: ['Free on-site consultation', 'Itemised fixed-price quote', 'Dedicated project lead', '12-month workmanship guarantee'],
-      featured: false,
-      cta: 'Request a quote',
-    },
-  ],
+  heading: 'Every job is quoted in writing',
+  sub: 'Pricing details to be supplied. Call or send a request for a free written quote.',
+  plans: [],
 }
 
+/*
+  SAMPLE PLACEHOLDERS ONLY — not real reviews. Replace with genuine,
+  attributed client feedback before launch. No star ratings or review counts.
+*/
 export const testimonials = {
   id: 'reviews',
-  eyebrow: 'Reviews',
-  heading: 'What neighbours say',
+  eyebrow: 'Sample placeholders — not real reviews',
+  heading: 'Sample testimonials (placeholder)',
   items: [
     {
-      quote: 'They fixed in one visit what two other companies quoted separately. Price matched the quote to the dollar.',
-      name: 'Maria G.',
-      detail: 'Kitchen repairs, Elm District',
+      quote: 'Sample placeholder quote — replace with a real client review.',
+      name: 'Sample placeholder A',
+      detail: 'Client name, service and area to be supplied',
     },
     {
-      quote: 'Booked Tuesday, done Thursday. The bathroom looks new and they left the place spotless.',
-      name: 'Daniel K.',
-      detail: 'Bathroom refresh, North Hills',
+      quote: 'Sample placeholder quote — replace with a real client review.',
+      name: 'Sample placeholder B',
+      detail: 'Client name, service and area to be supplied',
     },
     {
-      quote: 'The maintenance plan caught a slow leak before it became a ceiling replacement. Worth every cent.',
-      name: 'Priya S.',
-      detail: 'Home Care Plan member',
+      quote: 'Sample placeholder quote — replace with a real client review.',
+      name: 'Sample placeholder C',
+      detail: 'Client name, service and area to be supplied',
     },
   ],
 }
@@ -152,40 +227,51 @@ export const faq = {
   heading: 'Common questions',
   items: [
     {
-      q: 'How much will my job cost?',
-      a: 'You get a fixed price in writing before we start. Small jobs use the package prices above; anything larger gets a free on-site quote. The price only changes if you ask for extra work.',
+      q: 'Do you give free quotes?',
+      a: 'Yes — we visit the space, talk through the work and send a written quote with no obligation.',
     },
     {
-      q: 'Are you licensed and insured?',
-      a: 'Yes. All technicians are licensed for their trade and covered by liability insurance. Certificates are available on request.',
+      q: 'Do you take on single rooms?',
+      a: 'Yes. One room is a normal job for us, from a bay-window bedroom to a small hallway.',
     },
     {
-      q: 'How fast can you come?',
-      a: 'Most repairs are booked within the same week. Home Care Plan members get priority slots, including Saturdays. Emergencies like active leaks jump the queue.',
+      q: 'How do you protect floors and furniture?',
+      a: 'We move smaller items, cover furniture and lay dust sheets over floors and stairs before starting.',
     },
     {
-      q: 'What if something goes wrong after?',
-      a: 'All work carries a 12-month workmanship guarantee. If our work fails within that period, we return and fix it free.',
+      q: 'Do you work with business premises?',
+      a: 'Yes — offices, cafes and shopfronts, with timing planned around your opening hours where possible.',
     },
     {
-      q: 'Do I need to buy materials?',
-      a: 'No. We supply quality parts at cost with receipts shown. If you have already bought fixtures you like, we are happy to install those instead.',
+      q: 'Can you handle plastering before painting?',
+      a: 'Yes. We can arrange plastering, filling and sanding first so the paint goes onto a sound surface.',
     },
   ],
 }
 
 export const cta = {
-  heading: 'Have a job in mind?',
-  text: 'Tell us what needs doing and we will reply with next steps and a fixed price — usually within one business day.',
+  heading: 'Have a room, flat or shopfront in mind?',
+  text: 'Tell us what needs painting or decorating and we will arrange a visit and a written quote.',
   button: { label: 'Get a free quote', href: '#contact' },
 }
 
 export const contact = {
   id: 'contact',
   eyebrow: 'Contact',
-  heading: 'Request a quote',
-  sub: 'Prefer to talk? Call us — a person answers during opening hours.',
+  heading: 'Request a free quote',
+  sub: 'Tell us about the space and the work, and we will get back to you to arrange a visit.',
   // Front-end only form. Wire to Formspree / Netlify Forms / your backend when deploying.
   formAction: '',
-  services: ['General repairs', 'Plumbing', 'Electrical', 'Painting', 'Renovation', 'Maintenance plan', 'Something else'],
+  services: [
+    'Domestic Painters',
+    'Commercial Painters',
+    'Floor Sanding',
+    'Tiling & Scaffolding',
+    'Stone Cleaning',
+    'Plastering',
+    'Joinery',
+    'Electricians',
+    'Plumbing',
+    'Something else',
+  ],
 }
