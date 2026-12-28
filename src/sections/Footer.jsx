@@ -18,10 +18,9 @@ const wordmarkClasses =
 
 export default function Footer() {
   const wordmarkRef = useRef(null)
-  const rafIdsRef = useRef([])
+  const replayTimerRef = useRef(null)
   const [reducedMotion] = useState(getPrefersReducedMotion)
   const [painted, setPainted] = useState(reducedMotion)
-  const [instant, setInstant] = useState(false)
 
   useEffect(() => {
     if (reducedMotion || painted) return
@@ -47,29 +46,22 @@ export default function Footer() {
 
   useEffect(() => {
     return () => {
-      rafIdsRef.current.forEach((id) => cancelAnimationFrame(id))
+      clearTimeout(replayTimerRef.current)
     }
   }, [])
 
   function handleReplay() {
     if (reducedMotion) return
-    rafIdsRef.current.forEach((id) => cancelAnimationFrame(id))
-    rafIdsRef.current = []
-
-    setInstant(true)
+    clearTimeout(replayTimerRef.current)
     setPainted(false)
-
-    const id1 = requestAnimationFrame(() => {
-      const id2 = requestAnimationFrame(() => {
-        setInstant(false)
-        setPainted(true)
-      })
-      rafIdsRef.current.push(id2)
-    })
-    rafIdsRef.current.push(id1)
+    replayTimerRef.current = setTimeout(() => {
+      replayTimerRef.current = null
+      setPainted(true)
+    }, 30)
   }
 
-  const transitionDisabled = reducedMotion || instant
+  const transitionDisabled = reducedMotion
+  const rollerInteractive = painted && !reducedMotion
 
   return (
     <footer className="scroll-mt-24 border-t border-[#FFF0DC]/22 bg-[#790B13] pt-20 text-[#FFF0DC] md:pt-24">
@@ -192,20 +184,6 @@ export default function Footer() {
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#FFF0DC]/22 pt-6 sm:flex-row sm:items-center">
           <p className="text-sm text-[#FFF0DC]/72">{footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-2.5">
-            {!reducedMotion && (
-              <button
-                type="button"
-                onClick={handleReplay}
-                aria-label="Replay paint roller animation"
-                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FFF0DC]/30 px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] text-[#FFF0DC]/85 uppercase transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
-              >
-                <Icon
-                  name="RotateCcw"
-                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-rotate-90"
-                />
-                Replay
-              </button>
-            )}
             <a
               href="#top"
               className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#FFF0DC]/30 px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
@@ -235,7 +213,7 @@ export default function Footer() {
           {/* Top layer: freshly painted gradient revealed by clip-path */}
           <span
             aria-hidden="true"
-            className={`${wordmarkClasses} absolute inset-0 bg-gradient-to-b from-[#FFF0DC] to-[#FFF0DC]/85 bg-clip-text text-transparent`}
+            className={`${wordmarkClasses} absolute inset-0 bg-gradient-to-r from-[#FFF0DC]/50 via-[#FFF0DC]/82 to-[#FFF0DC] bg-clip-text text-transparent`}
             style={{
               clipPath: painted ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
               transition: transitionDisabled ? 'none' : `clip-path ${ROLLER_TRANSITION}`,
@@ -247,50 +225,94 @@ export default function Footer() {
 
           {/* Synced vertical paint roller: leading edge flush with clip-path wipe */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 flex items-stretch"
+            aria-hidden={!rollerInteractive}
+            className={`absolute top-0 right-0 bottom-0 left-0 flex items-stretch ${
+              rollerInteractive ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
             style={{
               transform: painted ? 'translate3d(100%, 0, 0)' : 'translate3d(0%, 0, 0)',
               transition: transitionDisabled ? 'none' : `transform ${ROLLER_TRANSITION}`,
               willChange: reducedMotion ? 'auto' : 'transform',
             }}
           >
-            <svg
-              viewBox="0 0 92 104"
-              fill="none"
-              className="h-full w-auto shrink-0"
-            >
-              <defs>
-                <linearGradient id="rollerSleeve" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#FFF0DC" />
-                  <stop offset="100%" stopColor="#FFF0DC" stopOpacity="0.82" />
-                </linearGradient>
-              </defs>
-              {/* Vertical roller sleeve flush with left edge (x=0) */}
-              <rect x="0" y="6" width="22" height="92" rx="7" fill="url(#rollerSleeve)" />
-              {/* Subtle vertical texture stripe inside sleeve */}
-              <rect x="16" y="10" width="2" height="84" rx="1" fill="#790B13" opacity="0.16" />
-              {/* Bent wire frame connecting top and bottom of sleeve out to the right */}
-              <path
-                d="M11 6 V2 H38 V52 H50"
-                stroke="#FFF0DC"
-                strokeOpacity="0.88"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M11 98 V102 H38 V52"
-                stroke="#FFF0DC"
-                strokeOpacity="0.88"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* Ergonomic handle extending right */}
-              <rect x="49" y="42" width="40" height="20" rx="8" fill="#FFF0DC" />
-              <circle cx="80" cy="52" r="2.6" fill="#790B13" opacity="0.65" />
-            </svg>
+            {rollerInteractive ? (
+              <button
+                type="button"
+                onClick={handleReplay}
+                aria-label="Replay paint roller animation"
+                className="h-full w-auto shrink-0 cursor-pointer transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF0DC]"
+              >
+                <svg viewBox="0 0 92 104" fill="none" className="h-full w-auto shrink-0">
+                  <defs>
+                    <linearGradient id="rollerSleeve" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#FFF0DC" />
+                      <stop offset="100%" stopColor="#FFF0DC" stopOpacity="0.82" />
+                    </linearGradient>
+                  </defs>
+                  {/* Vertical roller sleeve flush with left edge (x=0) */}
+                  <rect x="0" y="6" width="22" height="92" rx="7" fill="url(#rollerSleeve)" />
+                  {/* Subtle vertical texture stripe inside sleeve */}
+                  <rect
+                    x="16"
+                    y="10"
+                    width="2"
+                    height="84"
+                    rx="1"
+                    fill="#790B13"
+                    opacity="0.16"
+                  />
+                  {/* Bent wire frame connecting top and bottom of sleeve out to the right */}
+                  <path
+                    d="M11 6 V2 H38 V52 H50"
+                    stroke="#FFF0DC"
+                    strokeOpacity="0.88"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 98 V102 H38 V52"
+                    stroke="#FFF0DC"
+                    strokeOpacity="0.88"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  {/* Ergonomic handle extending right */}
+                  <rect x="49" y="42" width="40" height="20" rx="8" fill="#FFF0DC" />
+                  <circle cx="80" cy="52" r="2.6" fill="#790B13" opacity="0.65" />
+                </svg>
+              </button>
+            ) : (
+              <svg viewBox="0 0 92 104" fill="none" className="h-full w-auto shrink-0">
+                <defs>
+                  <linearGradient id="rollerSleeve" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#FFF0DC" />
+                    <stop offset="100%" stopColor="#FFF0DC" stopOpacity="0.82" />
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="6" width="22" height="92" rx="7" fill="url(#rollerSleeve)" />
+                <rect x="16" y="10" width="2" height="84" rx="1" fill="#790B13" opacity="0.16" />
+                <path
+                  d="M11 6 V2 H38 V52 H50"
+                  stroke="#FFF0DC"
+                  strokeOpacity="0.88"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M11 98 V102 H38 V52"
+                  stroke="#FFF0DC"
+                  strokeOpacity="0.88"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <rect x="49" y="42" width="40" height="20" rx="8" fill="#FFF0DC" />
+                <circle cx="80" cy="52" r="2.6" fill="#790B13" opacity="0.65" />
+              </svg>
+            )}
           </div>
         </div>
       </div>
