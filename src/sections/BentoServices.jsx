@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { bentoServices, services } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
@@ -36,7 +36,7 @@ export default function BentoServices() {
               <article
                 key={card.title}
                 tabIndex={0}
-                className="group relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#FFF0DC]/18 bg-[#5B080E]/55 outline-none focus-visible:ring-2 focus-visible:ring-[#FFF0DC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#790B13]"
+                className="group relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#FFF0DC]/18 bg-[#790B13]/55 outline-none focus-visible:ring-2 focus-visible:ring-[#FFF0DC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#790B13]"
               >
                 {/* Full-bleed photo or clean architectural placeholder surface */}
                 {imageSrc ? (
@@ -84,7 +84,7 @@ export default function BentoServices() {
               {/* Top-right floating corner arrow button */}
               <a
                 href={card.href}
-                aria-label={`${card.title} — ${bentoServices.readMoreLabel}`}
+                aria-label={`${card.title} â€” ${bentoServices.readMoreLabel}`}
                 className="corner-arrow absolute top-4 right-4 z-20"
               >
                 <Icon name="ArrowUpRight" className="h-4 w-4" />
@@ -110,7 +110,7 @@ export default function BentoServices() {
                 <p className="text-sm leading-relaxed text-[#790B13]/80">{card.text}</p>
                 <a
                   href={card.href}
-                  className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#790B13] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+                  className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#790B13] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
                 >
                   {bentoServices.readMoreLabel}
                   <Icon name="ArrowRight" className="h-3.5 w-3.5" />
@@ -193,7 +193,7 @@ export default function BentoServices() {
               </h3>
               <a
                 href={bentoServices.mapCard.ctaHref}
-                className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#790B13]/80 uppercase transition-colors hover:text-[#5B080E]"
+                className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#790B13]/80 uppercase transition-colors hover:text-[#790B13]"
               >
                 {bentoServices.mapCard.ctaLabel}
                 <Icon name="ArrowRight" className="h-3.5 w-3.5" />
@@ -260,3 +260,4 @@ export default function BentoServices() {
     </section>
   )
 }
+

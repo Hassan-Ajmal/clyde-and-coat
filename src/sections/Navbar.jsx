@@ -22,7 +22,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-[#790B13]/12 bg-paper/95 backdrop-blur-xs">
       <Container className="flex h-[72px] items-center justify-between gap-4">
         <a
-          href="#top"
+          href="#/"
           className="inline-flex min-h-11 items-center gap-0.5 font-display text-[1.65rem] leading-none font-semibold tracking-tight text-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-[1.8rem]"
         >
           {hasAmpersand ? (
@@ -122,3 +122,4 @@ export default function Navbar() {
     </header>
   )
 }
+

@@ -29,6 +29,7 @@ import {
   RotateCcw,
   Plus,
   MoveHorizontal,
+  Image as ImageIcon,
 } from 'lucide-react'
 
 /* content.js refers to icons by name; add new icons here when needed. */
@@ -63,6 +64,7 @@ const icons = {
   RotateCcw,
   Plus,
   MoveHorizontal,
+  Image: ImageIcon,
 }
 
 export default function Icon({ name, className = 'h-5 w-5', strokeWidth = 1.8 }) {

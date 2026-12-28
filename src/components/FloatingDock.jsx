@@ -1,4 +1,4 @@
-import { business, quoteCta } from '../content.js'
+﻿import { business, quoteCta } from '../content.js'
 import Icon from './ui/Icon.jsx'
 
 export default function FloatingDock() {
@@ -11,7 +11,7 @@ export default function FloatingDock() {
         href={business.phoneHref}
         aria-label={`Call ${business.phone} (dummy)`}
         title={`Call ${business.phone}`}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#790B13] text-[#FFF0DC] ring-1 ring-[#FFF0DC]/40 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#790B13] text-[#FFF0DC] ring-1 ring-[#FFF0DC]/40 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
       >
         <Icon name="Phone" className="h-5 w-5" />
       </a>
@@ -24,13 +24,15 @@ export default function FloatingDock() {
         <Icon name="Mail" className="h-5 w-5" />
       </a>
       <a
-        href="#top"
+        href="#/"
         aria-label="Back to top"
         title="Back to top"
-        className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFF0DC]/35 bg-[#790B13] text-[#FFF0DC] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFF0DC]/35 bg-[#790B13] text-[#FFF0DC] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
       >
         <Icon name="ArrowUp" className="h-5 w-5" />
       </a>
     </nav>
   )
 }
+
+

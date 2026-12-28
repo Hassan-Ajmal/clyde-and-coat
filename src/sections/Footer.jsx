@@ -107,7 +107,7 @@ export default function Footer() {
                 <Icon name="Mail" className="h-4 w-4" />
               </a>
               <a
-                href="#areas"
+                href="#/areas"
                 aria-label="View Glasgow service areas"
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-[#FFF0DC]/30 text-[#FFF0DC] transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
               >
@@ -122,10 +122,10 @@ export default function Footer() {
               Services
             </h3>
             <ul className="space-y-2.5">
-              {services.items.slice(0, 6).map((item) => (
+              {services.items.map((item) => (
                 <li key={item.title}>
                   <a
-                    href="#services"
+                    href={`#/services/${item.slug}`}
                     className="inline-flex items-center gap-2.5 text-sm text-[#FFF0DC]/78 transition-colors hover:text-[#FFF0DC]"
                   >
                     <Icon name={item.icon} className="h-3.5 w-3.5 shrink-0 text-[#FFF0DC]/85" />
@@ -144,12 +144,12 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-[#FFF0DC]/78">
               <ul className="space-y-2.5">
                 {areasColA.map((area) => (
-                  <li key={area}>{area}</li>
+                  <li key={area.slug}><a className="inline-flex min-h-11 items-center hover:text-[#FFF0DC]" href={`#/areas/${area.slug}`}>{area.name}</a></li>
                 ))}
               </ul>
               <ul className="space-y-2.5">
                 {areasColB.map((area) => (
-                  <li key={area}>{area}</li>
+                  <li key={area.slug}><a className="inline-flex min-h-11 items-center hover:text-[#FFF0DC]" href={`#/areas/${area.slug}`}>{area.name}</a></li>
                 ))}
               </ul>
             </div>
@@ -180,7 +180,7 @@ export default function Footer() {
           <p className="text-sm text-[#FFF0DC]/72">{footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href="#top"
+              href="#/"
               className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#FFF0DC]/30 px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
             >
               Back to top
@@ -315,3 +315,4 @@ export default function Footer() {
     </footer>
   )
 }
+

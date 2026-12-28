@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { business, contact } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
@@ -29,7 +29,7 @@ export default function Contact() {
 
   function buildSummary() {
     return [
-      `Quote request — ${business.name}`,
+      `Quote request â€” ${business.name}`,
       `Name: ${form.name.trim()}`,
       `Phone: ${form.phone.trim()}`,
       `Email: ${form.email.trim() || 'Not provided'}`,
@@ -47,7 +47,7 @@ export default function Contact() {
       return
     }
 
-    const subject = encodeURIComponent(`Quote request — ${form.service} (${form.name.trim()})`)
+    const subject = encodeURIComponent(`Quote request â€” ${form.service} (${form.name.trim()})`)
     const body = encodeURIComponent(buildSummary())
     const mailtoHref = `mailto:${business.email}?subject=${subject}&body=${body}`
 
@@ -133,7 +133,7 @@ export default function Contact() {
                   If it did not open, copy the summary below.
                 </p>
 
-                <pre className="mt-5 overflow-x-auto rounded-xl bg-[#5B080E]/65 p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#FFF0DC]/90">
+                <pre className="mt-5 overflow-x-auto rounded-xl bg-[#790B13]/65 p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#FFF0DC]/90">
                   {buildSummary()}
                 </pre>
 
@@ -287,7 +287,7 @@ export default function Contact() {
                       rows="4"
                       value={form.message}
                       onChange={updateField}
-                      placeholder="Tell us what needs doing, rooms or surfaces, and any timing that matters…"
+                      placeholder="Tell us what needs doing, rooms or surfaces, and any timing that mattersâ€¦"
                       className="w-full rounded-xl bg-[#FFF0DC] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/65 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70"
                     />
                   </div>
@@ -318,3 +318,4 @@ export default function Contact() {
     </section>
   )
 }
+

@@ -30,14 +30,14 @@ export const business = {
 }
 
 export const navLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Areas', href: '#areas' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#quote' },
+  { label: 'Services', href: '#/services' },
+  { label: 'Work', href: '#/work' },
+  { label: 'Areas', href: '#/areas' },
+  { label: 'FAQ', href: '#/faq' },
+  { label: 'Contact', href: '#/contact' },
 ]
 
-export const quoteCta = { label: 'Get a free quote', href: '#quote' }
+export const quoteCta = { label: 'Get a free quote', href: '#/contact' }
 
 export const mobileBar = {
   call: 'Call',
@@ -216,21 +216,18 @@ export const spaces = {
 }
 
 export const services = {
-  id: 'services',
-  eyebrow: 'Full service list',
-  heading: 'Services',
-  sub: 'Painting and decorating is the core of what we do, with the trades that usually sit alongside it. Ask if your job needs something not listed here.',
-  // No prices invented: each job is covered by a written quote.
+  id: 'services', eyebrow: 'Full service list', heading: 'Services',
+  sub: 'Painting and decorating, with related trades that can sit alongside the work.',
   items: [
-    { icon: 'PaintRoller', title: 'Domestic Painters', text: 'Interior and exterior painting for flats, tenements and houses.' },
-    { icon: 'Sparkles', title: 'Commercial Painters', text: 'Decorating for offices, shops, cafes and other working spaces.' },
-    { icon: 'Hammer', title: 'Floor Sanding', text: 'Sanding, gap filling and sealing for timber floors.' },
-    { icon: 'Wrench', title: 'Tiling & Scaffolding', text: 'Wall and floor tiling, plus scaffolding arranged for taller work.' },
-    { icon: 'Sparkles', title: 'Stone Cleaning', text: 'Gentle cleaning of stonework and masonry to lift built-up grime.' },
-    { icon: 'Hammer', title: 'Plastering', text: 'Patching, skimming and repair work to give paint a sound surface.' },
-    { icon: 'Wrench', title: 'Joinery', text: 'Doors, skirting, shelving and trim fitted or repaired before painting.' },
-    { icon: 'Zap', title: 'Electricians', text: 'Lighting and fittings checked or fitted by a qualified electrician.' },
-    { icon: 'Droplets', title: 'Plumbing', text: 'Small plumbing repairs sorted before decorating starts.' },
+    { slug: 'domestic-painters', icon: 'PaintRoller', title: 'Domestic Painters', text: 'Interior and exterior painting for flats, tenements and houses.', summary: 'Interior and exterior painting for flats, tenements and houses.', deliverables: ['Walls, ceilings and woodwork prepared for painting.', 'Interior and exterior surfaces finished in chosen colours.', 'Furniture and floors protected during the work.'], faq: [{ q: 'Which homes do you work in?', a: 'We take on flats, tenements and houses, from single rooms to larger projects.' }] },
+    { slug: 'commercial-painters', icon: 'PaintRoller', title: 'Commercial Painters', text: 'Decorating for offices, shops, cafes and other working spaces.', summary: 'Decorating for offices, shops, cafes and other working spaces.', deliverables: ['Walls, ceilings, woodwork and shopfronts decorated.', 'Work planned around the needs of the space.', 'Low-odour finishes considered where needed.'], faq: [{ q: 'Can work be planned around opening hours?', a: 'Yes. Commercial work can be planned around opening hours.' }] },
+    { slug: 'floor-sanding', icon: 'PaintRoller', title: 'Floor Sanding', text: 'Sanding, gap filling and sealing for timber floors.', summary: 'Sanding, gap filling and sealing for timber floors.', deliverables: ['Timber floors sanded back.', 'Gaps filled where appropriate.', 'Floors sealed after preparation.'], faq: [{ q: 'Can floor sanding be combined with decorating?', a: 'Yes. It can be planned alongside related decorating work.' }] },
+    { slug: 'tiling-and-scaffolding', icon: 'PaintRoller', title: 'Tiling & Scaffolding', text: 'Wall and floor tiling, plus scaffolding arranged for taller work.', summary: 'Wall and floor tiling, plus scaffolding arranged for taller work.', deliverables: ['Wall and floor tiling.', 'Scaffolding arranged for taller work.', 'Work coordinated with the surrounding project.'], faq: [{ q: 'Can this be coordinated with painting?', a: 'Yes. Related work can be planned alongside decorating.' }] },
+    { slug: 'stone-cleaning', icon: 'PaintRoller', title: 'Stone Cleaning', text: 'Gentle cleaning of stonework and masonry to lift built-up grime.', summary: 'Gentle cleaning of stonework and masonry to lift built-up grime.', deliverables: ['Stonework and masonry assessed.', 'Gentle cleaning to lift built-up grime.', 'Surfaces prepared for any agreed follow-on work.'], faq: [{ q: 'Do you clean masonry before exterior painting?', a: 'Stone cleaning can be arranged as part of a wider exterior project.' }] },
+    { slug: 'plastering', icon: 'PaintRoller', title: 'Plastering', text: 'Patching, skimming and repair work to give paint a sound surface.', summary: 'Patching, skimming and repair work to give paint a sound surface.', deliverables: ['Small plaster repairs and patching.', 'Skimming where a smoother surface is needed.', 'Preparation before priming and painting.'], faq: [{ q: 'Can plastering be done before painting?', a: 'Yes. Plastering and surface repairs can be scheduled before decorating.' }] },
+    { slug: 'joinery', icon: 'PaintRoller', title: 'Joinery', text: 'Doors, skirting, shelving and trim fitted or repaired before painting.', summary: 'Doors, skirting, shelving and trim fitted or repaired before painting.', deliverables: ['Doors and trim fitted or repaired.', 'Skirting and shelving work.', 'Joinery prepared for a decorating finish.'], faq: [{ q: 'Can joinery be included in a decorating project?', a: 'Yes. Related joinery can be coordinated with decorating work.' }] },
+    { slug: 'electricians', icon: 'PaintRoller', title: 'Electricians', text: 'Lighting and fittings checked or fitted by a qualified electrician.', summary: 'Lighting and fittings checked or fitted by a qualified electrician.', deliverables: ['Lighting and fittings checked.', 'Fittings installed by a qualified electrician.', 'Work coordinated with room preparation.'], faq: [{ q: 'Can electrical work be arranged before decorating?', a: 'Yes. It can be coordinated before finish coats are applied.' }] },
+    { slug: 'plumbing', icon: 'PaintRoller', title: 'Plumbing', text: 'Small plumbing repairs sorted before decorating starts.', summary: 'Small plumbing repairs sorted before decorating starts.', deliverables: ['Small plumbing repairs.', 'Work coordinated before decorating where practical.', 'Clear discussion of the requested scope before quoting.'], faq: [{ q: 'Can small plumbing repairs be included?', a: 'Small plumbing repairs can be discussed as part of the project scope.' }] },
   ],
 }
 
@@ -385,21 +382,19 @@ export const recentWork = {
 }
 
 export const areas = {
-  id: 'areas',
-  eyebrow: 'Areas we cover',
-  heading: 'Glasgow and the surrounding towns',
+  id: 'areas', eyebrow: 'Areas we cover', heading: 'Glasgow and the surrounding towns',
   sub: 'If you are nearby and do not see your area listed, get in touch and we will let you know.',
   items: [
-    'West End',
-    'Dennistoun',
-    'Shawlands',
-    'Hyndland',
-    'Partick',
-    'Bearsden',
-    'Milngavie',
-    'Newton Mearns',
-    'Bishopbriggs',
-    'Paisley',
+    { slug: 'west-end', name: 'West End', summary: 'Painting and decorating for West End homes and working spaces.' },
+    { slug: 'dennistoun', name: 'Dennistoun', summary: 'Painting and decorating for homes and spaces in Dennistoun.' },
+    { slug: 'shawlands', name: 'Shawlands', summary: 'Painting and decorating for homes and businesses in Shawlands.' },
+    { slug: 'hyndland', name: 'Hyndland', summary: 'Painting and decorating for homes and properties in Hyndland.' },
+    { slug: 'partick', name: 'Partick', summary: 'Painting and decorating for homes and working spaces in Partick.' },
+    { slug: 'bearsden', name: 'Bearsden', summary: 'Painting and decorating services available in Bearsden.' },
+    { slug: 'milngavie', name: 'Milngavie', summary: 'Painting and decorating services available in Milngavie.' },
+    { slug: 'newton-mearns', name: 'Newton Mearns', summary: 'Painting and decorating services available in Newton Mearns.' },
+    { slug: 'bishopbriggs', name: 'Bishopbriggs', summary: 'Painting and decorating services available in Bishopbriggs.' },
+    { slug: 'paisley', name: 'Paisley', summary: 'Painting and decorating services available in Paisley.' },
   ],
 }
 
@@ -490,4 +485,34 @@ export const footer = {
   location: 'Glasgow, Scotland',
   copyright: '© 2026 Clyde & Coat · Fictional test site',
   wordmark: 'GLASGOW',
+}
+
+
+export const imageSlotPrompts = {
+  overview: {
+    services: 'Painter preparing an interior wall in a Glasgow sandstone tenement, freshly painted woodwork nearby, canvas dust sheets and soft overcast Scottish daylight, no text or logos.',
+    areas: 'Glasgow sandstone tenement street with freshly painted timber doors and window frames, quiet residential street and soft overcast Scottish daylight, no readable signs, text or logos.',
+    faq: 'Freshly decorated Glasgow sandstone tenement bay-window room with crisp painted woodwork, ornate cornicing and soft overcast Scottish daylight, no text or logos.',
+    contact: "Painter's neatly prepared workspace inside a Glasgow sandstone tenement, canvas dust sheets and freshly painted woodwork in soft overcast Scottish daylight, no people, text or logos.",
+  },
+  services: {
+    'domestic-painters': 'Glasgow sandstone tenement front door with freshly painted timber woodwork, tidy entry and overcast Scottish daylight, editorial property photography, no people, no text or logos.',
+    'commercial-painters': 'Traditional Glasgow sandstone shopfront with carefully prepared and freshly painted timber fascia and door, overcast Scottish daylight, realistic decorating project photography, no text or logos.',
+    'floor-sanding': 'Timber floorboards being professionally sanded in a bright Glasgow tenement room, tall sash window and soft overcast Scottish daylight, realistic painting and decorating photography, no text or logos.',
+    'tiling-and-scaffolding': 'Glasgow home renovation showing neatly installed wall tiles and safe exterior scaffolding beside sandstone masonry, soft overcast Scottish daylight, realistic trade photography, no people, no text or logos.',
+    'stone-cleaning': 'Close view of Glasgow sandstone masonry during gentle stone cleaning, visible natural stone texture and careful surface treatment, overcast Scottish daylight, no text or logos.',
+    plastering: 'Plasterer carefully skimming a Glasgow sandstone tenement interior wall before paint preparation, bay window and soft overcast Scottish daylight, realistic project photography, no text or logos.',
+    joinery: 'Joiner fitting clean timber skirting and door trim inside a Glasgow sandstone tenement room before painting, protected floor and overcast Scottish daylight, no text or logos.',
+    electricians: 'Electrician fitting a simple ceiling light in a freshly prepared Glasgow tenement room, tidy tools and protected surfaces, soft overcast Scottish daylight, no text or logos.',
+    plumbing: 'Plumber making a small pipe repair in a tidy Glasgow home before decorating, close editorial view of careful workmanship, soft overcast Scottish daylight, no text or logos.',
+  },
+  area: (name) => `Distinctive ${name} Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.`,
+  work: {
+    'sitting-room': 'Finished West End Glasgow sandstone tenement sitting room with freshly painted walls and woodwork, ornate cornicing and soft overcast Scottish daylight, no text or logos.',
+    'shopfront-woodwork': 'Shawlands Glasgow sandstone shopfront with carefully prepared and freshly painted timber woodwork, overcast Scottish daylight, no readable signs, text or logos.',
+    'floor-restoration': 'Restored timber floorboards in a bright Dennistoun Glasgow flat, freshly sanded and sealed with tall sash windows and overcast Scottish daylight, no text or logos.',
+    'exterior-door': 'Hyndland Glasgow sandstone tenement entrance with a freshly painted timber door and clean iron railings, soft overcast Scottish daylight, no text or logos.',
+    'wall-skim-prep': 'Wall skimming and surface preparation in a Bearsden home, smooth plaster beside a window before painting, soft overcast Scottish daylight, no text or logos.',
+    'bay-window-shutters': 'Freshly painted timber shutters and crisp architrave around a Partick Glasgow tenement bay window, soft overcast Scottish daylight, no text or logos.',
+  },
 }

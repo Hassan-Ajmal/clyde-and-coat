@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { spaces } from '../content.js'
 import floorSandingImage from '../assets/images/floor-sanding.jpg'
 import heroGlasgowDoorImage from '../assets/images/hero-glasgow-door.jpg'
@@ -108,7 +108,7 @@ export default function SpacesSection() {
             <a
               key={portal.title}
               href={portal.href}
-              className="group flex min-h-[220px] flex-col justify-between rounded-[28px] border border-[#FFF0DC]/18 bg-[#790B13] p-8 text-[#FFF0DC] transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13] md:p-10"
+              className="group flex min-h-[220px] flex-col justify-between rounded-[28px] border border-[#FFF0DC]/18 bg-[#790B13] p-8 text-[#FFF0DC] transition-colors hover:bg-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13] md:p-10"
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="eyebrow eyebrow-light">{portal.eyebrow}</p>
@@ -135,3 +135,4 @@ export default function SpacesSection() {
     </section>
   )
 }
+

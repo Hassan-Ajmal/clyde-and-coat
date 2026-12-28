@@ -1,4 +1,4 @@
-import { features } from '../content.js'
+﻿import { features } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
 
@@ -23,7 +23,7 @@ export default function WhyChooseUs() {
 
           <a
             href={features.ctaHref}
-            className="group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-[#790B13] px-6 text-sm font-semibold tracking-[0.01em] text-[#FFF0DC] transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+            className="group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-[#790B13] px-6 text-sm font-semibold tracking-[0.01em] text-[#FFF0DC] transition-colors hover:bg-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
           >
             <span>{features.ctaLabel}</span>
             <Icon
@@ -55,3 +55,4 @@ export default function WhyChooseUs() {
     </section>
   )
 }
+

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+﻿import { useRef, useState } from 'react'
 import { recentWork } from '../content.js'
 import beforeImage from '../assets/images/plastering-skimming.jpg'
 import afterImage from '../assets/images/marquee-decorating.jpg'
@@ -76,14 +76,14 @@ export default function RecentWorkSection() {
           </p>
         </div>
 
-        {/* Part 1 — Interactive Before / After Comparison Slider */}
+        {/* Part 1 â€” Interactive Before / After Comparison Slider */}
         <div
           ref={frameRef}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
-          className="relative mt-12 aspect-[16/10] w-full cursor-ew-resize overflow-hidden rounded-[28px] border border-[#FFF0DC]/20 bg-[#5B080E]/50 touch-pan-y select-none"
+          className="relative mt-12 aspect-[16/10] w-full cursor-ew-resize overflow-hidden rounded-[28px] border border-[#FFF0DC]/20 bg-[#790B13]/50 touch-pan-y select-none"
         >
           {/* After layer (base) */}
           <img
@@ -159,12 +159,12 @@ export default function RecentWorkSection() {
           />
         </div>
 
-        {/* Part 2 — 6-card Recent Work Grid */}
+        {/* Part 2 â€” 6-card Recent Work Grid */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {recentWork.items.map((item) => (
             <article
               key={item.number}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#FFF0DC]/18 bg-[#5B080E]/50"
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#FFF0DC]/18 bg-[#790B13]/50"
             >
               <img
                 src={projectImages[item.imageKey]}
@@ -189,8 +189,8 @@ export default function RecentWorkSection() {
 
               {/* Top-right floating corner arrow */}
               <a
-                href="#quote"
-                aria-label={`${item.title} in ${item.area} — request a quote`}
+                href="#/contact"
+                aria-label={`${item.title} in ${item.area} â€” request a quote`}
                 className="corner-arrow absolute top-4 right-4 z-10"
               >
                 <Icon name="ArrowUpRight" className="h-4 w-4" />
@@ -212,3 +212,5 @@ export default function RecentWorkSection() {
     </section>
   )
 }
+
+

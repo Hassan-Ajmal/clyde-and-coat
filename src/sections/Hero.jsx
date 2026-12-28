@@ -1,4 +1,4 @@
-import { hero } from '../content.js'
+﻿import { hero } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import ImagePlaceholder from '../components/ImagePlaceholder.jsx'
@@ -42,7 +42,7 @@ export default function Hero() {
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
               <a
                 href={hero.primaryCta.href}
-                className="group inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#790B13] py-1.5 pr-6 pl-1.5 text-sm font-semibold tracking-[0.01em] text-[#FFF0DC] transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+                className="group inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#790B13] py-1.5 pr-6 pl-1.5 text-sm font-semibold tracking-[0.01em] text-[#FFF0DC] transition-colors hover:bg-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45">
                   <Icon name="ArrowUpRight" className="h-4 w-4" />
@@ -52,7 +52,7 @@ export default function Hero() {
 
               <a
                 href={hero.exploreCta.href}
-                className="group inline-flex min-h-12 w-fit items-center gap-3 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:text-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13]"
+                className="group inline-flex min-h-12 w-fit items-center gap-3 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:text-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13]"
               >
                 <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-line bg-surface">
                   {hero.image && (
@@ -124,3 +124,4 @@ export default function Hero() {
     </section>
   )
 }
+
