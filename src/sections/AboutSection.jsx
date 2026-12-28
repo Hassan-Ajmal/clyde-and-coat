@@ -73,7 +73,7 @@ export default function AboutSection() {
   return (
     <section
       id={about.id}
-      className="scroll-mt-24 bg-[#FFF0DC] py-20 text-[#790B13] md:py-28 lg:py-32"
+      className="scroll-mt-24 bg-[#F3EFE8] py-20 text-[#1B221F] md:py-28 lg:py-32"
     >
       <Container>
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -81,20 +81,20 @@ export default function AboutSection() {
           <Reveal as="div" className="lg:col-span-6">
             <p className="eyebrow mb-6">{about.eyebrow}</p>
 
-            <h2 className="heading-section font-semibold text-balance text-[#790B13]">
+            <h2 className="heading-section font-semibold text-balance text-[#1B221F]">
               {headingStart}
               <span className="heading-accent">{about.headingItalic}</span>
               {headingEnd}
             </h2>
 
-            <p className="mt-6 max-w-xl text-base leading-[1.65] text-[#790B13]/72">
+            <p className="mt-6 max-w-xl text-base leading-[1.65] text-[#1B221F]/72">
               {about.text}
             </p>
 
             {expanded && (
               <p
                 id="about-more-copy"
-                className="mt-4 max-w-xl text-base leading-[1.65] text-[#790B13]/72"
+                className="mt-4 max-w-xl text-base leading-[1.65] text-[#1B221F]/72"
               >
                 {about.moreText}
               </p>
@@ -105,7 +105,7 @@ export default function AboutSection() {
               aria-expanded={expanded}
               aria-controls="about-more-copy"
               onClick={() => setExpanded((prev) => !prev)}
-              className="group mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#790B13]/22 px-5 py-2 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:border-[#790B13] hover:bg-[#790B13] hover:text-[#FFF0DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+              className="group mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#1B221F]/22 px-5 py-2 text-sm font-semibold tracking-[0.01em] text-[#1B221F] transition-colors hover:border-[#1B221F] hover:bg-[#1E2723] hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
             >
               <span>{expanded ? about.readLessLabel : about.readMoreLabel}</span>
               <Icon
@@ -118,14 +118,14 @@ export default function AboutSection() {
 
             <dl
               ref={statsRef}
-              className="mt-12 border-b border-[#790B13]/18"
+              className="mt-12 border-b border-[#1B221F]/18"
             >
               {about.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="grid grid-cols-1 items-baseline gap-1 border-t border-[#790B13]/18 py-6 sm:grid-cols-12 sm:gap-4"
+                  className="grid grid-cols-1 items-baseline gap-1 border-t border-[#1B221F]/18 py-6 sm:grid-cols-12 sm:gap-4"
                 >
-                  <dt className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-none font-semibold tracking-[-0.02em] text-[#790B13] tabular-nums sm:col-span-5">
+                  <dt className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-none font-semibold tracking-[-0.02em] text-[#1B221F] tabular-nums sm:col-span-5">
                     {typeof stat.value === 'number' ? (
                       <CountUpValue
                         target={stat.value}
@@ -136,7 +136,7 @@ export default function AboutSection() {
                       stat.display
                     )}
                   </dt>
-                  <dd className="text-sm font-medium tracking-[0.01em] text-[#790B13]/72 sm:col-span-7 sm:text-base">
+                  <dd className="text-sm font-medium tracking-[0.01em] text-[#1B221F]/72 sm:col-span-7 sm:text-base">
                     {stat.label}
                   </dd>
                 </div>
@@ -146,7 +146,7 @@ export default function AboutSection() {
 
           {/* Right column: tall rounded-[28px] aspect-[4/5] photo */}
           <Reveal as="div" delay={100} className="lg:col-span-6">
-            <div className="group image-reveal relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#790B13]/5">
+            <div className="group image-reveal relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#FAF7F2]">
               <img
                 src={plasteringSkimmingImage}
                 alt={about.imageAlt}

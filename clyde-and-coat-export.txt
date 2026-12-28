@@ -1,0 +1,3517 @@
+=== SRC DIRECTORY TREE ===
+
+src/
+  App.jsx
+  assets/images/commercial-painting.jpg
+  assets/images/floor-sanding.jpg
+  assets/images/hero-glasgow-door.jpg
+  assets/images/marquee-decorating.jpg
+  assets/images/plastering-skimming.jpg
+  components/FloatingDock.jsx
+  components/ImagePlaceholder.jsx
+  components/MobileContactBar.jsx
+  components/ui/Button.jsx
+  components/ui/Card.jsx
+  components/ui/Container.jsx
+  components/ui/Icon.jsx
+  components/ui/Section.jsx
+  content.js
+  index.css
+  main.jsx
+  sections/AboutSection.jsx
+  sections/AreasFaqSection.jsx
+  sections/BentoServices.jsx
+  sections/Contact.jsx
+  sections/Cta.jsx
+  sections/Faq.jsx
+  sections/Features.jsx
+  sections/Footer.jsx
+  sections/Hero.jsx
+  sections/Navbar.jsx
+  sections/PhotoMarquee.jsx
+  sections/Pricing.jsx
+  sections/ProcessSection.jsx
+  sections/RecentWorkSection.jsx
+  sections/Services.jsx
+  sections/SpacesSection.jsx
+  sections/Testimonials.jsx
+  sections/WhyChooseUs.jsx
+
+=== FILE: package.json ===
+{"dependencies":{"lucide-react":"^0.469.0","react":"^19.0.0","react-dom":"^19.0.0"},"devDependencies":{"@tailwindcss/vite":"^4.0.0","@vitejs/plugin-react":"^4.3.4","tailwindcss":"^4.0.0","vite":"^6.0.7"},"name":"site-starter","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"1.0.0"}
+
+=== FILE: index.html ===
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Re-skin: update title + description per client (also edit src/content.js) -->
+    <title>Clyde &amp; Coat | Painters &amp; Decorators in Glasgow</title>
+    <meta
+      name="description"
+      content="Clyde &amp; Coat — painters and decorators in Glasgow. Interior and exterior painting with careful preparation, tidy work and a clean finish."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+=== FILE: src/index.css ===
+@import "tailwindcss";
+
+/*
+  Design tokens — Clyde & Coat strict two-color palette.
+  Deep Burgundy (#790B13) + Warm Ivory Cream (#FFF0DC).
+  Hover-only burgundy: #5B080E. All tints derived from opacity only.
+  Usage in JSX: bg-paper, bg-surface, bg-deep, text-ink, text-muted, bg-accent, border-line, font-display, rounded-card
+*/
+@theme {
+  --color-paper: #fff0dc; /* warm ivory cream canvas */
+  --color-surface: rgba(121, 11, 19, 0.05); /* soft blush-ivory alt band */
+  --color-deep: #790b13; /* deep burgundy dark bands */
+  --color-ink: #790b13; /* deep burgundy primary ink */
+  --color-muted: rgba(121, 11, 19, 0.72); /* muted burgundy body copy */
+  --color-line: rgba(121, 11, 19, 0.18); /* burgundy hairline border */
+  --color-accent: #790b13; /* primary accent on light bands */
+  --color-accent-dark: #5b080e; /* darker burgundy hover only */
+  --color-accent-soft: rgba(121, 11, 19, 0.08); /* soft burgundy tint */
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+
+  --radius-card: 1rem;
+  --radius-btn: 0.625rem;
+}
+
+:root {
+  --bg: #fff0dc;
+  --surface: rgba(121, 11, 19, 0.05);
+  --deep: #790b13;
+  --ink: #790b13;
+  --muted: rgba(121, 11, 19, 0.72);
+  --line: rgba(121, 11, 19, 0.18);
+  --accent: #790b13;
+  --accent-hover: #5b080e;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+/* Consistent editorial typography helpers */
+.heading-hero {
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 6.2vw, 5.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.heading-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.heading-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: #790b13;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #790b13;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #790b13;
+}
+
+.eyebrow-light {
+  color: #fff0dc;
+}
+
+.eyebrow-light::before {
+  background-color: #fff0dc;
+}
+
+/* Floating corner arrow button (↗) */
+.corner-arrow {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #fff0dc;
+  color: #790b13;
+  transition: transform 300ms var(--ease-editorial);
+}
+
+.group:hover .corner-arrow,
+.group:focus-within .corner-arrow {
+  transform: rotate(45deg);
+}
+
+/* Consistent section rhythm — use the Section component, don't invent paddings */
+::selection {
+  background: rgba(121, 11, 19, 0.16);
+}
+
+@keyframes gentle-rise {
+  from {
+    opacity: 0.92;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-rise {
+  animation: gentle-rise 0.65s var(--ease-editorial) both;
+}
+
+.animate-gentle-rise-delay {
+  animation: gentle-rise 0.75s var(--ease-editorial) 0.1s both;
+}
+
+/* ============================================================
+   Motion System — compositor-only (transform / opacity)
+   Reused across sections; disabled under prefers-reduced-motion.
+   ============================================================ */
+
+/* 1. Seamless horizontal marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll var(--marquee-duration, 28s) linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* 2. Fade-rise scroll reveal (toggled via IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 700ms var(--ease-editorial),
+    transform 700ms var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3. Card hover lift */
+.card-lift {
+  transition: transform 350ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.card-lift:hover,
+.card-lift:focus-within {
+  transform: translate3d(0, -3px, 0);
+}
+
+/* 4. Bento hover/focus drawer slide */
+.bento-drawer {
+  background-color: #fff0dc;
+  color: #790b13;
+  transform: translate3d(0, 100%, 0);
+  transition: transform 420ms var(--ease-editorial);
+}
+
+.group:hover .bento-drawer,
+.group:focus-within .bento-drawer {
+  transform: translate3d(0, 0, 0);
+}
+
+/* 5. Hairline / brush-stroke draw accent */
+.hairline-draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-editorial);
+}
+
+.is-visible .hairline-draw,
+.hairline-draw.is-visible {
+  transform: scaleX(1);
+}
+
+/* 6. Ghosted outline display text (reused in later marquee) */
+.text-outline-canvas {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-paper) 28%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hairline-draw {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .bento-drawer {
+    transform: none;
+    transition: none;
+  }
+
+  .card-lift:hover,
+  .card-lift:focus-within,
+  .group:hover .corner-arrow,
+  .group:focus-within .corner-arrow {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+=== FILE: src/App.jsx ===
+import Navbar from './sections/Navbar.jsx'
+import MobileContactBar from './components/MobileContactBar.jsx'
+import FloatingDock from './components/FloatingDock.jsx'
+import Hero from './sections/Hero.jsx'
+import PhotoMarquee from './sections/PhotoMarquee.jsx'
+import BentoServices from './sections/BentoServices.jsx'
+import AboutSection from './sections/AboutSection.jsx'
+import SpacesSection from './sections/SpacesSection.jsx'
+import ProcessSection from './sections/ProcessSection.jsx'
+import WhyChooseUs from './sections/WhyChooseUs.jsx'
+import RecentWorkSection from './sections/RecentWorkSection.jsx'
+import AreasFaqSection from './sections/AreasFaqSection.jsx'
+import Contact from './sections/Contact.jsx'
+import Footer from './sections/Footer.jsx'
+
+/*
+  Page = stack of sections. To reorder/remove for a client,
+  edit this list only. New section? Add it in src/sections/,
+  put its copy in src/content.js, drop it in here.
+*/
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <main className="overflow-x-clip">
+        <Hero />
+        <PhotoMarquee />
+        <BentoServices />
+        <AboutSection />
+        <SpacesSection />
+        <ProcessSection />
+        <WhyChooseUs />
+        <RecentWorkSection />
+        <AreasFaqSection />
+        <Contact />
+      </main>
+      <Footer />
+      <FloatingDock />
+      <MobileContactBar />
+    </>
+  )
+}
+
+=== FILE: src/content.js ===
+import heroImage from './assets/images/hero-glasgow-door.jpg'
+import marqueeImage from './assets/images/marquee-decorating.jpg'
+
+/*
+  ============================================================
+  EDIT THIS FILE FIRST — all Clyde & Coat copy lives here.
+  Re-skinning for a client = edit this file + colors in
+  src/index.css + title/meta in index.html. Nothing else.
+  Never invent client facts or prices: replace placeholders
+  with real info from the client, or leave them clearly marked.
+  ============================================================
+*/
+
+export const business = {
+  name: 'Clyde & Coat',
+  shortName: 'Clyde & Coat',
+  tagline: 'Painting & decorating for Glasgow homes and spaces.',
+  phone: '0141 000 0000', // DUMMY — replace with the real number before launch
+  phoneHref: 'tel:01410000000', // DUMMY — matches the dummy number above
+  email: 'hello@example.com', // DUMMY — replace with the real email before launch
+  address: 'Glasgow — full address to be confirmed', // TODO: placeholder, add real address
+  hours: [
+    // TODO: placeholder — replace with real opening hours
+    { days: 'Opening hours', time: 'To be confirmed' },
+  ],
+  serviceArea: 'Serving Glasgow and nearby areas',
+}
+
+export const navLinks = [
+  { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#work' },
+  { label: 'Areas', href: '#areas' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#quote' },
+]
+
+export const quoteCta = { label: 'Get a free quote', href: '#quote' }
+
+export const mobileBar = {
+  call: 'Call',
+  email: 'Email',
+  quote: 'Quote',
+}
+
+export const hero = {
+  eyebrow: 'Clyde & Coat · Glasgow',
+  heading: 'Trusted painters & decorators in Glasgow',
+  headingItalic: '& decorators',
+  sub: 'From a single bay-window room to a full tenement flat or shopfront. Careful preparation, tidy dust sheets, and a written quote before any work begins.',
+  trustLine: 'Written quotes · Full surface prep · Interior & exterior',
+  primaryCta: { label: 'Get a free quote', href: '#quote' },
+  secondaryCta: { label: 'Call', href: business.phoneHref },
+  exploreCta: { label: 'Explore our recent work', href: '#work' },
+  points: ['Written quotes', 'Full surface prep', 'Interior & exterior'],
+  // Imported from src/assets/images so Vite bundles and hashes it safely
+  image: heroImage,
+  imageAlt: 'Glasgow sandstone tenement street, freshly painted deep teal front door, black iron railings, overcast Scottish light',
+  imagePlaceholder: {
+    label: 'Glasgow sandstone tenement street, freshly painted deep teal front door, black iron railings, overcast Scottish light',
+  },
+}
+
+export const photoMarquee = {
+  label: 'Decorating services',
+  image: marqueeImage,
+  imageAlt:
+    'Freshly decorated Glasgow sandstone tenement bay-window room with deep teal woodwork, warm sand walls, ornate cornicing, canvas dust sheets and wooden stepladder',
+  items: [
+    'Exterior decorating',
+    'Wallpaper hanging',
+    'Interior painting',
+    'Floor sanding',
+    'Commercial decorating',
+  ],
+}
+
+export const about = {
+  id: 'about',
+  eyebrow: 'Our company',
+  heading: 'Quiet, methodical craftsmanship across the city',
+  headingItalic: 'craftsmanship',
+  text: 'We decorate homes, offices, cafes and listed interiors across Glasgow. Every job starts with the surfaces: proper filling, sanding and priming before a brush or roller goes near the finish coat.',
+  readMoreLabel: 'Read more',
+  readLessLabel: 'Read less',
+  moreText:
+    'Furniture is moved and sheeted down before any dust is made, and woodwork, cornicing and walls are prepared in sequence so finish coats sit evenly under changing Scottish light. When a room needs plastering, joinery or small repairs first, we coordinate those trades alongside the decorating.',
+  imageAlt:
+    'Decorator skimming a tall wall with a plastering trowel inside a Glasgow sandstone tenement bay-window room with ornate cornicing, wooden shutters and canvas dust sheets',
+  stats: [
+    { value: 9, label: 'Decorating & trade services' },
+    { value: 10, label: 'Glasgow areas covered' },
+    { value: null, display: 'Written quote', label: 'Before any work begins' },
+  ],
+}
+
+export const bentoServices = {
+  id: 'services',
+  eyebrow: 'What we do',
+  heading: 'Painting, decorating',
+  headingItalic: 'and the trades around it',
+  sub: 'Five core jobs we take on most often across Glasgow. Every project starts with a written quote and a clear plan for the space.',
+  allServicesLabel: 'All services',
+  hideServicesLabel: 'Hide full list',
+  readMoreLabel: 'Read more',
+  mapCard: {
+    eyebrow: 'Service coverage',
+    title: 'Areas we cover',
+    text: 'Ten Glasgow neighbourhoods and surrounding towns, quoted in writing.',
+    ctaLabel: 'View all 10 areas',
+    ctaHref: '#areas',
+    pins: [
+      { label: 'Milngavie', x: 38, y: 18 },
+      { label: 'Bearsden', x: 32, y: 31 },
+      { label: 'West End', x: 34, y: 49 },
+      { label: 'Glasgow', x: 52, y: 52, primary: true },
+      { label: 'Paisley', x: 18, y: 66 },
+      { label: 'Shawlands', x: 50, y: 74 },
+    ],
+  },
+  cards: [
+    {
+      index: '01',
+      icon: 'PaintRoller',
+      title: 'Interior Painting',
+      text: 'Walls, ceilings, woodwork and radiators prepped properly and finished in the colour you choose.',
+      href: '#quote',
+      image: marqueeImage,
+      imageAlt:
+        'Freshly painted Glasgow sandstone tenement bay-window room with protected floor sheets',
+    },
+    {
+      index: '02',
+      icon: 'ShieldCheck',
+      title: 'Exterior Painting',
+      text: 'Render, stonework, fascia, doors and window frames cleaned back and coated for Glasgow weather.',
+      href: '#quote',
+      image: heroImage,
+      imageAlt:
+        'Glasgow sandstone tenement front door and iron railings in overcast daylight',
+    },
+    {
+      index: '03',
+      icon: 'Sparkles',
+      title: 'Commercial Decorating',
+      text: 'Offices, cafes and shopfronts painted around opening hours with low-odour finishes where needed.',
+      href: '#quote',
+      image: null,
+      placeholderNote: 'Photo slot — commercial interior',
+    },
+    {
+      index: '04',
+      icon: 'Hammer',
+      title: 'Floor Sanding & Trades',
+      text: 'Timber floor sanding and sealing alongside plastering, joinery and related trades.',
+      href: '#quote',
+      image: null,
+      placeholderNote: 'Photo slot — floor sanding',
+    },
+    {
+      index: '05',
+      icon: 'Wrench',
+      title: 'Stone Cleaning & Plastering',
+      text: 'Gentle masonry cleaning, skimming and surface repairs before finish coats go on.',
+      href: '#quote',
+      image: null,
+      placeholderNote: 'Photo slot — stonework & plastering',
+    },
+  ],
+}
+
+export const spaces = {
+  id: 'spaces',
+  readMoreLabel: 'Read more',
+  readLessLabel: 'Read less',
+  rows: [
+    {
+      id: 'interiors',
+      eyebrow: 'Interiors',
+      heading: 'Calm, lasting interiors',
+      headingItalic: 'interiors',
+      text: 'Walls, ceilings, woodwork and radiators prepped properly and finished in the colour you choose.',
+      moreText:
+        'From single bay-window rooms to full tenement flats, every surface is filled, sanded and primed before finish coats go on so sheen and tone stay even in changing light.',
+      imageAlt:
+        'Decorator sanding traditional timber floorboards inside a bright Glasgow tenement room with tall sash window and ornate cornicing',
+    },
+    {
+      id: 'exteriors',
+      eyebrow: 'Exteriors',
+      heading: 'Weather-ready exteriors',
+      headingItalic: 'exteriors',
+      text: 'Render, stonework, fascia, doors and window frames cleaned back and coated to stand up to Glasgow weather.',
+      moreText:
+        'We check timber and masonry joints first, repair loose areas, and apply breathable primer and weather-resistant finish coats suited to Scottish rain and wind.',
+      imageAlt:
+        'Freshly painted Glasgow sandstone tenement entrance door with black iron railings in overcast daylight',
+    },
+  ],
+  portals: [
+    {
+      eyebrow: 'Homes & flats',
+      title: 'Domestic Decorating',
+      text: 'Single rooms, bay-window lounges, full tenement flats and exteriors quoted in writing.',
+      href: '#quote',
+    },
+    {
+      eyebrow: 'Business spaces',
+      title: 'Commercial Decorating',
+      text: 'Offices, cafes and shopfronts painted around your opening hours with low-odour finishes.',
+      href: '#quote',
+    },
+  ],
+}
+
+export const featuredServices = {
+  id: 'featured-services',
+  eyebrow: 'What we do',
+  heading: 'Painting, decorating and the trades around it',
+  sub: 'Four of the jobs we take on most often. Each one starts with a written quote and a clear plan for the space.',
+  items: [
+    {
+      title: 'Interior Painting',
+      heading: 'Calm, even interiors built to last',
+      text: 'Walls, ceilings, woodwork and radiators prepped properly and finished in the colour you choose.',
+      photo: null,
+      photoDescription:
+        'Placeholder photo — a calm, freshly painted living room with a bay window and dust sheets folded away.',
+      imageAlt: 'Placeholder photo — freshly painted interior room',
+    },
+    {
+      title: 'Exterior Painting',
+      heading: 'Weatherproof masonry & woodwork',
+      text: 'Render, stonework, fascia, doors and window frames cleaned back and coated to stand up to Glasgow weather.',
+      photo: null,
+      photoDescription:
+        'Placeholder photo — a tenement exterior with fresh woodwork paint and scaffolding at the edge of frame.',
+      imageAlt: 'Placeholder photo — exterior masonry and painted woodwork',
+    },
+    {
+      title: 'Commercial Decorating',
+      text: 'Offices, cafes and shopfronts painted around your opening hours with low-odour finishes where needed.',
+      photo: null,
+      photoDescription:
+        'Placeholder photo — a cafe interior being painted before opening, counter covered with protective sheets.',
+      imageAlt: 'Placeholder photo — commercial space being decorated',
+    },
+    {
+      title: 'Floor Sanding & Trades',
+      text: 'Floor sanding and sealing alongside plastering, joinery and other trades so one team handles the sequence.',
+      photo: null,
+      photoDescription:
+        'Placeholder photo — timber floor mid-sanding with a floor sander and extraction hose in a bright room.',
+      imageAlt: 'Placeholder photo — timber floor being sanded',
+    },
+  ],
+}
+
+export const services = {
+  id: 'services',
+  eyebrow: 'Full service list',
+  heading: 'Services',
+  sub: 'Painting and decorating is the core of what we do, with the trades that usually sit alongside it. Ask if your job needs something not listed here.',
+  // No prices invented: each job is covered by a written quote.
+  items: [
+    { icon: 'PaintRoller', title: 'Domestic Painters', text: 'Interior and exterior painting for flats, tenements and houses.' },
+    { icon: 'Sparkles', title: 'Commercial Painters', text: 'Decorating for offices, shops, cafes and other working spaces.' },
+    { icon: 'Hammer', title: 'Floor Sanding', text: 'Sanding, gap filling and sealing for timber floors.' },
+    { icon: 'Wrench', title: 'Tiling & Scaffolding', text: 'Wall and floor tiling, plus scaffolding arranged for taller work.' },
+    { icon: 'Sparkles', title: 'Stone Cleaning', text: 'Gentle cleaning of stonework and masonry to lift built-up grime.' },
+    { icon: 'Hammer', title: 'Plastering', text: 'Patching, skimming and repair work to give paint a sound surface.' },
+    { icon: 'Wrench', title: 'Joinery', text: 'Doors, skirting, shelving and trim fitted or repaired before painting.' },
+    { icon: 'Zap', title: 'Electricians', text: 'Lighting and fittings checked or fitted by a qualified electrician.' },
+    { icon: 'Droplets', title: 'Plumbing', text: 'Small plumbing repairs sorted before decorating starts.' },
+  ],
+}
+
+export const process = {
+  id: 'process',
+  eyebrow: 'How we work',
+  heading: 'From colour to finish',
+  headingItalic: 'finish',
+  sub: 'Every project follows a calm, predictable sequence so you always know what happens next and when the space will be ready.',
+  ctaLabel: 'Get a free quote',
+  ctaHref: '#quote',
+  marqueeWord: 'CLYDE & COAT',
+  accordion: [
+    {
+      number: '01',
+      title: 'Colour consultation',
+      text: 'We talk through sheen levels, undertones and natural light in each room, and bring sample pots so you can test finishes on your own walls before committing.',
+    },
+    {
+      number: '02',
+      title: 'Surface preparation',
+      text: 'Cracks are raked and filled, woodwork is rubbed down, and bare patches are primed properly so finish coats go onto a sound, even base.',
+    },
+    {
+      number: '03',
+      title: 'Protecting your home',
+      text: 'Smaller items are moved aside, furniture is wrapped, and clean canvas dust sheets cover floors, stairs and fittings throughout the job.',
+    },
+    {
+      number: '04',
+      title: 'Final walkthrough',
+      text: 'Once the last coat dries, tools and sheets are cleared away, rooms are left tidy, and we walk through every surface together before signing off.',
+    },
+  ],
+  items: [
+    {
+      number: '01',
+      title: 'Choose your colours',
+      text: 'Finishes and sample pots matched to your room and light.',
+    },
+    {
+      number: '02',
+      title: 'Prepare the surfaces',
+      text: 'Furniture covered, surfaces filled, sanded and primed.',
+    },
+    {
+      number: '03',
+      title: 'Paint and finish',
+      text: 'Even coats, daily tidy-up and a final walkthrough.',
+    },
+  ],
+}
+
+export const features = {
+  id: 'why-us',
+  eyebrow: 'Why Clyde & Coat',
+  heading: 'What you can expect',
+  headingItalic: 'expect',
+  ctaLabel: 'Get in touch',
+  ctaHref: '#quote',
+  items: [
+    {
+      icon: 'ReceiptText',
+      title: 'A written quote',
+      text: 'Clear, itemised pricing agreed before any brush touches the wall.',
+    },
+    {
+      icon: 'ShieldCheck',
+      title: 'Care for your property',
+      text: 'Furniture masked, floors protected, and rooms left tidy at the end of each day.',
+    },
+    {
+      icon: 'Sparkles',
+      title: 'Help choosing finishes',
+      text: 'Practical advice on sheen levels, period colours, and durable primers for Glasgow homes.',
+    },
+    {
+      icon: 'PaintRoller',
+      title: 'More than painting',
+      text: 'Plastering, skimming, sash woodwork, and floor sanding handled by one team.',
+    },
+  ],
+}
+
+export const recentWork = {
+  id: 'work',
+  eyebrow: 'Recent work',
+  heading: 'Rooms across Glasgow',
+  headingItalic: 'Glasgow',
+  sub: 'Drag the handle to compare preparation work against a finished interior, then browse six decorating examples from across the city.',
+  comparison: {
+    ariaLabel: 'Compare skim-coat wall preparation and finished interior decorating',
+    beforeLabel: 'Before · Prep',
+    afterLabel: 'After · Finish',
+    beforeAlt:
+      'Decorator skimming a Glasgow tenement wall with fresh plaster during surface preparation',
+    afterAlt:
+      'Freshly decorated Glasgow sandstone tenement bay-window room with finished walls, painted woodwork and canvas dust sheets',
+  },
+  items: [
+    {
+      number: '01',
+      title: 'Sitting room',
+      area: 'West End',
+      imageKey: 'marquee',
+      objectPosition: 'object-center',
+      imageAlt: 'Glasgow tenement bay-window sitting room freshly decorated with ornate cornicing',
+    },
+    {
+      number: '02',
+      title: 'Shopfront woodwork',
+      area: 'Shawlands',
+      imageKey: 'commercial',
+      objectPosition: 'object-center',
+      imageAlt: 'Decorator painting a deep burgundy timber shopfront on a Glasgow sandstone street',
+    },
+    {
+      number: '03',
+      title: 'Floor restoration',
+      area: 'Dennistoun',
+      imageKey: 'floor',
+      objectPosition: 'object-center',
+      imageAlt: 'Timber floorboards being sanded inside a bright Glasgow flat with tall sash windows',
+    },
+    {
+      number: '04',
+      title: 'Exterior door',
+      area: 'Hyndland',
+      imageKey: 'door',
+      objectPosition: 'object-center',
+      imageAlt: 'Freshly painted Glasgow sandstone tenement front door with wrought iron railings',
+    },
+    {
+      number: '05',
+      title: 'Wall skim & prep',
+      area: 'Bearsden',
+      imageKey: 'plaster',
+      objectPosition: 'object-center',
+      imageAlt: 'Plasterer skimming a tall bay-window wall before priming and painting',
+    },
+    {
+      number: '06',
+      title: 'Bay window shutters',
+      area: 'Partick',
+      imageKey: 'marquee',
+      objectPosition: 'object-right',
+      imageAlt: 'Painted timber window shutters and deep architrave around a Glasgow bay window',
+    },
+  ],
+}
+
+export const areas = {
+  id: 'areas',
+  eyebrow: 'Areas we cover',
+  heading: 'Glasgow and the surrounding towns',
+  sub: 'If you are nearby and do not see your area listed, get in touch and we will let you know.',
+  items: [
+    'West End',
+    'Dennistoun',
+    'Shawlands',
+    'Hyndland',
+    'Partick',
+    'Bearsden',
+    'Milngavie',
+    'Newton Mearns',
+    'Bishopbriggs',
+    'Paisley',
+  ],
+}
+
+/*
+  Pricing was not supplied for Clyde & Coat. Do not invent rates —
+  add real prices or packages here once the client provides them.
+*/
+export const pricing = {
+  id: 'pricing',
+  eyebrow: 'Pricing',
+  heading: 'Every job is quoted in writing',
+  sub: 'Pricing details to be supplied. Call or send a request for a free written quote.',
+  plans: [],
+}
+
+/*
+  SAMPLE PLACEHOLDERS ONLY — not real reviews. Replace with genuine,
+  attributed client feedback before launch. No star ratings or review counts.
+*/
+export const testimonials = {
+  id: 'reviews',
+  eyebrow: 'Sample feedback (placeholder)',
+  heading: 'Sample testimonials (placeholder)',
+  items: [
+    {
+      quote:
+        'Sample placeholder — thorough filling and sanding before any paint went on, and every room was left clean each evening.',
+      name: 'Sample placeholder A',
+      detail: 'Preparation & interior finish · Replace before launch',
+    },
+    {
+      quote:
+        'Sample placeholder — the written quote laid out every surface clearly with no surprises when the work finished.',
+      name: 'Sample placeholder B',
+      detail: 'Written quote & clarity · Replace before launch',
+    },
+    {
+      quote:
+        'Sample placeholder — dust sheets went down straight away and the woodwork finish looks crisp in both morning and evening light.',
+      name: 'Sample placeholder C',
+      detail: 'Tidy finish · Replace before launch',
+    },
+  ],
+}
+
+export const faq = {
+  id: 'faq',
+  eyebrow: 'Planning a project',
+  heading: 'Frequently asked questions',
+  headingItalic: 'questions',
+  imageAlt:
+    'Freshly decorated Glasgow sandstone tenement bay-window room with ornate cornicing, painted woodwork and protective canvas dust sheets',
+  items: [
+    {
+      q: 'Do you offer free written quotes?',
+      a: 'Yes. We visit the space, talk through the work and send an itemised written quote with no obligation before any work begins.',
+    },
+    {
+      q: 'Can you paint just one room?',
+      a: 'Yes. Single rooms are a normal job for us, from a bay-window bedroom or sitting room to a hallway.',
+    },
+    {
+      q: 'How do you protect furniture and floors?',
+      a: 'Smaller items are moved aside, furniture is covered, and clean dust sheets protect floors, stairs and fittings throughout.',
+    },
+    {
+      q: 'Do you work in commercial premises?',
+      a: 'Yes. We decorate offices, cafes and shopfronts, planned around opening hours with low-odour finishes where needed.',
+    },
+    {
+      q: 'Do you plaster or repair walls before painting?',
+      a: 'Yes. Patching, skimming, filling and sanding can be handled first so the finish coat goes onto a sound, even surface.',
+    },
+  ],
+}
+
+export const cta = {
+  heading: 'Have a room, flat or shopfront in mind?',
+  text: 'Tell us what needs painting or decorating and we will arrange a visit and a written quote.',
+  button: { label: 'Get a free quote', href: '#quote' },
+}
+
+export const contact = {
+  id: 'quote',
+  eyebrow: 'Contact',
+  heading: 'Request a free quote',
+  sub: 'Tell us about the space and the work needed. We will follow up with a clear written quote before anything begins.',
+  talkLabel: 'Prefer to talk?',
+  // Front-end only form. Opens pre-filled mailto to dummy email on submit.
+  formAction: '',
+  services: [
+    'Domestic Painters',
+    'Commercial Painters',
+    'Floor Sanding',
+    'Tiling & Scaffolding',
+    'Stone Cleaning',
+    'Plastering',
+    'Joinery',
+    'Electricians',
+    'Plumbing',
+    'Something else',
+  ],
+}
+
+export const footer = {
+  location: 'Glasgow, Scotland',
+  copyright: '© 2026 Clyde & Coat · Fictional test site',
+  wordmark: 'GLASGOW',
+}
+
+=== FILE: src/sections/AboutSection.jsx ===
+import { useEffect, useRef, useState } from 'react'
+import { about } from '../content.js'
+import plasteringSkimmingImage from '../assets/images/plastering-skimming.jpg'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const [headingStart, headingEnd] = about.heading.split(about.headingItalic)
+
+function getPrefersReducedMotion() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function CountUpValue({ target, active, reducedMotion }) {
+  const [count, setCount] = useState(reducedMotion ? target : 0)
+
+  useEffect(() => {
+    if (!active) return
+    if (reducedMotion) {
+      setCount(target)
+      return
+    }
+
+    let rafId = 0
+    const duration = 900
+    const startTime = performance.now()
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(eased * target))
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step)
+      }
+    }
+
+    rafId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(rafId)
+  }, [active, target, reducedMotion])
+
+  return <>{count}</>
+}
+
+export default function AboutSection() {
+  const statsRef = useRef(null)
+  const [reducedMotion] = useState(getPrefersReducedMotion)
+  const [expanded, setExpanded] = useState(false)
+  const [statsVisible, setStatsVisible] = useState(reducedMotion)
+
+  useEffect(() => {
+    if (reducedMotion || statsVisible) return
+    const node = statsRef.current
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setStatsVisible(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setStatsVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 }
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [reducedMotion, statsVisible])
+
+  return (
+    <section
+      id={about.id}
+      className="scroll-mt-24 bg-[#FFF0DC] py-20 text-[#790B13] md:py-28 lg:py-32"
+    >
+      <Container>
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left column: editorial copy + expandable detail + count-up stat rows */}
+          <div className="lg:col-span-6">
+            <p className="eyebrow mb-6">{about.eyebrow}</p>
+
+            <h2 className="heading-section font-semibold text-balance text-[#790B13]">
+              {headingStart}
+              <span className="heading-accent">{about.headingItalic}</span>
+              {headingEnd}
+            </h2>
+
+            <p className="mt-6 max-w-xl text-base leading-[1.65] text-[#790B13]/72">
+              {about.text}
+            </p>
+
+            {expanded && (
+              <p
+                id="about-more-copy"
+                className="mt-4 max-w-xl text-base leading-[1.65] text-[#790B13]/72"
+              >
+                {about.moreText}
+              </p>
+            )}
+
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls="about-more-copy"
+              onClick={() => setExpanded((prev) => !prev)}
+              className="group mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#790B13]/22 px-5 py-2 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:border-[#790B13] hover:bg-[#790B13] hover:text-[#FFF0DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+            >
+              <span>{expanded ? about.readLessLabel : about.readMoreLabel}</span>
+              <Icon
+                name="Plus"
+                className={`h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] ${
+                  expanded ? 'rotate-45' : ''
+                }`}
+              />
+            </button>
+
+            <dl
+              ref={statsRef}
+              className="mt-12 border-b border-[#790B13]/18"
+            >
+              {about.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="grid grid-cols-1 items-baseline gap-1 border-t border-[#790B13]/18 py-6 sm:grid-cols-12 sm:gap-4"
+                >
+                  <dt className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-none font-semibold tracking-[-0.02em] text-[#790B13] tabular-nums sm:col-span-5">
+                    {typeof stat.value === 'number' ? (
+                      <CountUpValue
+                        target={stat.value}
+                        active={statsVisible}
+                        reducedMotion={reducedMotion}
+                      />
+                    ) : (
+                      stat.display
+                    )}
+                  </dt>
+                  <dd className="text-sm font-medium tracking-[0.01em] text-[#790B13]/72 sm:col-span-7 sm:text-base">
+                    {stat.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Right column: tall rounded-[28px] aspect-[4/5] photo */}
+          <div className="lg:col-span-6">
+            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#790B13]/5">
+              <img
+                src={plasteringSkimmingImage}
+                alt={about.imageAlt}
+                width="1200"
+                height="1500"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
+              />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+=== FILE: src/sections/AreasFaqSection.jsx ===
+import { useState } from 'react'
+import { areas, faq, testimonials } from '../content.js'
+import marqueeDecoratingImage from '../assets/images/marquee-decorating.jpg'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const [headingStart, headingEnd] = faq.heading.split(faq.headingItalic)
+
+export default function AreasFaqSection() {
+  const [openIndex, setOpenIndex] = useState(0)
+
+  function handleToggle(index) {
+    setOpenIndex((prev) => (prev === index ? -1 : index))
+  }
+
+  return (
+    <section className="overflow-x-clip bg-[#FFF0DC] text-[#790B13]">
+      {/* 1. Top Band — Mixed-Font Areas Marquee */}
+      <div
+        id={areas.id}
+        className="scroll-mt-24 border-y border-[#790B13]/15 py-10 md:py-14"
+      >
+        <Container className="mb-6">
+          <p className="eyebrow">{areas.eyebrow}</p>
+        </Container>
+
+        <div className="marquee-viewport w-full" aria-label={areas.heading}>
+          <div
+            className="marquee-track items-center"
+            style={{ '--marquee-duration': '34s' }}
+          >
+            {[0, 1].map((copyIndex) => (
+              <div
+                key={copyIndex}
+                aria-hidden={copyIndex === 1}
+                className="flex shrink-0 items-center gap-8 pr-8 md:gap-12 md:pr-12"
+              >
+                {areas.items.map((area, index) => {
+                  const isItalic = index % 2 === 1
+                  return (
+                    <span
+                      key={`${copyIndex}-${area}`}
+                      className="flex shrink-0 items-center gap-8 md:gap-12"
+                    >
+                      <span
+                        className={
+                          isItalic
+                            ? 'font-display text-[clamp(2.1rem,5vw,4.25rem)] leading-none font-medium tracking-[-0.015em] whitespace-nowrap text-[#790B13] italic'
+                            : 'font-sans text-[clamp(1.75rem,4vw,3.35rem)] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap text-[#790B13]'
+                        }
+                      >
+                        {area}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 shrink-0 rounded-full bg-[#790B13]/45"
+                      />
+                    </span>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Middle Band — FAQ Accordion + Wide Photo */}
+      <div id={faq.id} className="scroll-mt-24 py-20 md:py-28">
+        <Container>
+          <div className="max-w-3xl">
+            <p className="eyebrow mb-6">{faq.eyebrow}</p>
+            <h2 className="heading-section font-semibold tracking-[-0.025em] text-balance text-[#790B13]">
+              {headingStart}
+              <span className="heading-accent">{faq.headingItalic}</span>
+              {headingEnd}
+            </h2>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+            {/* Left — 5-item accessible FAQ accordion */}
+            <div className="border-b border-[#790B13]/18 lg:col-span-7">
+              {faq.items.map((item, index) => {
+                const isOpen = openIndex === index
+                const panelId = `faq-panel-${index + 1}`
+
+                return (
+                  <div key={item.q} className="border-t border-[#790B13]/18">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => handleToggle(index)}
+                      className="flex min-h-12 w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+                    >
+                      <span className="font-display text-[1.4rem] leading-snug font-semibold tracking-[-0.015em] text-[#790B13] sm:text-[1.6rem]">
+                        {item.q}
+                      </span>
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#790B13]/20 text-[#790B13]">
+                        <Icon
+                          name="Plus"
+                          className={`h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] motion-reduce:transition-none ${
+                            isOpen ? 'rotate-45' : ''
+                          }`}
+                        />
+                      </span>
+                    </button>
+
+                    <div
+                      id={panelId}
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-editorial)] motion-reduce:transition-none ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="max-w-2xl pb-6 text-sm leading-[1.65] text-[#790B13]/72 sm:text-base">
+                          {item.a}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            {/* Right — Wide framed interior photo */}
+            <div className="lg:col-span-5">
+              <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#790B13]/15 bg-[#790B13]/5">
+                <img
+                  src={marqueeDecoratingImage}
+                  alt={faq.imageAlt}
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Bottom Note — Clearly Labelled Placeholder Testimonials */}
+          <div
+            id={testimonials.id}
+            className="mt-16 scroll-mt-24 border-t border-[#790B13]/18 pt-12"
+          >
+            <p className="eyebrow mb-6">{testimonials.eyebrow}</p>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {testimonials.items.map((item) => (
+                <figure
+                  key={item.name}
+                  className="flex flex-col justify-between rounded-[20px] border border-[#790B13]/15 p-6"
+                >
+                  <blockquote className="text-sm leading-[1.65] text-[#790B13] sm:text-base">
+                    “{item.quote}”
+                  </blockquote>
+                  <figcaption className="mt-6 border-t border-[#790B13]/15 pt-4">
+                    <p className="text-sm font-semibold text-[#790B13]">{item.name}</p>
+                    <p className="mt-0.5 text-xs text-[#790B13]/72">{item.detail}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </div>
+    </section>
+  )
+}
+
+=== FILE: src/sections/BentoServices.jsx ===
+import { useState } from 'react'
+import { bentoServices, services } from '../content.js'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+import commercialPainting from '../assets/images/commercial-painting.jpg'
+import floorSanding from '../assets/images/floor-sanding.jpg'
+import plasteringSkimming from '../assets/images/plastering-skimming.jpg'
+
+const cardImages = {
+  '03': {
+    src: commercialPainting,
+    alt: 'Painter brushing deep red paint onto a traditional Glasgow shopfront',
+  },
+  '04': {
+    src: floorSanding,
+    alt: 'Floor sander working across a stripped pine floor in a bright tenement room',
+  },
+  '05': {
+    src: plasteringSkimming,
+    alt: 'Plasterer skimming a wall with a trowel beside a bay window in a tenement flat',
+  },
+}
+
+export default function BentoServices() {
+  const [showAll, setShowAll] = useState(false)
+
+  return (
+    <section
+      id={bentoServices.id}
+      className="scroll-mt-24 bg-[#790B13] py-20 text-[#FFF0DC] md:py-28 lg:py-32"
+    >
+      <Container>
+        {/* Header */}
+        <div className="mb-12 max-w-3xl md:mb-14">
+          <p className="eyebrow eyebrow-light mb-5">{bentoServices.eyebrow}</p>
+          <h2 className="heading-section font-semibold text-balance text-[#FFF0DC]">
+            {bentoServices.heading}{' '}
+            <span className="font-display font-medium text-[#FFF0DC] italic">
+              {bentoServices.headingItalic}
+            </span>
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-[1.65] text-[#FFF0DC]/78">
+            {bentoServices.sub}
+          </p>
+        </div>
+
+        {/* Balanced 3x2 bento grid */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {bentoServices.cards.map((card) => {
+            const fallbackImage = cardImages[card.index]
+            const imageSrc = card.image ?? fallbackImage?.src
+            const imageAlt = card.imageAlt ?? fallbackImage?.alt
+
+            return (
+              <article
+                key={card.title}
+                tabIndex={0}
+                className="group relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#FFF0DC]/18 bg-[#5B080E]/55 outline-none focus-visible:ring-2 focus-visible:ring-[#FFF0DC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#790B13]"
+              >
+                {/* Full-bleed photo or clean architectural placeholder surface */}
+                {imageSrc ? (
+                  <>
+                    <img
+                      src={imageSrc}
+                      alt={imageAlt}
+                      width="900"
+                      height="675"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.04]"
+                    />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#790B13]/85 via-[#790B13]/25 to-[#790B13]/15"
+                  />
+                </>
+              ) : (
+                <div className="relative flex h-full w-full flex-col justify-between p-6">
+                  {/* Subtle architectural grid lines */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-20"
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(to right, rgba(255,240,220,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,240,220,0.22) 1px, transparent 1px)',
+                      backgroundSize: '44px 44px',
+                    }}
+                  />
+                  <div className="relative z-10 flex items-center gap-2.5 text-[#FFF0DC]/70">
+                    <Icon name={card.icon} className="h-5 w-5" />
+                    <span className="text-[11px] font-semibold tracking-[0.16em] uppercase">
+                      {card.placeholderNote}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* Top-left index badge */}
+              <span className="pointer-events-none absolute top-5 left-5 z-10 inline-flex h-8 items-center rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/65 px-3 text-[11px] font-semibold tracking-[0.14em] text-[#FFF0DC] tabular-nums">
+                {card.index}
+              </span>
+
+              {/* Top-right floating corner arrow button */}
+              <a
+                href={card.href}
+                aria-label={`${card.title} — ${bentoServices.readMoreLabel}`}
+                className="corner-arrow absolute top-4 right-4 z-20"
+              >
+                <Icon name="ArrowUpRight" className="h-4 w-4" />
+              </a>
+
+              {/* Resting bottom title */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-6 transition-opacity duration-300 group-focus-within:opacity-0 group-hover:opacity-0">
+                <h3 className="font-display text-[1.75rem] leading-[1.08] font-semibold text-[#FFF0DC] sm:text-[2rem]">
+                  {card.title}
+                </h3>
+              </div>
+
+              {/* Hover / focus-within drawer */}
+              <div className="bento-drawer absolute inset-x-0 bottom-0 z-20 flex flex-col gap-3.5 rounded-t-[24px] p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-[1.5rem] leading-tight font-semibold text-[#790B13]">
+                    {card.title}
+                  </h3>
+                  <span className="text-[11px] font-semibold tracking-[0.14em] text-[#790B13]/55 tabular-nums">
+                    {card.index}
+                  </span>
+                </div>
+                <p className="text-sm leading-relaxed text-[#790B13]/80">{card.text}</p>
+                <a
+                  href={card.href}
+                  className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#790B13] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+                >
+                  {bentoServices.readMoreLabel}
+                  <Icon name="ArrowRight" className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+            )
+          })}
+
+          {/* 6th card: Stylised Glasgow Areas Map panel */}
+          <article className="group relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#FFF0DC] p-6 text-[#790B13]">
+            {/* Minimalist River Clyde + map grid SVG */}
+            <svg
+              viewBox="0 0 360 220"
+              fill="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            >
+              {/* Soft street grid lines */}
+              <path
+                d="M0 55 H360 M0 110 H360 M0 165 H360 M72 0 V220 M144 0 V220 M216 0 V220 M288 0 V220"
+                stroke="#790B13"
+                strokeOpacity="0.08"
+                strokeWidth="1"
+              />
+              {/* Stylised River Clyde curve */}
+              <path
+                d="M-10 132 C72 138 112 96 184 114 C252 132 292 108 370 118"
+                stroke="#790B13"
+                strokeOpacity="0.22"
+                strokeWidth="8"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Pin markers */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              {bentoServices.mapCard.pins.map((pin) => (
+                <div
+                  key={pin.label}
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                  style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+                >
+                  <span className="flex items-center gap-1.5 rounded-full border border-[#790B13]/22 bg-[#FFF0DC]/95 px-2 py-0.5 shadow-xs">
+                    <span
+                      className={`shrink-0 rounded-full bg-[#790B13] ${
+                        pin.primary ? 'h-2.5 w-2.5' : 'h-1.5 w-1.5'
+                      }`}
+                    />
+                    <span
+                      className={`text-[10px] leading-none font-semibold tracking-[0.04em] whitespace-nowrap text-[#790B13] ${
+                        pin.primary ? 'uppercase' : ''
+                      }`}
+                    >
+                      {pin.label}
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Top bar */}
+            <div className="relative z-10 flex items-start justify-between">
+              <span className="inline-flex h-8 items-center rounded-full border border-[#790B13]/18 bg-[#FFF0DC]/95 px-3 text-[11px] font-semibold tracking-[0.14em] text-[#790B13] uppercase">
+                {bentoServices.mapCard.eyebrow}
+              </span>
+              <a
+                href={bentoServices.mapCard.ctaHref}
+                aria-label={bentoServices.mapCard.ctaLabel}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#790B13] text-[#FFF0DC] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+              >
+                <Icon name="ArrowUpRight" className="h-4 w-4" />
+              </a>
+            </div>
+
+            {/* Bottom label */}
+            <div className="relative z-10 mt-auto rounded-2xl bg-[#FFF0DC]/92 p-3 backdrop-blur-xs">
+              <h3 className="font-display text-[1.5rem] leading-tight font-semibold text-[#790B13]">
+                {bentoServices.mapCard.title}
+              </h3>
+              <a
+                href={bentoServices.mapCard.ctaHref}
+                className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#790B13]/80 uppercase transition-colors hover:text-[#5B080E]"
+              >
+                {bentoServices.mapCard.ctaLabel}
+                <Icon name="ArrowRight" className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+        </div>
+
+        {/* Centred outlined "All services" toggle pill */}
+        <div className="mt-12 flex justify-center md:mt-14">
+          <button
+            type="button"
+            aria-expanded={showAll}
+            aria-controls="all-services-list"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[#FFF0DC]/40 px-7 py-3 text-sm font-semibold tracking-[0.02em] text-[#FFF0DC] transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+          >
+            <span>
+              {showAll ? bentoServices.hideServicesLabel : bentoServices.allServicesLabel}
+            </span>
+            <Icon
+              name="ChevronDown"
+              className={`h-4 w-4 transition-transform duration-300 ${
+                showAll ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+        </div>
+
+        {/* Expandable full 9-service list */}
+        {showAll && (
+          <div
+            id="all-services-list"
+            className="mt-10 border-t border-[#FFF0DC]/22 pt-10"
+          >
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+              {services.items.map((item, idx) => (
+                <li
+                  key={item.title}
+                  className="flex gap-4 border-b border-[#FFF0DC]/16 pb-6"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/28 text-[#FFF0DC]">
+                    <Icon name={item.icon} className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="text-[11px] font-semibold tracking-[0.14em] text-[#FFF0DC]/55 tabular-nums">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="font-display text-xl font-semibold text-[#FFF0DC]">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#FFF0DC]/76">
+                      {item.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </Container>
+    </section>
+  )
+}
+
+=== FILE: src/sections/Contact.jsx ===
+import { useState } from 'react'
+import { business, contact } from '../content.js'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const inputBase =
+  'h-12 w-full rounded-xl bg-[#FFF0DC] pl-11 pr-4 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/55 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70'
+
+const initialForm = {
+  name: '',
+  phone: '',
+  email: '',
+  area: '',
+  service: contact.services[0],
+  message: '',
+}
+
+export default function Contact() {
+  const [form, setForm] = useState(initialForm)
+  const [error, setError] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  function updateField(e) {
+    const { name, value } = e.target
+    setForm((prev) => ({ ...prev, [name]: value }))
+    if (error) setError('')
+  }
+
+  function buildSummary() {
+    return [
+      `Quote request — ${business.name}`,
+      `Name: ${form.name.trim()}`,
+      `Phone: ${form.phone.trim()}`,
+      `Email: ${form.email.trim() || 'Not provided'}`,
+      `Postcode / Area: ${form.area.trim() || 'Not provided'}`,
+      `Work needed: ${form.service}`,
+      `Details: ${form.message.trim() || 'Not provided'}`,
+    ].join('\n')
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault()
+
+    if (!form.name.trim() || !form.phone.trim()) {
+      setError('Please enter your name and phone number.')
+      return
+    }
+
+    const subject = encodeURIComponent(`Quote request — ${form.service} (${form.name.trim()})`)
+    const body = encodeURIComponent(buildSummary())
+    const mailtoHref = `mailto:${business.email}?subject=${subject}&body=${body}`
+
+    setError('')
+    setSubmitted(true)
+    setCopied(false)
+    window.location.href = mailtoHref
+  }
+
+  async function handleCopySummary() {
+    try {
+      await navigator.clipboard.writeText(buildSummary())
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <section
+      id={contact.id}
+      className="scroll-mt-24 bg-[#790B13] py-20 text-[#FFF0DC] md:py-28 lg:py-32"
+    >
+      <Container>
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left column */}
+          <div className="lg:col-span-5">
+            <h2 className="font-sans text-[clamp(2.5rem,5vw,4rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance text-[#FFF0DC]">
+              {contact.heading}
+            </h2>
+
+            {/* Tapered warm ivory SVG brush-stroke underline */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 260 18"
+              fill="none"
+              className="mt-5 h-4 w-56 sm:w-64"
+            >
+              <path
+                d="M2 10.5C58 4.2 152 2.4 257 6.8C258.5 6.9 258.4 9.3 256.8 9.6C188 12.8 96 14.2 4 15.2C1.2 15.2 0.2 10.7 2 10.5Z"
+                fill="#FFF0DC"
+              />
+            </svg>
+
+            <p className="mt-6 max-w-md text-base leading-[1.65] text-[#FFF0DC]/78">
+              {contact.sub}
+            </p>
+
+            <div className="mt-10 border-t border-[#FFF0DC]/22 pt-8">
+              <p className="text-xs font-semibold tracking-[0.18em] text-[#FFF0DC]/78 uppercase">
+                {contact.talkLabel}
+              </p>
+              <a
+                href={business.phoneHref}
+                className="group mt-4 inline-flex min-h-12 items-center gap-4 text-[#FFF0DC] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF0DC]"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/35 transition-colors group-hover:bg-[#FFF0DC] group-hover:text-[#790B13]">
+                  <Icon name="Phone" className="h-5 w-5" />
+                </span>
+                <span className="font-sans text-xl font-semibold tracking-[-0.01em] tabular-nums sm:text-2xl">
+                  {business.phone}
+                </span>
+              </a>
+              <p className="mt-2 text-xs text-[#FFF0DC]/60">
+                Dummy contact details for test site ({business.email})
+              </p>
+            </div>
+          </div>
+
+          {/* Right column: solid warm ivory inputs */}
+          <div className="lg:col-span-7">
+            {submitted ? (
+              <div className="rounded-[24px] border border-[#FFF0DC]/22 bg-[#FFF0DC]/10 p-8 sm:p-10">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13]">
+                  <Icon name="Check" className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 font-display text-3xl font-semibold text-[#FFF0DC]">
+                  Draft email opened
+                </h3>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#FFF0DC]/78">
+                  Your mail app should open a pre-filled quote request to{' '}
+                  <span className="font-medium text-[#FFF0DC]">{business.email}</span> (dummy).
+                  If it did not open, copy the summary below.
+                </p>
+
+                <pre className="mt-5 overflow-x-auto rounded-xl bg-[#5B080E]/65 p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#FFF0DC]/90">
+                  {buildSummary()}
+                </pre>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FFF0DC] px-5 py-2.5 text-sm font-semibold text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+                  >
+                    <Icon name={copied ? 'Check' : 'Copy'} className="h-4 w-4" />
+                    {copied ? 'Summary copied' : 'Copy quote summary'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FFF0DC]/35 px-5 py-2.5 text-sm font-semibold text-[#FFF0DC] transition-colors hover:border-[#FFF0DC]/70"
+                  >
+                    Edit details
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="quote-name" className="sr-only">
+                    Full Name
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="User"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <input
+                      id="quote-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={updateField}
+                      placeholder="Full Name *"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="quote-phone" className="sr-only">
+                    Phone Number
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="Phone"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <input
+                      id="quote-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      value={form.phone}
+                      onChange={updateField}
+                      placeholder="Phone Number *"
+                      className={`${inputBase} tabular-nums`}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="quote-email" className="sr-only">
+                    Email
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="AtSign"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <input
+                      id="quote-email"
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={updateField}
+                      placeholder="Email Address"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="quote-area" className="sr-only">
+                    Postcode / Area
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="MapPin"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <input
+                      id="quote-area"
+                      name="area"
+                      type="text"
+                      value={form.area}
+                      onChange={updateField}
+                      placeholder="Postcode / Area (e.g. G12)"
+                      className={inputBase}
+                    />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="quote-service" className="sr-only">
+                    Work needed
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="Briefcase"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                    <select
+                      id="quote-service"
+                      name="service"
+                      value={form.service}
+                      onChange={updateField}
+                      className={`${inputBase} appearance-none pr-10`}
+                    >
+                      {contact.services.map((service) => (
+                        <option key={service} value={service}>
+                          {service}
+                        </option>
+                      ))}
+                    </select>
+                    <Icon
+                      name="ChevronDown"
+                      className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                    />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="quote-message" className="sr-only">
+                    Message
+                  </label>
+                  <div className="relative">
+                    <Icon
+                      name="MessageSquare"
+                      className="pointer-events-none absolute top-4 left-3.5 h-4 w-4 text-[#790B13]/55"
+                    />
+                    <textarea
+                      id="quote-message"
+                      name="message"
+                      rows="4"
+                      value={form.message}
+                      onChange={updateField}
+                      placeholder="Tell us what needs doing, rooms or surfaces, and any timing that matters…"
+                      className="w-full rounded-xl bg-[#FFF0DC] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/55 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70"
+                    />
+                  </div>
+                </div>
+
+                {error && (
+                  <p role="alert" className="text-sm font-medium text-[#FFF0DC] sm:col-span-2">
+                    {error}
+                  </p>
+                )}
+
+                <div className="pt-2 sm:col-span-2">
+                  <button
+                    type="submit"
+                    className="group inline-flex min-h-14 w-full items-center justify-center gap-3.5 rounded-full bg-[#FFF0DC] py-2 pr-7 pl-2 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC] sm:w-auto"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#790B13] text-[#FFF0DC] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45">
+                      <Icon name="ArrowUpRight" className="h-4 w-4" />
+                    </span>
+                    Send quote request
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+=== FILE: src/sections/Cta.jsx ===
+import { business, cta } from '../content.js'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+export default function Cta() {
+  return (
+    <section className="py-20 sm:py-24">
+      <Container>
+        <div className="rounded-card bg-deep px-7 py-12 text-center sm:px-12 sm:py-16">
+          <h2 className="font-display text-3xl font-semibold text-balance text-paper sm:text-4xl">{cta.heading}</h2>
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-paper/78">{cta.text}</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={cta.button.href}
+              className="inline-flex items-center justify-center gap-2 rounded-btn bg-paper px-5 py-3 text-sm font-semibold text-deep transition-colors hover:bg-paper/90"
+            >
+              {cta.button.label}
+            </a>
+            <a
+              href={business.phoneHref}
+              className="inline-flex items-center gap-2 rounded-btn border border-paper/30 px-5 py-3 text-sm font-semibold text-paper transition-colors hover:border-paper/65"
+            >
+              <Icon name="Phone" className="h-4 w-4" />
+              {business.phone}
+            </a>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+=== FILE: src/sections/Faq.jsx ===
+import { useState } from 'react'
+import { faq } from '../content.js'
+import Section from '../components/ui/Section.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+export default function Faq() {
+  const [openIndex, setOpenIndex] = useState(0)
+
+  return (
+    <Section id={faq.id} eyebrow={faq.eyebrow} heading={faq.heading} tone="surface">
+      <div className="max-w-3xl divide-y divide-line border-y border-line">
+        {faq.items.map((item, i) => {
+          const open = openIndex === i
+          return (
+            <div key={item.q}>
+              <button
+                className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold"
+                onClick={() => setOpenIndex(open ? -1 : i)}
+                aria-expanded={open}
+              >
+                {item.q}
+                <Icon
+                  name="ChevronDown"
+                  className={`h-5 w-5 shrink-0 text-accent transition-transform ${open ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {open && <p className="pr-8 pb-6 leading-relaxed text-muted">{item.a}</p>}
+            </div>
+          )
+        })}
+      </div>
+    </Section>
+  )
+}
+
+=== FILE: src/sections/Features.jsx ===
+import { features } from '../content.js'
+import Section from '../components/ui/Section.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+export default function Features() {
+  return (
+    <Section id={features.id} eyebrow={features.eyebrow} heading={features.heading} tone="surface">
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {features.items.map((item) => (
+          <div key={item.title}>
+            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-btn bg-accent-soft text-accent">
+              <Icon name={item.icon} />
+            </div>
+            <h3 className="font-semibold">{item.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+=== FILE: src/sections/Footer.jsx ===
+import { useEffect, useRef, useState } from 'react'
+import { areas, business, footer, navLinks, services } from '../content.js'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const areasColA = areas.items.slice(0, 5)
+const areasColB = areas.items.slice(5)
+
+const ROLLER_TRANSITION = '1.6s cubic-bezier(0.22, 1, 0.36, 1)'
+
+function getPrefersReducedMotion() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+const wordmarkClasses =
+  'block font-sans text-[clamp(2.45rem,10.5vw,4rem)] leading-[0.82] font-extrabold tracking-[-0.04em] uppercase select-none whitespace-nowrap sm:text-[clamp(4rem,13vw,11rem)]'
+
+export default function Footer() {
+  const wordmarkRef = useRef(null)
+  const rafIdsRef = useRef([])
+  const [reducedMotion] = useState(getPrefersReducedMotion)
+  const [painted, setPainted] = useState(reducedMotion)
+  const [instant, setInstant] = useState(false)
+
+  useEffect(() => {
+    if (reducedMotion || painted) return
+    const node = wordmarkRef.current
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setPainted(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setPainted(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 }
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [reducedMotion, painted])
+
+  useEffect(() => {
+    return () => {
+      rafIdsRef.current.forEach((id) => cancelAnimationFrame(id))
+    }
+  }, [])
+
+  function handleReplay() {
+    if (reducedMotion) return
+    rafIdsRef.current.forEach((id) => cancelAnimationFrame(id))
+    rafIdsRef.current = []
+
+    setInstant(true)
+    setPainted(false)
+
+    const id1 = requestAnimationFrame(() => {
+      const id2 = requestAnimationFrame(() => {
+        setInstant(false)
+        setPainted(true)
+      })
+      rafIdsRef.current.push(id2)
+    })
+    rafIdsRef.current.push(id1)
+  }
+
+  const transitionDisabled = reducedMotion || instant
+
+  return (
+    <footer className="scroll-mt-24 border-t border-[#FFF0DC]/22 bg-[#790B13] pt-20 text-[#FFF0DC] md:pt-24">
+      <Container>
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+          {/* Column 1: Dummy contact details + circular icon buttons */}
+          <div>
+            <p className="font-display text-2xl font-semibold tracking-tight text-[#FFF0DC]">
+              Clyde <span className="font-medium italic">&amp;</span> Coat
+            </p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#FFF0DC]/78">
+              {footer.location}
+            </p>
+            <ul className="mt-4 space-y-1.5 text-sm text-[#FFF0DC]/78">
+              <li>
+                <a
+                  href={`mailto:${business.email}`}
+                  className="transition-colors hover:text-[#FFF0DC]"
+                >
+                  {business.email}{' '}
+                  <span className="text-xs text-[#FFF0DC]/55">(dummy)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={business.phoneHref}
+                  className="tabular-nums transition-colors hover:text-[#FFF0DC]"
+                >
+                  {business.phone}{' '}
+                  <span className="text-xs text-[#FFF0DC]/55">(dummy)</span>
+                </a>
+              </li>
+            </ul>
+
+            <div className="mt-6 flex items-center gap-3">
+              <a
+                href={business.phoneHref}
+                aria-label="Call dummy phone number"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#FFF0DC]/30 text-[#FFF0DC] transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
+              >
+                <Icon name="Phone" className="h-4 w-4" />
+              </a>
+              <a
+                href={`mailto:${business.email}`}
+                aria-label="Email dummy address"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#FFF0DC]/30 text-[#FFF0DC] transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
+              >
+                <Icon name="Mail" className="h-4 w-4" />
+              </a>
+              <a
+                href="#areas"
+                aria-label="View Glasgow service areas"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#FFF0DC]/30 text-[#FFF0DC] transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
+              >
+                <Icon name="MapPin" className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Column 2: Services with small Lucide line icons */}
+          <div>
+            <h3 className="mb-4 text-[11px] font-semibold tracking-[0.18em] text-[#FFF0DC] uppercase">
+              Services
+            </h3>
+            <ul className="space-y-2.5">
+              {services.items.slice(0, 6).map((item) => (
+                <li key={item.title}>
+                  <a
+                    href="#services"
+                    className="inline-flex items-center gap-2.5 text-sm text-[#FFF0DC]/78 transition-colors hover:text-[#FFF0DC]"
+                  >
+                    <Icon name={item.icon} className="h-3.5 w-3.5 shrink-0 text-[#FFF0DC]/85" />
+                    <span>{item.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Areas in 2 compact sub-columns */}
+          <div>
+            <h3 className="mb-4 text-[11px] font-semibold tracking-[0.18em] text-[#FFF0DC] uppercase">
+              Areas
+            </h3>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-[#FFF0DC]/78">
+              <ul className="space-y-2.5">
+                {areasColA.map((area) => (
+                  <li key={area}>{area}</li>
+                ))}
+              </ul>
+              <ul className="space-y-2.5">
+                {areasColB.map((area) => (
+                  <li key={area}>{area}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Column 4: Quick Links */}
+          <div>
+            <h3 className="mb-4 text-[11px] font-semibold tracking-[0.18em] text-[#FFF0DC] uppercase">
+              Quick links
+            </h3>
+            <ul className="space-y-2.5">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="inline-flex items-center gap-2 text-sm text-[#FFF0DC]/78 transition-colors hover:text-[#FFF0DC]"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Middle copyright bar */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#FFF0DC]/22 pt-6 sm:flex-row sm:items-center">
+          <p className="text-sm text-[#FFF0DC]/72">{footer.copyright}</p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {!reducedMotion && (
+              <button
+                type="button"
+                onClick={handleReplay}
+                aria-label="Replay paint roller animation"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FFF0DC]/30 px-3.5 py-1.5 text-xs font-semibold tracking-[0.08em] text-[#FFF0DC]/85 uppercase transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+              >
+                <Icon
+                  name="RotateCcw"
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-rotate-90"
+                />
+                Replay
+              </button>
+            )}
+            <a
+              href="#top"
+              className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#FFF0DC]/30 px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
+            >
+              Back to top
+              <Icon
+                name="ArrowUp"
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+              />
+            </a>
+          </div>
+        </div>
+      </Container>
+
+      {/* Bottom centerpiece: scroll-triggered vertical paint-roller reveal wordmark */}
+      <div className="mt-10 w-full overflow-x-clip px-5 pr-20 pb-8 md:mt-14 md:px-10 md:pr-24 md:pb-10">
+        <div
+          ref={wordmarkRef}
+          aria-label="Glasgow"
+          className="relative inline-block overflow-visible"
+        >
+          {/* Base layer: unpainted ghost wall */}
+          <span aria-hidden="true" className={`${wordmarkClasses} text-[#FFF0DC]/15`}>
+            {footer.wordmark}
+          </span>
+
+          {/* Top layer: freshly painted gradient revealed by clip-path */}
+          <span
+            aria-hidden="true"
+            className={`${wordmarkClasses} absolute inset-0 bg-gradient-to-b from-[#FFF0DC] to-[#FFF0DC]/85 bg-clip-text text-transparent`}
+            style={{
+              clipPath: painted ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
+              transition: transitionDisabled ? 'none' : `clip-path ${ROLLER_TRANSITION}`,
+              willChange: reducedMotion ? 'auto' : 'clip-path',
+            }}
+          >
+            {footer.wordmark}
+          </span>
+
+          {/* Synced vertical paint roller: leading edge flush with clip-path wipe */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 flex items-stretch"
+            style={{
+              transform: painted ? 'translate3d(100%, 0, 0)' : 'translate3d(0%, 0, 0)',
+              transition: transitionDisabled ? 'none' : `transform ${ROLLER_TRANSITION}`,
+              willChange: reducedMotion ? 'auto' : 'transform',
+            }}
+          >
+            <svg
+              viewBox="0 0 92 104"
+              fill="none"
+              className="h-full w-auto shrink-0"
+            >
+              <defs>
+                <linearGradient id="rollerSleeve" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#FFF0DC" />
+                  <stop offset="100%" stopColor="#FFF0DC" stopOpacity="0.82" />
+                </linearGradient>
+              </defs>
+              {/* Vertical roller sleeve flush with left edge (x=0) */}
+              <rect x="0" y="6" width="22" height="92" rx="7" fill="url(#rollerSleeve)" />
+              {/* Subtle vertical texture stripe inside sleeve */}
+              <rect x="16" y="10" width="2" height="84" rx="1" fill="#790B13" opacity="0.16" />
+              {/* Bent wire frame connecting top and bottom of sleeve out to the right */}
+              <path
+                d="M11 6 V2 H38 V52 H50"
+                stroke="#FFF0DC"
+                strokeOpacity="0.88"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M11 98 V102 H38 V52"
+                stroke="#FFF0DC"
+                strokeOpacity="0.88"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Ergonomic handle extending right */}
+              <rect x="49" y="42" width="40" height="20" rx="8" fill="#FFF0DC" />
+              <circle cx="80" cy="52" r="2.6" fill="#790B13" opacity="0.65" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+=== FILE: src/sections/Hero.jsx ===
+import { hero } from '../content.js'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+import ImagePlaceholder from '../components/ImagePlaceholder.jsx'
+
+const [headingStart, headingEnd] = hero.heading.split(hero.headingItalic)
+
+const grainTexture =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E\")"
+
+export default function Hero() {
+  return (
+    <section
+      id="top"
+      className="relative scroll-mt-24 overflow-x-clip border-b border-line bg-paper"
+    >
+      {/* Subtle organic plaster texture over warm canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.035] mix-blend-multiply"
+        style={{ backgroundImage: grainTexture }}
+      />
+
+      <Container className="relative z-10 py-20 md:py-28 lg:py-32">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+          {/* Left hero: warm ivory cream canvas, deep burgundy headline */}
+          <div className="animate-gentle-rise lg:col-span-7">
+            <p className="eyebrow mb-6">{hero.eyebrow}</p>
+
+            <h1 className="heading-hero font-bold text-balance text-[#790B13]">
+              {headingStart}
+              <span className="heading-accent">{hero.headingItalic}</span>
+              {headingEnd}
+            </h1>
+
+            <span aria-hidden="true" className="mt-8 block h-px w-20 bg-line" />
+
+            <p className="mt-7 max-w-xl text-base leading-[1.65] text-muted sm:text-[1.0625rem]">
+              {hero.sub}
+            </p>
+
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+              <a
+                href={hero.primaryCta.href}
+                className="group inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#790B13] py-1.5 pr-6 pl-1.5 text-sm font-semibold tracking-[0.01em] text-[#FFF0DC] transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45">
+                  <Icon name="ArrowUpRight" className="h-4 w-4" />
+                </span>
+                <span>{hero.primaryCta.label}</span>
+              </a>
+
+              <a
+                href={hero.exploreCta.href}
+                className="group inline-flex min-h-12 w-fit items-center gap-3 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:text-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13]"
+              >
+                <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-line bg-surface">
+                  {hero.image && (
+                    <img
+                      src={hero.image}
+                      alt=""
+                      width="44"
+                      height="44"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:scale-110"
+                    />
+                  )}
+                </span>
+                <span className="inline-flex items-center gap-1 border-b border-transparent pb-0.5 transition-colors group-hover:border-[#790B13]">
+                  {hero.exploreCta.label}
+                  <Icon
+                    name="ArrowUpRight"
+                    className="h-4 w-4 text-[#790B13] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </span>
+              </a>
+            </div>
+
+            <ul className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-6 text-[13px] font-medium tracking-[0.01em] text-muted">
+              {hero.points.map((point, index) => (
+                <li key={point} className="flex items-center gap-4">
+                  {index > 0 && (
+                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  )}
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right hero: full-bleed rounded-[28px] photo framed on soft ivory blush */}
+          <div className="animate-gentle-rise-delay lg:col-span-5">
+            <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[420px] lg:max-w-none">
+              {/* Offset burgundy hairline frame */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[28px] border border-accent/35 sm:translate-x-3.5 sm:translate-y-3.5"
+              />
+
+              <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-surface">
+                {hero.image ? (
+                  <img
+                    src={hero.image}
+                    alt={hero.imageAlt}
+                    width="900"
+                    height="1200"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <ImagePlaceholder
+                    label={hero.imagePlaceholder.label}
+                    aspectClass="aspect-[4/5]"
+                    shapeClass="rounded-[28px]"
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+=== FILE: src/sections/Navbar.jsx ===
+import { useEffect, useState } from 'react'
+import { business, navLinks, quoteCta } from '../content.js'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  const hasAmpersand = business.name.includes('&')
+  const [brandStart, brandEnd] = hasAmpersand ? business.name.split('&') : [business.name, '']
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-[#790B13]/12 bg-paper/95 backdrop-blur-xs">
+      <Container className="flex h-[72px] items-center justify-between gap-4">
+        <a
+          href="#top"
+          className="inline-flex min-h-11 items-center gap-0.5 font-display text-[1.65rem] leading-none font-semibold tracking-tight text-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-[1.8rem]"
+        >
+          {hasAmpersand ? (
+            <>
+              <span>{brandStart.trim()}</span>
+              <span className="px-0.5 font-medium text-accent italic">&amp;</span>
+              <span>{brandEnd.trim()}</span>
+            </>
+          ) : (
+            business.name
+          )}
+        </a>
+
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="relative inline-flex min-h-11 items-center text-[13px] font-medium tracking-[0.02em] text-muted transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 hover:text-ink hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-6 lg:flex">
+          <a
+            href={business.phoneHref}
+            className="inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold tracking-[0.01em] text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            <Icon name="Phone" className="h-3.5 w-3.5 text-accent" />
+            {business.phone}
+          </a>
+          <a
+            href={quoteCta.href}
+            className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-btn bg-accent px-5 text-[13px] font-semibold tracking-[0.01em] text-paper transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {quoteCta.label}
+            <Icon name="ArrowRight" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </a>
+        </div>
+
+        <button
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-btn border border-line/80 text-ink transition-colors hover:border-accent/50 hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          <Icon name={open ? 'X' : 'Menu'} className="h-5 w-5" />
+        </button>
+      </Container>
+
+      {open && (
+        <nav
+          id="mobile-menu"
+          className="border-t border-line bg-paper lg:hidden"
+          aria-label="Mobile"
+        >
+          <Container className="py-4">
+            <ul className="divide-y divide-line">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-11 items-center justify-between py-3 text-base font-medium text-ink transition-colors hover:text-accent"
+                  >
+                    {link.label}
+                    <Icon name="ArrowRight" className="h-4 w-4 text-muted" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 flex flex-col gap-3 border-t border-line pt-4 pb-2">
+              <a
+                href={business.phoneHref}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center gap-2.5 text-sm font-semibold text-ink"
+              >
+                <Icon name="Phone" className="h-4 w-4 text-accent" />
+                {business.phone}
+              </a>
+              <a
+                href={quoteCta.href}
+                onClick={() => setOpen(false)}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-btn bg-accent px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent-dark"
+              >
+                {quoteCta.label}
+                <Icon name="ArrowRight" className="h-4 w-4" />
+              </a>
+            </div>
+          </Container>
+        </nav>
+      )}
+    </header>
+  )
+}
+
+=== FILE: src/sections/PhotoMarquee.jsx ===
+import { photoMarquee } from '../content.js'
+
+export default function PhotoMarquee() {
+  return (
+    <section
+      aria-label={photoMarquee.label}
+      className="w-full bg-paper px-3 py-6 md:px-6 md:py-10"
+    >
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#790B13] md:aspect-[21/9]">
+        <img
+          src={photoMarquee.image}
+          alt={photoMarquee.imageAlt}
+          width="1440"
+          height="810"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-center"
+        />
+
+        {/* Deep burgundy gradient scrim for crisp editorial contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#790B13]/80 via-[#790B13]/35 to-[#790B13]/20"
+        />
+
+        {/* Seamless scrolling marquee band */}
+        <div className="marquee-viewport absolute inset-0 flex items-center">
+          <div
+            className="marquee-track items-center"
+            style={{ '--marquee-duration': '28s' }}
+          >
+            {[0, 1].map((copyIndex) => (
+              <div
+                key={copyIndex}
+                aria-hidden={copyIndex === 1}
+                className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
+              >
+                {photoMarquee.items.map((item) => (
+                  <span
+                    key={`${copyIndex}-${item}`}
+                    className="flex shrink-0 items-center gap-8 sm:gap-12"
+                  >
+                    <span className="font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-none font-medium tracking-[-0.02em] whitespace-nowrap text-[#FFF0DC]">
+                      {item}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#FFF0DC]"
+                    />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+=== FILE: src/sections/Pricing.jsx ===
+import { pricing } from '../content.js'
+import Section from '../components/ui/Section.jsx'
+import Button from '../components/ui/Button.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+export default function Pricing() {
+  return (
+    <Section id={pricing.id} eyebrow={pricing.eyebrow} heading={pricing.heading} sub={pricing.sub} tone="surface">
+      <div className="grid items-stretch gap-5 lg:grid-cols-3">
+        {pricing.plans.map((plan) => (
+          <div
+            key={plan.name}
+            className={`flex flex-col rounded-card border p-7 ${
+              plan.featured ? 'border-accent bg-accent-soft/50' : 'border-line bg-surface'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="font-semibold">{plan.name}</h3>
+              {plan.featured && (
+                <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-paper">
+                  Most popular
+                </span>
+              )}
+            </div>
+            <p className="mt-2 text-sm text-muted">{plan.blurb}</p>
+            <p className="mt-6">
+              <span className="font-display text-4xl font-semibold">{plan.price}</span>{' '}
+              <span className="text-sm text-muted">{plan.unit}</span>
+            </p>
+            <ul className="mt-6 flex-1 space-y-3">
+              {plan.features.map((feature) => (
+                <li key={feature} className="flex gap-2.5 text-sm">
+                  <Icon name="Check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <Button href="#contact" variant={plan.featured ? 'primary' : 'secondary'} className="mt-8 w-full">
+              {plan.cta}
+            </Button>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+=== FILE: src/sections/ProcessSection.jsx ===
+import { useState } from 'react'
+import { process } from '../content.js'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const [headingStart, headingEnd] = process.heading.split(process.headingItalic)
+
+export default function ProcessSection() {
+  const [openIndex, setOpenIndex] = useState(0)
+
+  function handleToggle(index) {
+    setOpenIndex((prev) => (prev === index ? -1 : index))
+  }
+
+  return (
+    <section
+      id={process.id}
+      className="scroll-mt-24 overflow-x-clip bg-[#790B13] text-[#FFF0DC]"
+    >
+      {/* 1. Top Band — Sticky Pill Accordion */}
+      <div className="py-20 md:py-28 lg:py-32">
+        <Container>
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Sticky Left Column */}
+            <div className="lg:sticky lg:top-28 lg:col-span-5">
+              <p className="eyebrow eyebrow-light mb-6">{process.eyebrow}</p>
+
+              <h2 className="heading-section font-semibold text-balance text-[#FFF0DC]">
+                {headingStart}
+                <span className="font-display font-medium text-[#FFF0DC] italic">
+                  {process.headingItalic}
+                </span>
+                {headingEnd}
+              </h2>
+
+              <p className="mt-6 max-w-md text-base leading-[1.65] text-[#FFF0DC]/72">
+                {process.sub}
+              </p>
+
+              <a
+                href={process.ctaHref}
+                className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-[#FFF0DC] px-6 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+              >
+                <span>{process.ctaLabel}</span>
+                <Icon
+                  name="ArrowRight"
+                  className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5"
+                />
+              </a>
+            </div>
+
+            {/* Right Accordion Column */}
+            <div className="space-y-4 lg:col-span-7">
+              {process.accordion.map((item, index) => {
+                const isOpen = openIndex === index
+                const panelId = `process-panel-${item.number}`
+
+                return (
+                  <div
+                    key={item.number}
+                    className="rounded-[20px] border border-[#FFF0DC]/20 bg-[#FFF0DC]/[0.03] transition-colors hover:border-[#FFF0DC]/35"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => handleToggle(index)}
+                      className="flex min-h-12 w-full items-center justify-between gap-4 px-6 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC] sm:px-7 sm:py-5"
+                    >
+                      <span className="flex items-baseline gap-4">
+                        <span className="text-[11px] font-semibold tracking-[0.16em] text-[#FFF0DC]/55 tabular-nums">
+                          {item.number}
+                        </span>
+                        <span className="font-display text-[1.45rem] leading-snug font-semibold tracking-[-0.015em] text-[#FFF0DC] sm:text-[1.65rem]">
+                          {item.title}
+                        </span>
+                      </span>
+
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/24 text-[#FFF0DC]">
+                        <Icon
+                          name="Plus"
+                          className={`h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] motion-reduce:transition-none ${
+                            isOpen ? 'rotate-45' : ''
+                          }`}
+                        />
+                      </span>
+                    </button>
+
+                    <div
+                      id={panelId}
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-editorial)] motion-reduce:transition-none ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="px-6 pb-6 pl-[3.65rem] text-sm leading-[1.65] text-[#FFF0DC]/72 sm:px-7 sm:pb-6 sm:pl-[3.9rem] sm:text-base">
+                          {item.text}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </Container>
+      </div>
+
+      {/* 2. Middle Band — Ghosted Outlined Marquee */}
+      <div
+        aria-hidden="true"
+        className="marquee-viewport border-y border-[#FFF0DC]/15 py-6 md:py-8"
+      >
+        <div
+          className="marquee-track items-center"
+          style={{ '--marquee-duration': '32s' }}
+        >
+          {[0, 1].map((copyIndex) => (
+            <div
+              key={copyIndex}
+              className="flex shrink-0 items-center gap-10 pr-10 md:gap-14 md:pr-14"
+            >
+              {[0, 1, 2].map((repeatIndex) => (
+                <span
+                  key={`${copyIndex}-${repeatIndex}`}
+                  className="flex shrink-0 items-center gap-10 md:gap-14"
+                >
+                  <span
+                    className="font-sans text-[clamp(3.25rem,9.5vw,8rem)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap uppercase"
+                    style={{
+                      color: 'transparent',
+                      WebkitTextStroke: '1px rgba(255, 240, 220, 0.22)',
+                    }}
+                  >
+                    {process.marqueeWord}
+                  </span>
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-[#FFF0DC]/30" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. Bottom Band — 3 Overlapping Hairline Venn Circles */}
+      <div className="py-16 md:py-24">
+        <Container>
+          <div className="flex flex-col items-center justify-center gap-6 md:flex-row md:gap-0">
+            {process.items.map((step) => (
+              <div
+                key={step.number}
+                className="flex h-64 w-64 shrink-0 flex-col items-center justify-center rounded-full border border-[#FFF0DC]/28 p-8 text-center md:-mx-6 md:h-72 md:w-72"
+              >
+                <span className="text-[11px] font-semibold tracking-[0.18em] text-[#FFF0DC]/65 tabular-nums">
+                  {step.number}
+                </span>
+                <h3 className="mt-3 font-display text-[1.6rem] leading-[1.1] font-semibold tracking-[-0.015em] text-[#FFF0DC]">
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 max-w-[13rem] text-xs leading-relaxed text-[#FFF0DC]/72 sm:text-sm">
+                  {step.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </div>
+    </section>
+  )
+}
+
+=== FILE: src/sections/RecentWorkSection.jsx ===
+import { useRef, useState } from 'react'
+import { recentWork } from '../content.js'
+import beforeImage from '../assets/images/plastering-skimming.jpg'
+import afterImage from '../assets/images/marquee-decorating.jpg'
+import commercialImage from '../assets/images/commercial-painting.jpg'
+import floorSandingImage from '../assets/images/floor-sanding.jpg'
+import heroDoorImage from '../assets/images/hero-glasgow-door.jpg'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const [headingStart, headingEnd] = recentWork.heading.split(recentWork.headingItalic)
+
+const projectImages = {
+  marquee: afterImage,
+  commercial: commercialImage,
+  floor: floorSandingImage,
+  door: heroDoorImage,
+  plaster: beforeImage,
+}
+
+export default function RecentWorkSection() {
+  const frameRef = useRef(null)
+  const [position, setPosition] = useState(50)
+  const [isDragging, setIsDragging] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+
+  function updateFromClientX(clientX) {
+    const node = frameRef.current
+    if (!node) return
+    const rect = node.getBoundingClientRect()
+    if (!rect.width) return
+    const next = ((clientX - rect.left) / rect.width) * 100
+    setPosition(Math.min(100, Math.max(0, next)))
+  }
+
+  function handlePointerDown(event) {
+    if (event.button !== undefined && event.button !== 0 && event.pointerType === 'mouse') {
+      return
+    }
+    setIsDragging(true)
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+    updateFromClientX(event.clientX)
+  }
+
+  function handlePointerMove(event) {
+    if (!isDragging) return
+    updateFromClientX(event.clientX)
+  }
+
+  function handlePointerEnd(event) {
+    if (!isDragging) return
+    setIsDragging(false)
+    event.currentTarget.releasePointerCapture?.(event.pointerId)
+  }
+
+  const roundedPosition = Math.round(position)
+
+  return (
+    <section
+      id={recentWork.id}
+      className="scroll-mt-24 bg-[#790B13] py-20 text-[#FFF0DC] md:py-28 lg:py-32"
+    >
+      <Container>
+        {/* Header */}
+        <div className="max-w-3xl">
+          <p className="eyebrow eyebrow-light mb-6">{recentWork.eyebrow}</p>
+          <h2 className="heading-section font-semibold tracking-[-0.025em] text-balance text-[#FFF0DC]">
+            {headingStart}
+            <span className="font-display font-medium text-[#FFF0DC] italic">
+              {recentWork.headingItalic}
+            </span>
+            {headingEnd}
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-[1.65] text-[#FFF0DC]/72">
+            {recentWork.sub}
+          </p>
+        </div>
+
+        {/* Part 1 — Interactive Before / After Comparison Slider */}
+        <div
+          ref={frameRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          className="relative mt-12 aspect-[16/10] w-full cursor-ew-resize overflow-hidden rounded-[28px] border border-[#FFF0DC]/20 bg-[#5B080E]/50 touch-pan-y select-none"
+        >
+          {/* After layer (base) */}
+          <img
+            src={afterImage}
+            alt={recentWork.comparison.afterAlt}
+            width="1440"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+
+          {/* Before layer (clipped from right edge by slider position) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+          >
+            <img
+              src={beforeImage}
+              alt={recentWork.comparison.beforeAlt}
+              width="1440"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+
+          {/* Subtle top/bottom vignette for corner label legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#790B13]/55 to-transparent"
+          />
+
+          {/* Corner pills */}
+          <span className="pointer-events-none absolute top-4 left-4 z-10 inline-flex items-center rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/80 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#FFF0DC] uppercase sm:top-5 sm:left-5">
+            {recentWork.comparison.beforeLabel}
+          </span>
+          <span className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/80 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#FFF0DC] uppercase sm:top-5 sm:right-5">
+            {recentWork.comparison.afterLabel}
+          </span>
+
+          {/* Vertical divider + circular handle (transform-based for smooth motion) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 flex w-0 items-center justify-center"
+            style={{ left: `${position}%` }}
+          >
+            <span className="absolute inset-y-0 w-px bg-[#FFF0DC]" />
+            <span
+              className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13] transition-transform duration-150 ease-[var(--ease-editorial)] ${
+                isDragging ? 'scale-105' : ''
+              } ${isFocused ? 'ring-2 ring-[#FFF0DC] ring-offset-2 ring-offset-[#790B13]' : ''}`}
+            >
+              <Icon name="MoveHorizontal" className="h-5 w-5" />
+            </span>
+          </div>
+
+          {/* Keyboard-accessible range fallback */}
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value={roundedPosition}
+            aria-label={recentWork.comparison.ariaLabel}
+            onChange={(event) => setPosition(Number(event.target.value))}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            className="sr-only"
+          />
+        </div>
+
+        {/* Part 2 — 6-card Recent Work Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {recentWork.items.map((item) => (
+            <article
+              key={item.number}
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#FFF0DC]/18 bg-[#5B080E]/50"
+            >
+              <img
+                src={projectImages[item.imageKey]}
+                alt={item.imageAlt}
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                className={`h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.03] ${item.objectPosition}`}
+              />
+
+              {/* Subtle bottom gradient for legible caption */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#790B13]/82 via-[#790B13]/15 to-transparent"
+              />
+
+              {/* Top-left index badge */}
+              <span className="pointer-events-none absolute top-4 left-4 inline-flex h-8 items-center rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/75 px-3 text-[11px] font-semibold tracking-[0.14em] text-[#FFF0DC] tabular-nums">
+                {item.number}
+              </span>
+
+              {/* Top-right floating corner arrow */}
+              <a
+                href="#quote"
+                aria-label={`${item.title} in ${item.area} — request a quote`}
+                className="corner-arrow absolute top-4 right-4 z-10"
+              >
+                <Icon name="ArrowUpRight" className="h-4 w-4" />
+              </a>
+
+              {/* Bottom caption */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                <h3 className="font-display text-[1.55rem] leading-[1.08] font-semibold tracking-[-0.015em] text-[#FFF0DC]">
+                  {item.title}
+                </h3>
+                <span className="shrink-0 rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/70 px-3 py-1 text-[11px] font-semibold tracking-[0.1em] text-[#FFF0DC] uppercase">
+                  {item.area}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+=== FILE: src/sections/Services.jsx ===
+import { services } from '../content.js'
+import Section from '../components/ui/Section.jsx'
+import Card from '../components/ui/Card.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+export default function Services() {
+  return (
+    <Section id={services.id} eyebrow={services.eyebrow} heading={services.heading} sub={services.sub}>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.items.map((item) => (
+          <Card key={item.title} className="flex flex-col">
+            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-btn bg-accent-soft text-accent">
+              <Icon name={item.icon} />
+            </div>
+            <h3 className="font-semibold">{item.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{item.text}</p>
+            <p className="mt-5 text-sm font-semibold text-accent">{item.price}</p>
+          </Card>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+=== FILE: src/sections/SpacesSection.jsx ===
+import { useState } from 'react'
+import { spaces } from '../content.js'
+import floorSandingImage from '../assets/images/floor-sanding.jpg'
+import heroGlasgowDoorImage from '../assets/images/hero-glasgow-door.jpg'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const rowImages = {
+  interiors: floorSandingImage,
+  exteriors: heroGlasgowDoorImage,
+}
+
+export default function SpacesSection() {
+  const [expanded, setExpanded] = useState({})
+
+  function toggleRow(id) {
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
+
+  return (
+    <section
+      id={spaces.id}
+      className="scroll-mt-24 border-t border-[#790B13]/15 bg-[#FFF0DC] py-20 text-[#790B13] md:py-28 lg:py-32"
+    >
+      <Container>
+        {/* Two alternating 2-column splits */}
+        <div className="space-y-20 md:space-y-28">
+          {spaces.rows.map((row, index) => {
+            const [headingStart, headingEnd] = row.heading.split(row.headingItalic)
+            const isOpen = Boolean(expanded[row.id])
+            const imageFirst = index === 0
+
+            return (
+              <div
+                key={row.id}
+                className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
+              >
+                <div
+                  className={`lg:col-span-6 ${
+                    imageFirst ? 'lg:order-1' : 'lg:order-2'
+                  }`}
+                >
+                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#790B13]/15 bg-[#790B13]/5">
+                    <img
+                      src={rowImages[row.id]}
+                      alt={row.imageAlt}
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  className={`lg:col-span-6 ${
+                    imageFirst ? 'lg:order-2' : 'lg:order-1'
+                  }`}
+                >
+                  <p className="eyebrow mb-6">{row.eyebrow}</p>
+
+                  <h2 className="heading-section font-semibold text-balance text-[#790B13]">
+                    {headingStart}
+                    <span className="heading-accent">{row.headingItalic}</span>
+                    {headingEnd}
+                  </h2>
+
+                  <p className="mt-6 max-w-xl text-base leading-[1.65] text-[#790B13]/72">
+                    {row.text}
+                  </p>
+
+                  {isOpen && (
+                    <p
+                      id={`spaces-more-${row.id}`}
+                      className="mt-4 max-w-xl text-base leading-[1.65] text-[#790B13]/72"
+                    >
+                      {row.moreText}
+                    </p>
+                  )}
+
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`spaces-more-${row.id}`}
+                    onClick={() => toggleRow(row.id)}
+                    className="group mt-6 inline-flex h-12 items-center gap-2.5 rounded-full border border-[#790B13]/22 px-6 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:border-[#790B13] hover:bg-[#790B13] hover:text-[#FFF0DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+                  >
+                    <span>
+                      {isOpen ? spaces.readLessLabel : spaces.readMoreLabel}
+                    </span>
+                    <Icon
+                      name="Plus"
+                      className={`h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] ${
+                        isOpen ? 'rotate-45' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Two side-by-side Portal Cards */}
+        <div className="mt-20 grid grid-cols-1 gap-6 md:mt-24 md:grid-cols-2">
+          {spaces.portals.map((portal) => (
+            <a
+              key={portal.title}
+              href={portal.href}
+              className="group flex min-h-[220px] flex-col justify-between rounded-[28px] border border-[#FFF0DC]/18 bg-[#790B13] p-8 text-[#FFF0DC] transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13] md:p-10"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <p className="eyebrow eyebrow-light">{portal.eyebrow}</p>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/28 text-[#FFF0DC]">
+                  <Icon
+                    name="ArrowUpRight"
+                    className="h-5 w-5 transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </span>
+              </div>
+
+              <div className="mt-8">
+                <h3 className="font-display text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.04] font-semibold tracking-[-0.025em] text-[#FFF0DC]">
+                  {portal.title}
+                </h3>
+                <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#FFF0DC]/78 sm:text-base">
+                  {portal.text}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+=== FILE: src/sections/Testimonials.jsx ===
+import { testimonials } from '../content.js'
+import Section from '../components/ui/Section.jsx'
+import Card from '../components/ui/Card.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+export default function Testimonials() {
+  return (
+    <Section id={testimonials.id} eyebrow={testimonials.eyebrow} heading={testimonials.heading}>
+      <div className="grid gap-5 md:grid-cols-3">
+        {testimonials.items.map((item) => (
+          <Card key={item.name} className="flex flex-col">
+            <div className="flex gap-0.5 text-accent" aria-label="5 out of 5 stars">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Icon key={i} name="Star" className="h-4 w-4 fill-current" />
+              ))}
+            </div>
+            <blockquote className="mt-4 flex-1 leading-relaxed">“{item.quote}”</blockquote>
+            <footer className="mt-6">
+              <p className="text-sm font-semibold">{item.name}</p>
+              <p className="text-sm text-muted">{item.detail}</p>
+            </footer>
+          </Card>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+=== FILE: src/sections/WhyChooseUs.jsx ===
+import { features } from '../content.js'
+import Container from '../components/ui/Container.jsx'
+import Icon from '../components/ui/Icon.jsx'
+
+const [headingStart, headingEnd] = features.heading.split(features.headingItalic)
+
+export default function WhyChooseUs() {
+  return (
+    <section
+      id={features.id}
+      className="scroll-mt-24 bg-[#FFF0DC] py-20 text-[#790B13] md:py-28 lg:py-32"
+    >
+      <Container>
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-6">{features.eyebrow}</p>
+            <h2 className="heading-section font-semibold tracking-[-0.025em] text-balance text-[#790B13]">
+              {headingStart}
+              <span className="heading-accent">{features.headingItalic}</span>
+              {headingEnd}
+            </h2>
+          </div>
+
+          <a
+            href={features.ctaHref}
+            className="group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-[#790B13] px-6 text-sm font-semibold tracking-[0.01em] text-[#FFF0DC] transition-colors hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+          >
+            <span>{features.ctaLabel}</span>
+            <Icon
+              name="ArrowRight"
+              className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
+
+        <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+          {features.items.map((item) => (
+            <div
+              key={item.title}
+              className="border-t border-[#790B13]/18 pt-6"
+            >
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#790B13]/18 text-[#790B13]">
+                <Icon name={item.icon} className="h-5 w-5 text-[#790B13]" />
+              </span>
+              <h3 className="mt-5 font-display text-[1.5rem] leading-tight font-semibold tracking-[-0.015em] text-[#790B13]">
+                {item.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-[1.65] text-[#790B13]/72 sm:text-base">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+=== FILE: src/components/FloatingDock.jsx ===
+import { business, quoteCta } from '../content.js'
+import Icon from './ui/Icon.jsx'
+
+export default function FloatingDock() {
+  return (
+    <nav
+      aria-label="Quick contact dock"
+      className="fixed right-5 bottom-6 z-40 hidden flex-col gap-3 md:flex"
+    >
+      <a
+        href={business.phoneHref}
+        aria-label={`Call ${business.phone} (dummy)`}
+        title={`Call ${business.phone}`}
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#790B13] text-[#FFF0DC] ring-1 ring-[#FFF0DC]/40 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+      >
+        <Icon name="Phone" className="h-5 w-5" />
+      </a>
+      <a
+        href={quoteCta.href}
+        aria-label="Request a quote"
+        title="Request a quote"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13] ring-1 ring-[#790B13]/20 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+      >
+        <Icon name="Mail" className="h-5 w-5" />
+      </a>
+      <a
+        href="#top"
+        aria-label="Back to top"
+        title="Back to top"
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFF0DC]/35 bg-[#790B13] text-[#FFF0DC] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#5B080E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+      >
+        <Icon name="ArrowUp" className="h-5 w-5" />
+      </a>
+    </nav>
+  )
+}
+
+=== FILE: src/components/ImagePlaceholder.jsx ===
+/*
+  Labelled photo placeholder. Pass a label, a Tailwind aspect-ratio
+  class and an optional corner shape so the panel holds its shape
+  and layout never shifts when real photos are swapped in.
+*/
+export default function ImagePlaceholder({
+  label,
+  aspectClass = 'aspect-[16/9]',
+  shapeClass = 'rounded-card',
+}) {
+  return (
+    <div
+      role="img"
+      aria-label={label}
+      className={`flex w-full items-center justify-center overflow-hidden border border-line bg-surface p-6 text-center sm:p-10 ${shapeClass} ${aspectClass}`}
+    >
+      <p className="max-w-md text-sm leading-relaxed text-muted">{label}</p>
+    </div>
+  )
+}
+
+=== FILE: src/components/MobileContactBar.jsx ===
+import { business, mobileBar, quoteCta } from '../content.js'
+import Icon from './ui/Icon.jsx'
+
+export default function MobileContactBar() {
+  return (
+    <nav
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-paper/22 bg-deep pb-[env(safe-area-inset-bottom)] text-paper md:hidden"
+      aria-label="Quick contact"
+    >
+      <div className="grid grid-cols-3 divide-x divide-paper/20">
+        <a
+          href={business.phoneHref}
+          className="flex min-h-[52px] items-center justify-center gap-2 px-2 text-sm font-semibold text-paper"
+        >
+          <Icon name="Phone" className="h-4 w-4" />
+          {mobileBar.call}
+        </a>
+        <a
+          href={`mailto:${business.email}`}
+          className="flex min-h-[52px] items-center justify-center gap-2 px-2 text-sm font-semibold text-paper"
+        >
+          <Icon name="Mail" className="h-4 w-4" />
+          {mobileBar.email}
+        </a>
+        <a
+          href={quoteCta.href}
+          className="flex min-h-[52px] items-center justify-center gap-2 px-2 text-sm font-semibold text-paper"
+        >
+          <Icon name="ArrowRight" className="h-4 w-4" />
+          {mobileBar.quote}
+        </a>
+      </div>
+    </nav>
+  )
+}
+
+=== FILE: src/components/ui/Button.jsx ===
+/*
+  variant: "primary" (accent fill) | "secondary" (outline) | "ghost" (text)
+  Renders an <a> when href is given, otherwise a <button>.
+*/
+const styles = {
+  primary: 'bg-accent text-paper hover:bg-accent-dark',
+  secondary: 'border border-line bg-surface text-ink hover:border-ink/35',
+  ghost: 'text-ink hover:text-accent-dark',
+}
+
+export default function Button({ href, variant = 'primary', className = '', children, ...props }) {
+  const classes = `inline-flex items-center justify-center gap-2 rounded-btn px-5 py-3 text-sm font-semibold transition-colors ${styles[variant]} ${className}`
+  if (href) {
+    return (
+      <a href={href} className={classes} {...props}>
+        {children}
+      </a>
+    )
+  }
+  return (
+    <button className={classes} {...props}>
+      {children}
+    </button>
+  )
+}
+
+=== FILE: src/components/ui/Card.jsx ===
+export default function Card({ className = '', children }) {
+  return (
+    <div className={`rounded-card border border-line bg-surface p-6 sm:p-7 ${className}`}>{children}</div>
+  )
+}
+
+=== FILE: src/components/ui/Container.jsx ===
+export default function Container({ className = '', children }) {
+  return <div className={`mx-auto w-full max-w-[1440px] px-5 md:px-10 ${className}`}>{children}</div>
+}
+
+=== FILE: src/components/ui/Icon.jsx ===
+import {
+  ShieldCheck,
+  ReceiptText,
+  Clock,
+  Sparkles,
+  Wrench,
+  Droplets,
+  Zap,
+  PaintRoller,
+  Hammer,
+  Leaf,
+  Check,
+  Star,
+  Phone,
+  Mail,
+  MapPin,
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+  ArrowUpRight,
+  ArrowUp,
+  User,
+  AtSign,
+  Briefcase,
+  MessageSquare,
+  Copy,
+  RotateCcw,
+  Plus,
+  MoveHorizontal,
+} from 'lucide-react'
+
+/* content.js refers to icons by name; add new icons here when needed. */
+const icons = {
+  ShieldCheck,
+  ReceiptText,
+  Clock,
+  Sparkles,
+  Wrench,
+  Droplets,
+  Zap,
+  PaintRoller,
+  Hammer,
+  Leaf,
+  Check,
+  Star,
+  Phone,
+  Mail,
+  MapPin,
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+  ArrowUpRight,
+  ArrowUp,
+  User,
+  AtSign,
+  Briefcase,
+  MessageSquare,
+  Copy,
+  RotateCcw,
+  Plus,
+  MoveHorizontal,
+}
+
+export default function Icon({ name, className = 'h-5 w-5', strokeWidth = 1.8 }) {
+  const LucideIcon = icons[name] ?? Check
+  return <LucideIcon className={className} strokeWidth={strokeWidth} aria-hidden="true" />
+}
+
+=== FILE: src/components/ui/Section.jsx ===
+import Container from './Container.jsx'
+
+/*
+  One section rhythm for the whole site: py-20 / sm:py-24,
+  eyebrow + display heading + optional sub, left-aligned.
+  tone="surface" gives a white band; default is paper.
+*/
+export default function Section({ id, eyebrow, heading, sub, tone, children }) {
+  return (
+    <section
+      id={id}
+      className={`${tone === 'surface' ? 'bg-surface' : ''} scroll-mt-24 py-20 md:py-28 lg:py-32`}
+    >
+      <Container>
+        {(eyebrow || heading) && (
+          <div className="mb-12 max-w-3xl">
+            {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+            {heading && (
+              <h2 className="heading-section font-semibold text-balance text-ink">{heading}</h2>
+            )}
+            {sub && <p className="mt-5 max-w-2xl leading-relaxed text-muted">{sub}</p>}
+          </div>
+        )}
+        {children}
+      </Container>
+    </section>
+  )
+}
+

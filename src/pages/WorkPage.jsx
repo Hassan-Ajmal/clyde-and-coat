@@ -30,7 +30,7 @@ export function WorkPage() {
           const alt = imageSlotPrompts.work[id] || item.imageAlt
           return (
             <Reveal as="article" key={item.number} delay={index * 70} className="editorial-card-lift group">
-              <div className="image-reveal relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#790B13]/15 bg-[#790B13]/5">
+              <div className="image-reveal relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#1B221F]/15 bg-[#FAF7F2]">
                 <img
                   src={workImages[item.number]}
                   alt={alt}

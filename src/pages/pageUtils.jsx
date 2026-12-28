@@ -7,7 +7,7 @@ export function Breadcrumb({ children }) {
 }
 
 export function LinkCard({ href, title, text }) {
-  return <a href={href} className="group editorial-card-lift rounded-card border border-line p-6 transition-colors hover:bg-accent-soft"><h3 className="font-display text-2xl font-semibold">{title}</h3><p className="mt-3 leading-relaxed text-muted">{text}</p><span className="mt-5 inline-flex min-h-11 items-center font-semibold">Explore <span className="ml-2" aria-hidden="true">&rarr;</span></span></a>
+  return <a href={href} className="group editorial-card-lift flex h-full flex-col rounded-card border border-line p-6 transition-colors hover:bg-accent-soft"><h3 className="font-display text-2xl font-semibold">{title}</h3><p className="mt-3 leading-relaxed text-muted">{text}</p><span className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 pt-5 font-semibold text-ink transition-colors group-hover:text-accent-dark">Explore <span aria-hidden="true">&rarr;</span></span></a>
 }
 
 export function NotFound() {

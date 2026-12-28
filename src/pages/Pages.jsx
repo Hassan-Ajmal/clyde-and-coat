@@ -26,7 +26,7 @@ export function ServicesPage() {
             </p>
           </Reveal>
           <Reveal delay={90} className="image-reveal group lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#790B13]/15 bg-[#790B13]/5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#1B221F]/15 bg-[#FAF7F2]">
               <img
                 src={servicesOverview}
                 alt={imageSlotPrompts.overview.services}
@@ -66,7 +66,7 @@ export function AreasPage() {
             </p>
           </Reveal>
           <Reveal delay={90} className="image-reveal group lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#790B13]/15 bg-[#790B13]/5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#1B221F]/15 bg-[#FAF7F2]">
               <img
                 src={areasOverview}
                 alt={imageSlotPrompts.overview.areas}
@@ -106,7 +106,7 @@ export function FaqPage() {
             </p>
           </Reveal>
           <Reveal delay={90} className="image-reveal group lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#790B13]/15 bg-[#790B13]/5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#1B221F]/15 bg-[#FAF7F2]">
               <img
                 src={marqueeDecorating}
                 alt={imageSlotPrompts.overview.faq}
@@ -147,7 +147,7 @@ export function ContactPage({ children }) {
             </p>
           </Reveal>
           <Reveal delay={90} className="image-reveal group lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#790B13]/15 bg-[#790B13]/5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#1B221F]/15 bg-[#FAF7F2]">
               <img
                 src={contactOverview}
                 alt={imageSlotPrompts.overview.contact}

@@ -59,20 +59,20 @@ export default function RecentWorkSection() {
   return (
     <section
       id={recentWork.id}
-      className="scroll-mt-24 bg-[#790B13] py-20 text-[#FFF0DC] md:py-28 lg:py-32"
+      className="scroll-mt-24 bg-[#1E2723] py-20 text-[#F3EFE8] md:py-28 lg:py-32"
     >
       <Container>
         {/* Header */}
         <Reveal className="max-w-3xl">
           <p className="eyebrow eyebrow-light mb-6">{recentWork.eyebrow}</p>
-          <h2 className="heading-section font-semibold tracking-[-0.025em] text-balance text-[#FFF0DC]">
+          <h2 className="heading-section font-semibold tracking-[-0.025em] text-balance text-[#F3EFE8]">
             {headingStart}
-            <span className="font-display font-medium text-[#FFF0DC] italic">
+            <span className="font-display font-medium text-[#F3EFE8] italic">
               {recentWork.headingItalic}
             </span>
             {headingEnd}
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-[1.65] text-[#FFF0DC]/72">
+          <p className="mt-5 max-w-2xl text-base leading-[1.65] text-[#F3EFE8]/72">
             {recentWork.sub}
           </p>
         </Reveal>
@@ -84,7 +84,7 @@ export default function RecentWorkSection() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
-          className="relative mt-12 aspect-[16/10] w-full cursor-ew-resize overflow-hidden rounded-[28px] border border-[#FFF0DC]/20 bg-[#790B13]/50 touch-pan-y select-none"
+          className="relative mt-12 aspect-[16/10] w-full cursor-ew-resize overflow-hidden rounded-[28px] border border-[#F3EFE8]/20 bg-[#FAF7F2]0 touch-pan-y select-none"
         >
           {/* After layer (base) */}
           <img
@@ -119,14 +119,14 @@ export default function RecentWorkSection() {
           {/* Subtle top/bottom vignette for corner label legibility */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#790B13]/55 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#1B221F]/55 to-transparent"
           />
 
           {/* Corner pills */}
-          <span className="pointer-events-none absolute top-4 left-4 z-10 inline-flex items-center rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/80 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#FFF0DC] uppercase sm:top-5 sm:left-5">
+          <span className="pointer-events-none absolute top-4 left-4 z-10 inline-flex items-center rounded-full border border-[#F3EFE8]/28 bg-[#1E2723]/80 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#F3EFE8] uppercase sm:top-5 sm:left-5">
             {recentWork.comparison.beforeLabel}
           </span>
-          <span className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/80 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#FFF0DC] uppercase sm:top-5 sm:right-5">
+          <span className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center rounded-full border border-[#F3EFE8]/28 bg-[#1E2723]/80 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#F3EFE8] uppercase sm:top-5 sm:right-5">
             {recentWork.comparison.afterLabel}
           </span>
 
@@ -136,11 +136,11 @@ export default function RecentWorkSection() {
             className="pointer-events-none absolute inset-y-0 left-0 z-20 flex w-0 items-center justify-center"
             style={{ left: `${position}%` }}
           >
-            <span className="absolute inset-y-0 w-px bg-[#FFF0DC]" />
+            <span className="absolute inset-y-0 w-px bg-[#F3EFE8]" />
             <span
-              className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13] transition-transform duration-150 ease-[var(--ease-editorial)] ${
+              className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F3EFE8] text-[#1B221F] transition-transform duration-150 ease-[var(--ease-editorial)] ${
                 isDragging ? 'scale-105' : ''
-              } ${isFocused ? 'ring-2 ring-[#FFF0DC] ring-offset-2 ring-offset-[#790B13]' : ''}`}
+              } ${isFocused ? 'ring-2 ring-[#F3EFE8] ring-offset-2 ring-offset-[#1B221F]' : ''}`}
             >
               <Icon name="MoveHorizontal" className="h-5 w-5" />
             </span>
@@ -167,7 +167,7 @@ export default function RecentWorkSection() {
               as="article"
               key={item.number}
               delay={index * 70}
-              className="group editorial-card-lift relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#FFF0DC]/18 bg-[#790B13]/50"
+              className="group editorial-card-lift relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#F3EFE8]/18 bg-[#FAF7F2]0"
             >
               <img
                 src={projectImages[item.imageKey]}
@@ -182,11 +182,11 @@ export default function RecentWorkSection() {
               {/* Subtle bottom gradient for legible caption */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#790B13]/82 via-[#790B13]/15 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1B221F]/82 via-[#1B221F]/15 to-transparent"
               />
 
               {/* Top-left index badge */}
-              <span className="pointer-events-none absolute top-4 left-4 inline-flex h-8 items-center rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/75 px-3 text-[11px] font-semibold tracking-[0.14em] text-[#FFF0DC] tabular-nums">
+              <span className="pointer-events-none absolute top-4 left-4 inline-flex h-8 items-center rounded-full border border-[#F3EFE8]/28 bg-[#1E2723]/75 px-3 text-[11px] font-semibold tracking-[0.14em] text-[#F3EFE8] tabular-nums">
                 {item.number}
               </span>
 
@@ -201,10 +201,10 @@ export default function RecentWorkSection() {
 
               {/* Bottom caption */}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
-                <h3 className="font-display text-[1.55rem] leading-[1.08] font-semibold tracking-[-0.015em] text-[#FFF0DC]">
+                <h3 className="font-display text-[1.55rem] leading-[1.08] font-semibold tracking-[-0.015em] text-[#F3EFE8]">
                   {item.title}
                 </h3>
-                <span className="shrink-0 rounded-full border border-[#FFF0DC]/28 bg-[#790B13]/70 px-3 py-1 text-[11px] font-semibold tracking-[0.1em] text-[#FFF0DC] uppercase">
+                <span className="shrink-0 rounded-full border border-[#F3EFE8]/28 bg-[#1E2723]/70 px-3 py-1 text-[11px] font-semibold tracking-[0.1em] text-[#F3EFE8] uppercase">
                   {item.area}
                 </span>
               </div>

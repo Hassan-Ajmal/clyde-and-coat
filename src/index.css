@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 /*
-  Design tokens â€” Clyde & Coat strict two-color palette.
-  Deep Burgundy (#790B13) + Warm Ivory Cream (#FFF0DC).
-  Hover-only burgundy: #790B13. All tints derived from opacity only.
+  Design tokens â€” Clyde & Coat quiet-luxury three-color palette.
+  Warm Alabaster (#F3EFE8), Deep Slate/Espresso (#1B221F / #1E2723), and Muted Glasgow Sage (#5E7368).
+  Deep Slate/Espresso ink, Warm Alabaster canvas, and restrained Muted Glasgow Sage accents. Tints use opacity only.
   Usage in JSX: bg-paper, bg-surface, bg-deep, text-ink, text-muted, bg-accent, border-line, font-display, rounded-card
 */
 @theme {
-  --color-paper: #fff0dc; /* warm ivory cream canvas */
-  --color-surface: rgba(121, 11, 19, 0.05); /* soft blush-ivory alt band */
-  --color-deep: #790b13; /* deep burgundy dark bands */
-  --color-ink: #790b13; /* deep burgundy primary ink */
-  --color-muted: rgba(121, 11, 19, 0.72); /* muted burgundy body copy */
-  --color-line: rgba(121, 11, 19, 0.18); /* burgundy hairline border */
-  --color-accent: #790b13; /* primary accent on light bands */
-  --color-accent-dark: #790b13; /* darker burgundy hover only */
-  --color-accent-soft: rgba(121, 11, 19, 0.08); /* soft burgundy tint */
+  --color-paper: #F3EFE8; /* Warm Alabaster canvas */
+  --color-surface: #FAF7F2; /* elevated Warm Alabaster surface */
+  --color-deep: #1E2723; /* Deep Slate/Espresso dark bands */
+  --color-ink: #1B221F; /* Deep Slate/Espresso primary ink */
+  --color-muted: rgba(27, 34, 31, 0.75); /* muted Deep Slate/Espresso body copy */
+  --color-line: rgba(27, 34, 31, 0.15); /* Deep Slate/Espresso hairline border */
+  --color-accent: #5E7368; /* Muted Glasgow Sage focal accent */
+  --color-accent-dark: #4C5F55; /* Muted Glasgow Sage hover accent */
+  --color-accent-soft: rgba(94, 115, 104, 0.08); /* soft Muted Glasgow Sage tint */
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -25,14 +25,14 @@
 }
 
 :root {
-  --bg: #fff0dc;
-  --surface: rgba(121, 11, 19, 0.05);
-  --deep: #790b13;
-  --ink: #790b13;
-  --muted: rgba(121, 11, 19, 0.72);
-  --line: rgba(121, 11, 19, 0.18);
-  --accent: #790b13;
-  --accent-hover: #790b13;
+  --bg: #F3EFE8;
+  --surface: #FAF7F2;
+  --deep: #1E2723;
+  --ink: #1B221F;
+  --muted: rgba(27, 34, 31, 0.75);
+  --line: rgba(27, 34, 31, 0.15);
+  --accent: #5E7368;
+  --accent-hover: #4C5F55;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -70,7 +70,7 @@ body {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 500;
-  color: #790b13;
+  color: #5E7368;
 }
 
 .eyebrow {
@@ -82,7 +82,7 @@ body {
   line-height: 1;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #790b13;
+  color: #1B221F;
 }
 
 .eyebrow::before {
@@ -92,15 +92,15 @@ body {
   height: 2px;
   flex-shrink: 0;
   border-radius: 9999px;
-  background-color: #790b13;
+  background-color: #5E7368;
 }
 
 .eyebrow-light {
-  color: #fff0dc;
+  color: #F3EFE8;
 }
 
 .eyebrow-light::before {
-  background-color: #fff0dc;
+  background-color: #F3EFE8;
 }
 
 /* Floating corner arrow button (â†—) */
@@ -111,8 +111,8 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: #fff0dc;
-  color: #790b13;
+  background-color: #F3EFE8;
+  color: #1B221F;
   transition: transform 300ms var(--ease-editorial);
 }
 
@@ -123,7 +123,7 @@ body {
 
 /* Consistent section rhythm â€” use the Section component, don't invent paddings */
 ::selection {
-  background: rgba(121, 11, 19, 0.16);
+  background: rgba(27, 34, 31, 0.16);
 }
 
 @keyframes gentle-rise {
@@ -205,8 +205,8 @@ body {
 
 /* 4. Bento hover/focus drawer slide */
 .bento-drawer {
-  background-color: #fff0dc;
-  color: #790b13;
+  background-color: #F3EFE8;
+  color: #1B221F;
   transform: translate3d(0, 100%, 0);
   transition: transform 420ms var(--ease-editorial);
 }

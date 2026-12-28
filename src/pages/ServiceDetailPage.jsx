@@ -44,7 +44,7 @@ export function ServiceDetailPage({ service }) {
             <p className="mt-5 max-w-xl leading-relaxed text-muted">{service.summary}</p>
           </Reveal>
           <Reveal as="div" delay={90} className="image-reveal group lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#790B13]/15 bg-[#790B13]/5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#1B221F]/15 bg-[#FAF7F2]">
               <img
                 src={asset.src}
                 alt={imageSlotPrompts.services[service.slug]}
@@ -72,7 +72,7 @@ export function ServiceDetailPage({ service }) {
             </ul>
             <A
               href="#/contact"
-              className="mt-8 min-h-12 rounded-btn bg-accent px-5 font-semibold text-paper transition-colors hover:bg-[#790B13]/90"
+              className="mt-8 min-h-12 rounded-btn bg-accent px-5 font-semibold text-paper transition-colors hover:bg-[#4C5F55]"
             >
               Ask for a written quote &rarr;
             </A>

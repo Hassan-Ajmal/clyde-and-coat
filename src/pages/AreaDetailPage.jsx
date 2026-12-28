@@ -46,7 +46,7 @@ export function AreaDetailPage({ area }) {
             <p className="mt-5 max-w-xl leading-relaxed text-muted">{area.summary}</p>
           </Reveal>
           <Reveal as="div" delay={90} className="image-reveal group lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#790B13]/15 bg-[#790B13]/5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#1B221F]/15 bg-[#FAF7F2]">
               <img
                 src={imageSrc}
                 alt={alt}
@@ -60,7 +60,7 @@ export function AreaDetailPage({ area }) {
           </Reveal>
         </div>
       </Section>
-      <Section eyebrow="Available locally" heading={`Services in ${area.name}`}>
+      <Section eyebrow="Available locally" heading={`Services in ${area.name}`} className="pt-24 md:pt-28 lg:pt-32">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.items.map((item, index) => (
             <Reveal key={item.slug} delay={index * 65}>
@@ -70,7 +70,7 @@ export function AreaDetailPage({ area }) {
         </div>
         <A
           href="#/contact"
-          className="mt-9 min-h-12 rounded-btn bg-accent px-5 font-semibold text-paper transition-colors hover:bg-[#790B13]/90"
+          className="mt-9 min-h-12 rounded-btn bg-accent px-5 font-semibold text-paper transition-colors hover:bg-[#4C5F55]"
         >
           Request a quote &rarr;
         </A>

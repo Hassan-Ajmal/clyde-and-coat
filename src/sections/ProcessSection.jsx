@@ -43,9 +43,9 @@ function useMediaQuery(query) {
 
 function VennHeading({ className = '' }) {
   return (
-    <h2 className={`heading-section font-semibold text-balance text-[#FFF0DC] ${className}`}>
+    <h2 className={`heading-section font-semibold text-balance text-[#F3EFE8] ${className}`}>
       {headingStart}
-      <span className="font-display font-medium text-[#FFF0DC] italic">
+      <span className="font-display font-medium text-[#F3EFE8] italic">
         {process.headingItalic}
       </span>
       {headingEnd}
@@ -56,7 +56,7 @@ function VennHeading({ className = '' }) {
 function MergedLabel({ className = '' }) {
   return (
     <span
-      className={`block text-center font-display text-[1.9rem] leading-[1.04] font-medium tracking-[-0.02em] text-balance text-[#FFF0DC] md:text-[2.6rem] ${className}`}
+      className={`block text-center font-display text-[1.9rem] leading-[1.04] font-medium tracking-[-0.02em] text-balance text-[#F3EFE8] md:text-[2.6rem] ${className}`}
     >
       {mergedStart}
       <em className="italic">{process.mergedLabelItalic}</em>
@@ -70,9 +70,9 @@ function VennQuoteLink({ className = '', style }) {
     <a
       href={process.ctaHref}
       style={style}
-      className={`group inline-flex min-h-12 items-center gap-3 rounded-full text-[#FFF0DC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF0DC] ${className}`}
+      className={`group inline-flex min-h-12 items-center gap-3 rounded-full text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3EFE8] ${className}`}
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/40 transition-colors duration-300 group-hover:bg-[#FFF0DC] group-hover:text-[#790B13] group-focus-visible:bg-[#FFF0DC] group-focus-visible:text-[#790B13]">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F3EFE8]/40 transition-colors duration-300 group-hover:bg-[#F3EFE8] group-hover:text-[#1B221F] group-focus-visible:bg-[#F3EFE8] group-focus-visible:text-[#1B221F]">
         <Icon name="ArrowDown" className="h-5 w-5" />
       </span>
       <span className="text-sm font-semibold tracking-[0.01em]">{process.ctaLabel}</span>
@@ -86,7 +86,7 @@ function StaticVennBand() {
       <Container>
         <div className="flex flex-col items-center text-center">
           <VennHeading />
-          <div className="relative mt-10 flex h-56 w-56 items-center justify-center rounded-full border border-[#FFF0DC]/35 md:h-72 md:w-72">
+          <div className="relative mt-10 flex h-56 w-56 items-center justify-center rounded-full border border-[#F3EFE8]/35 md:h-72 md:w-72">
             <MergedLabel className="px-5" />
           </div>
           <VennQuoteLink className="mt-8" />
@@ -160,7 +160,7 @@ function VennMergeBand() {
               <div
                 key={`circle-${step.number}`}
                 aria-hidden="true"
-                className="absolute inset-0 m-auto h-56 w-56 rounded-full border border-[#FFF0DC]/35 md:h-72 md:w-72"
+                className="absolute inset-0 m-auto h-56 w-56 rounded-full border border-[#F3EFE8]/35 md:h-72 md:w-72"
                 style={{
                   transform: `translate3d(${x}px, ${y}px, 0)`,
                   willChange: 'transform',
@@ -186,10 +186,10 @@ function VennMergeBand() {
                   willChange: 'opacity',
                 }}
               >
-                <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#FFF0DC]/65 tabular-nums md:text-[11px]">
+                <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#F3EFE8]/65 tabular-nums md:text-[11px]">
                   {step.number}
                 </span>
-                <span className="mt-1.5 block font-display text-[1.05rem] leading-[1.08] font-semibold tracking-[-0.01em] text-[#FFF0DC] md:mt-2 md:text-[1.6rem]">
+                <span className="mt-1.5 block font-display text-[1.05rem] leading-[1.08] font-semibold tracking-[-0.01em] text-[#F3EFE8] md:mt-2 md:text-[1.6rem]">
                   {step.title}
                 </span>
               </div>
@@ -230,7 +230,7 @@ export default function ProcessSection() {
   return (
     <section
       id={process.id}
-      className="scroll-mt-24 overflow-x-clip bg-[#790B13] text-[#FFF0DC]"
+      className="scroll-mt-24 overflow-x-clip bg-[#1E2723] text-[#F3EFE8]"
     >
       {/* 1. Top Band — Sticky Pill Accordion */}
       <div className="py-20 md:py-28 lg:py-32">
@@ -240,21 +240,21 @@ export default function ProcessSection() {
             <div className="lg:sticky lg:top-28 lg:col-span-5">
               <p className="eyebrow eyebrow-light mb-6">{process.eyebrow}</p>
 
-              <h2 className="heading-section font-semibold text-balance text-[#FFF0DC]">
+              <h2 className="heading-section font-semibold text-balance text-[#F3EFE8]">
                 {headingStart}
-                <span className="font-display font-medium text-[#FFF0DC] italic">
+                <span className="font-display font-medium text-[#F3EFE8] italic">
                   {process.headingItalic}
                 </span>
                 {headingEnd}
               </h2>
 
-              <p className="mt-6 max-w-md text-base leading-[1.65] text-[#FFF0DC]/72">
+              <p className="mt-6 max-w-md text-base leading-[1.65] text-[#F3EFE8]/72">
                 {process.sub}
               </p>
 
               <a
                 href={process.ctaHref}
-                className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-[#FFF0DC] px-6 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+                className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-[#F3EFE8] px-6 text-sm font-semibold tracking-[0.01em] text-[#1E2723] transition-colors hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
               >
                 <span>{process.ctaLabel}</span>
                 <Icon
@@ -273,25 +273,25 @@ export default function ProcessSection() {
                 return (
                   <div
                     key={item.number}
-                    className="rounded-[20px] border border-[#FFF0DC]/20 bg-[#FFF0DC]/[0.03] transition-colors hover:border-[#FFF0DC]/35"
+                    className="rounded-[20px] border border-[#F3EFE8]/20 bg-[#F3EFE8]/[0.03] transition-colors hover:border-[#F3EFE8]/35"
                   >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => handleToggle(index)}
-                      className="flex min-h-12 w-full items-center justify-between gap-4 px-6 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC] sm:px-7 sm:py-5"
+                      className="flex min-h-12 w-full items-center justify-between gap-4 px-6 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8] sm:px-7 sm:py-5"
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="text-[11px] font-semibold tracking-[0.16em] text-[#FFF0DC]/55 tabular-nums">
+                        <span className="text-[11px] font-semibold tracking-[0.16em] text-[#F3EFE8]/55 tabular-nums">
                           {item.number}
                         </span>
-                        <span className="font-display text-[1.45rem] leading-snug font-semibold tracking-[-0.015em] text-[#FFF0DC] sm:text-[1.65rem]">
+                        <span className="font-display text-[1.45rem] leading-snug font-semibold tracking-[-0.015em] text-[#F3EFE8] sm:text-[1.65rem]">
                           {item.title}
                         </span>
                       </span>
 
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/24 text-[#FFF0DC]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#F3EFE8]/24 text-[#F3EFE8]">
                         <Icon
                           name="Plus"
                           className={`h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] motion-reduce:transition-none ${
@@ -308,7 +308,7 @@ export default function ProcessSection() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="px-6 pb-6 pl-[3.65rem] text-sm leading-[1.65] text-[#FFF0DC]/72 sm:px-7 sm:pb-6 sm:pl-[3.9rem] sm:text-base">
+                        <p className="px-6 pb-6 pl-[3.65rem] text-sm leading-[1.65] text-[#F3EFE8]/72 sm:px-7 sm:pb-6 sm:pl-[3.9rem] sm:text-base">
                           {item.text}
                         </p>
                       </div>
@@ -324,7 +324,7 @@ export default function ProcessSection() {
       {/* 2. Middle Band — Ghosted Outlined Marquee */}
       <div
         aria-hidden="true"
-        className="marquee-viewport border-y border-[#FFF0DC]/15 py-6 md:py-8"
+        className="marquee-viewport border-y border-[#F3EFE8]/15 py-6 md:py-8"
       >
         <div
           className="marquee-track items-center"
@@ -344,12 +344,12 @@ export default function ProcessSection() {
                     className="font-sans text-[clamp(3.25rem,9.5vw,8rem)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap uppercase"
                     style={{
                       color: 'transparent',
-                      WebkitTextStroke: '1px rgba(255, 240, 220, 0.22)',
+                      WebkitTextStroke: '1px rgba(243, 239, 232, 0.22)',
                     }}
                   >
                     {process.marqueeWord}
                   </span>
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-[#FFF0DC]/30" />
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-[#F3EFE8]/30" />
                 </span>
               ))}
             </div>

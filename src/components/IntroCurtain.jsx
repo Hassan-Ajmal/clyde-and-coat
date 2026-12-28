@@ -60,7 +60,7 @@ export default function IntroCurtain() {
       role="dialog"
       aria-label="Clyde & Coat introduction"
       onClick={dismiss}
-      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#790B13] px-6 text-[#FFF0DC] ${
+      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#1E2723] px-6 text-[#F3EFE8] ${
         exiting ? 'pointer-events-none' : ''
       }`}
       style={{
@@ -70,21 +70,21 @@ export default function IntroCurtain() {
       }}
     >
       <div className="flex max-w-xl flex-col items-center text-center select-none">
-        <p className="intro-fade-up text-[11px] font-semibold tracking-[0.22em] text-[#FFF0DC]/78 uppercase">
+        <p className="intro-fade-up text-[11px] font-semibold tracking-[0.22em] text-[#F3EFE8]/78 uppercase">
           Glasgow &middot; Est. Craft
         </p>
 
         <h1
-          className="intro-fade-up mt-5 font-sans text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.03em] text-[#FFF0DC]"
+          className="intro-fade-up mt-5 font-sans text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.03em] text-[#F3EFE8]"
           style={{ animationDelay: '90ms' }}
         >
           Clyde{' '}
-          <span className="font-display font-medium text-[#FFF0DC] italic">&amp; Coat</span>
+          <span className="font-display font-medium text-[#F3EFE8] italic">&amp; Coat</span>
         </h1>
 
         <span
           aria-hidden="true"
-          className="intro-rule-draw mt-6 block h-px w-44 bg-[#FFF0DC]/55 sm:w-56"
+          className="intro-rule-draw mt-6 block h-px w-44 bg-[#F3EFE8]/55 sm:w-56"
         />
       </div>
 
@@ -94,7 +94,7 @@ export default function IntroCurtain() {
           event.stopPropagation()
           dismiss()
         }}
-        className="absolute right-6 bottom-6 inline-flex min-h-11 items-center rounded-full border border-[#FFF0DC]/30 px-4 text-xs font-semibold tracking-[0.12em] text-[#FFF0DC]/85 uppercase transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+        className="absolute right-6 bottom-6 inline-flex min-h-11 items-center rounded-full border border-[#F3EFE8]/30 px-4 text-xs font-semibold tracking-[0.12em] text-[#F3EFE8]/85 uppercase transition-colors hover:bg-[#F3EFE8] hover:text-[#1E2723] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
       >
         Skip
       </button>

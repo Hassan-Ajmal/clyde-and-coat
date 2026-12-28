@@ -19,11 +19,11 @@ export default function Navbar() {
   const [brandStart, brandEnd] = hasAmpersand ? business.name.split('&') : [business.name, '']
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#790B13]/12 bg-paper/95 backdrop-blur-xs">
+    <header className="sticky top-0 z-50 border-b border-[#1B221F]/12 bg-paper/95 backdrop-blur-xs">
       <Container className="flex h-[72px] items-center justify-between gap-4">
         <a
           href="#/"
-          className="inline-flex min-h-11 items-center gap-0.5 font-display text-[1.65rem] leading-none font-semibold tracking-tight text-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-[1.8rem]"
+          className="inline-flex min-h-11 items-center gap-0.5 font-display text-[1.65rem] leading-none font-semibold tracking-tight text-ink transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:text-[1.8rem]"
         >
           {hasAmpersand ? (
             <>
@@ -41,7 +41,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="relative inline-flex min-h-11 items-center text-[13px] font-medium tracking-[0.02em] text-muted transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 hover:text-ink hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="relative inline-flex min-h-11 items-center text-[13px] font-medium tracking-[0.02em] text-muted transition-colors after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 hover:text-ink hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               {link.label}
             </a>
@@ -51,14 +51,14 @@ export default function Navbar() {
         <div className="hidden items-center gap-6 lg:flex">
           <a
             href={business.phoneHref}
-            className="inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold tracking-[0.01em] text-ink transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold tracking-[0.01em] text-ink transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             <Icon name="Phone" className="h-3.5 w-3.5 text-accent" />
             {business.phone}
           </a>
           <a
             href={quoteCta.href}
-            className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-btn bg-accent px-5 text-[13px] font-semibold tracking-[0.01em] text-paper transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-btn bg-accent px-5 text-[13px] font-semibold tracking-[0.01em] text-paper transition-colors hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             {quoteCta.label}
             <Icon name="ArrowRight" className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -67,7 +67,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-btn border border-line/80 text-ink transition-colors hover:border-accent/50 hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-btn border border-line/80 text-ink transition-colors hover:border-accent/50 hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}

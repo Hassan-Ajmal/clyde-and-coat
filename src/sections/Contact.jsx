@@ -5,7 +5,7 @@ import Icon from '../components/ui/Icon.jsx'
 import Reveal from '../components/Reveal.jsx'
 
 const inputBase =
-  'h-12 w-full rounded-xl bg-[#FFF0DC] pl-11 pr-4 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/65 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70'
+  'h-12 w-full rounded-xl bg-[#FAF7F2] pl-11 pr-4 text-sm text-[#1B221F] outline-none placeholder:text-[#1B221F]/70 transition-shadow focus:ring-2 focus:ring-[#F3EFE8]/70'
 
 const initialForm = {
   name: '',
@@ -70,13 +70,13 @@ export default function Contact() {
   return (
     <section
       id={contact.id}
-      className="scroll-mt-24 bg-[#790B13] py-20 text-[#FFF0DC] md:py-28 lg:py-32"
+      className="scroll-mt-24 bg-[#1E2723] py-20 text-[#F3EFE8] md:py-28 lg:py-32"
     >
       <Container>
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left column */}
           <Reveal as="div" className="lg:col-span-5">
-            <h2 className="font-sans text-[clamp(2.5rem,5vw,4rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance text-[#FFF0DC]">
+            <h2 className="font-sans text-[clamp(2.5rem,5vw,4rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance text-[#F3EFE8]">
               {contact.heading}
             </h2>
 
@@ -89,30 +89,30 @@ export default function Contact() {
             >
               <path
                 d="M2 10.5C58 4.2 152 2.4 257 6.8C258.5 6.9 258.4 9.3 256.8 9.6C188 12.8 96 14.2 4 15.2C1.2 15.2 0.2 10.7 2 10.5Z"
-                fill="#FFF0DC"
+                fill="#F3EFE8"
               />
             </svg>
 
-            <p className="mt-6 max-w-md text-base leading-[1.65] text-[#FFF0DC]/78">
+            <p className="mt-6 max-w-md text-base leading-[1.65] text-[#F3EFE8]/78">
               {contact.sub}
             </p>
 
-            <div className="mt-10 border-t border-[#FFF0DC]/22 pt-8">
-              <p className="text-xs font-semibold tracking-[0.18em] text-[#FFF0DC]/78 uppercase">
+            <div className="mt-10 border-t border-[#F3EFE8]/22 pt-8">
+              <p className="text-xs font-semibold tracking-[0.18em] text-[#F3EFE8]/78 uppercase">
                 {contact.talkLabel}
               </p>
               <a
                 href={business.phoneHref}
-                className="group mt-4 inline-flex min-h-12 items-center gap-4 text-[#FFF0DC] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF0DC]"
+                className="group mt-4 inline-flex min-h-12 items-center gap-4 text-[#F3EFE8] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3EFE8]"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/35 transition-colors group-hover:bg-[#FFF0DC] group-hover:text-[#790B13]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F3EFE8]/35 transition-colors group-hover:bg-[#F3EFE8] group-hover:text-[#1B221F]">
                   <Icon name="Phone" className="h-5 w-5" />
                 </span>
                 <span className="font-sans text-xl font-semibold tracking-[-0.01em] tabular-nums sm:text-2xl">
                   {business.phone}
                 </span>
               </a>
-              <p className="mt-2 text-xs text-[#FFF0DC]/60">
+              <p className="mt-2 text-xs text-[#F3EFE8]/60">
                 Dummy contact details for test site ({business.email})
               </p>
             </div>
@@ -121,20 +121,20 @@ export default function Contact() {
           {/* Right column: solid warm ivory inputs */}
           <Reveal as="div" delay={100} className="lg:col-span-7">
             {submitted ? (
-              <div className="rounded-[24px] border border-[#FFF0DC]/22 bg-[#FFF0DC]/10 p-8 sm:p-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13]">
+              <div className="rounded-[24px] border border-[#F3EFE8]/22 bg-[#F3EFE8]/10 p-8 sm:p-10">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F3EFE8] text-[#1B221F]">
                   <Icon name="Check" className="h-6 w-6" />
                 </div>
-                <h3 className="mt-5 font-display text-3xl font-semibold text-[#FFF0DC]">
+                <h3 className="mt-5 font-display text-3xl font-semibold text-[#F3EFE8]">
                   Draft email opened
                 </h3>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#FFF0DC]/78">
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#F3EFE8]/78">
                   Your mail app should open a pre-filled quote request to{' '}
-                  <span className="font-medium text-[#FFF0DC]">{business.email}</span> (dummy).
+                  <span className="font-medium text-[#F3EFE8]">{business.email}</span> (dummy).
                   If it did not open, copy the summary below.
                 </p>
 
-                <pre className="mt-5 overflow-x-auto rounded-xl bg-[#790B13]/65 p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#FFF0DC]/90">
+                <pre className="mt-5 overflow-x-auto rounded-xl bg-[#1E2723]/65 p-4 font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#F3EFE8]/90">
                   {buildSummary()}
                 </pre>
 
@@ -142,7 +142,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FFF0DC] px-5 py-2.5 text-sm font-semibold text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F3EFE8] px-5 py-2.5 text-sm font-semibold text-[#1E2723] transition-colors hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                   >
                     <Icon name={copied ? 'Check' : 'Copy'} className="h-4 w-4" />
                     {copied ? 'Summary copied' : 'Copy quote summary'}
@@ -150,7 +150,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#FFF0DC]/35 px-5 py-2.5 text-sm font-semibold text-[#FFF0DC] transition-colors hover:border-[#FFF0DC]/70"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#F3EFE8]/35 px-5 py-2.5 text-sm font-semibold text-[#F3EFE8] transition-colors hover:border-[#F3EFE8]/70"
                   >
                     Edit details
                   </button>
@@ -165,7 +165,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="User"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#1B221F]/65"
                     />
                     <input
                       id="quote-name"
@@ -187,7 +187,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="Phone"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#1B221F]/65"
                     />
                     <input
                       id="quote-phone"
@@ -209,7 +209,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="AtSign"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#1B221F]/65"
                     />
                     <input
                       id="quote-email"
@@ -230,7 +230,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="MapPin"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#1B221F]/65"
                     />
                     <input
                       id="quote-area"
@@ -251,7 +251,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="Briefcase"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#1B221F]/65"
                     />
                     <select
                       id="quote-service"
@@ -268,7 +268,7 @@ export default function Contact() {
                     </select>
                     <Icon
                       name="ChevronDown"
-                      className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
+                      className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#1B221F]/65"
                     />
                   </div>
                 </div>
@@ -280,7 +280,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="MessageSquare"
-                      className="pointer-events-none absolute top-4 left-3.5 h-4 w-4 text-[#790B13]/65"
+                      className="pointer-events-none absolute top-4 left-3.5 h-4 w-4 text-[#1B221F]/65"
                     />
                     <textarea
                       id="quote-message"
@@ -289,13 +289,13 @@ export default function Contact() {
                       value={form.message}
                       onChange={updateField}
                       placeholder="Tell us what needs doing, rooms or surfaces, and any timing that matters…"
-                      className="w-full rounded-xl bg-[#FFF0DC] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/65 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70"
+                      className="w-full rounded-xl bg-[#FAF7F2] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#1B221F] outline-none placeholder:text-[#1B221F]/70 transition-shadow focus:ring-2 focus:ring-[#F3EFE8]/70"
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-sm font-medium text-[#FFF0DC] sm:col-span-2">
+                  <p role="alert" className="text-sm font-medium text-[#F3EFE8] sm:col-span-2">
                     {error}
                   </p>
                 )}
@@ -303,9 +303,9 @@ export default function Contact() {
                 <div className="pt-2 sm:col-span-2">
                   <button
                     type="submit"
-                    className="group inline-flex min-h-14 w-full items-center justify-center gap-3.5 rounded-full bg-[#FFF0DC] py-2 pr-7 pl-2 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC] sm:w-auto"
+                    className="group inline-flex min-h-14 w-full items-center justify-center gap-3.5 rounded-full bg-[#F3EFE8] py-2 pr-7 pl-2 text-sm font-semibold tracking-[0.01em] text-[#1E2723] transition-colors hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8] sm:w-auto"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#790B13] text-[#FFF0DC] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F3EFE8] text-[#1E2723] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45">
                       <Icon name="ArrowUpRight" className="h-4 w-4" />
                     </span>
                     Send quote request
