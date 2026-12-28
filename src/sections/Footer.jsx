@@ -18,12 +18,12 @@ const wordmarkClasses =
 
 export default function Footer() {
   const wordmarkRef = useRef(null)
-  const replayTimerRef = useRef(null)
   const [reducedMotion] = useState(getPrefersReducedMotion)
   const [painted, setPainted] = useState(reducedMotion)
+  const [replayKey, setReplayKey] = useState(0)
 
   useEffect(() => {
-    if (reducedMotion || painted) return
+    if (reducedMotion || painted || replayKey > 0) return
     const node = wordmarkRef.current
     if (!node || typeof IntersectionObserver === 'undefined') {
       setPainted(true)
@@ -42,25 +42,20 @@ export default function Footer() {
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [reducedMotion, painted])
+  }, [reducedMotion, painted, replayKey])
 
   useEffect(() => {
-    return () => {
-      clearTimeout(replayTimerRef.current)
-    }
-  }, [])
+    if (replayKey === 0 || painted) return undefined
+    const timer = setTimeout(() => setPainted(true), 40)
+    return () => clearTimeout(timer)
+  }, [replayKey, painted])
 
   function handleReplay() {
     if (reducedMotion) return
-    clearTimeout(replayTimerRef.current)
     setPainted(false)
-    replayTimerRef.current = setTimeout(() => {
-      replayTimerRef.current = null
-      setPainted(true)
-    }, 30)
+    setReplayKey((k) => k + 1)
   }
 
-  const transitionDisabled = reducedMotion
   const rollerInteractive = painted && !reducedMotion
 
   return (
@@ -201,6 +196,7 @@ export default function Footer() {
       {/* Bottom centerpiece: scroll-triggered vertical paint-roller reveal wordmark */}
       <div className="mt-10 w-full overflow-x-clip px-5 pr-20 pb-8 md:mt-14 md:px-10 md:pr-24 md:pb-10">
         <div
+          key={replayKey}
           ref={wordmarkRef}
           aria-label="Glasgow"
           className="relative inline-block overflow-visible"
@@ -216,7 +212,7 @@ export default function Footer() {
             className={`${wordmarkClasses} absolute inset-0 bg-gradient-to-r from-[#FFF0DC]/50 via-[#FFF0DC]/82 to-[#FFF0DC] bg-clip-text text-transparent`}
             style={{
               clipPath: painted ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
-              transition: transitionDisabled ? 'none' : `clip-path ${ROLLER_TRANSITION}`,
+              transition: `clip-path ${ROLLER_TRANSITION}`,
               willChange: reducedMotion ? 'auto' : 'clip-path',
             }}
           >
@@ -231,7 +227,7 @@ export default function Footer() {
             }`}
             style={{
               transform: painted ? 'translate3d(100%, 0, 0)' : 'translate3d(0%, 0, 0)',
-              transition: transitionDisabled ? 'none' : `transform ${ROLLER_TRANSITION}`,
+              transition: `transform ${ROLLER_TRANSITION}`,
               willChange: reducedMotion ? 'auto' : 'transform',
             }}
           >
