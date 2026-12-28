@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 
 export function getRoute(hash = window.location.hash) {
+  if (hash && hash.startsWith('#') && !hash.startsWith('#/')) {
+    return { type: 'home', section: hash.slice(1) }
+  }
   const path = hash.startsWith('#/') ? hash.slice(1) : '/'
   const parts = path.split('/').filter(Boolean)
   if (!parts.length) return { type: 'home' }
@@ -12,13 +15,30 @@ export function getRoute(hash = window.location.hash) {
 
 export function useHashRoute() {
   const [route, setRoute] = useState(() => getRoute())
+
   useEffect(() => {
-    const update = () => {
-      setRoute(getRoute())
+    const scrollToTarget = (next) => {
+      if (next.section) {
+        requestAnimationFrame(() => {
+          const el = document.getElementById(next.section)
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' })
+          }
+        })
+        return
+      }
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     }
+
+    const update = () => {
+      const next = getRoute()
+      setRoute(next)
+      scrollToTarget(next)
+    }
+
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])
+
   return route
 }

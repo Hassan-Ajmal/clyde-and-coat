@@ -1,6 +1,7 @@
 import Navbar from './sections/Navbar.jsx'
 import MobileContactBar from './components/MobileContactBar.jsx'
 import FloatingDock from './components/FloatingDock.jsx'
+import IntroCurtain from './components/IntroCurtain.jsx'
 import Hero from './sections/Hero.jsx'
 import PhotoMarquee from './sections/PhotoMarquee.jsx'
 import BentoServices from './sections/BentoServices.jsx'
@@ -37,6 +38,6 @@ function RouteView() {
 }
 
 export default function App() {
-  return <><Navbar /><main className="overflow-x-clip"><RouteView /></main><Footer /><FloatingDock /><MobileContactBar /></>
+  return <><IntroCurtain /><Navbar /><main className="overflow-x-clip"><RouteView /></main><Footer /><FloatingDock /><MobileContactBar /></>
 }
 

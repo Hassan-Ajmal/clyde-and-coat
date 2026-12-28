@@ -1,4 +1,5 @@
 import { photoMarquee } from '../content.js'
+import Reveal from '../components/Reveal.jsx'
 
 export default function PhotoMarquee() {
   return (
@@ -6,7 +7,7 @@ export default function PhotoMarquee() {
       aria-label={photoMarquee.label}
       className="w-full bg-paper px-3 py-6 md:px-6 md:py-10"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#790B13] md:aspect-[21/9]">
+      <Reveal className="image-reveal relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#790B13] md:aspect-[21/9]">
         <img
           src={photoMarquee.image}
           alt={photoMarquee.imageAlt}
@@ -53,7 +54,7 @@ export default function PhotoMarquee() {
             ))}
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

@@ -1,7 +1,8 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { business, contact } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 const inputBase =
   'h-12 w-full rounded-xl bg-[#FFF0DC] pl-11 pr-4 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/65 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70'
@@ -29,7 +30,7 @@ export default function Contact() {
 
   function buildSummary() {
     return [
-      `Quote request â€” ${business.name}`,
+      `Quote request — ${business.name}`,
       `Name: ${form.name.trim()}`,
       `Phone: ${form.phone.trim()}`,
       `Email: ${form.email.trim() || 'Not provided'}`,
@@ -47,7 +48,7 @@ export default function Contact() {
       return
     }
 
-    const subject = encodeURIComponent(`Quote request â€” ${form.service} (${form.name.trim()})`)
+    const subject = encodeURIComponent(`Quote request — ${form.service} (${form.name.trim()})`)
     const body = encodeURIComponent(buildSummary())
     const mailtoHref = `mailto:${business.email}?subject=${subject}&body=${body}`
 
@@ -74,7 +75,7 @@ export default function Contact() {
       <Container>
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left column */}
-          <div className="lg:col-span-5">
+          <Reveal as="div" className="lg:col-span-5">
             <h2 className="font-sans text-[clamp(2.5rem,5vw,4rem)] leading-[0.98] font-bold tracking-[-0.03em] text-balance text-[#FFF0DC]">
               {contact.heading}
             </h2>
@@ -115,10 +116,10 @@ export default function Contact() {
                 Dummy contact details for test site ({business.email})
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right column: solid warm ivory inputs */}
-          <div className="lg:col-span-7">
+          <Reveal as="div" delay={100} className="lg:col-span-7">
             {submitted ? (
               <div className="rounded-[24px] border border-[#FFF0DC]/22 bg-[#FFF0DC]/10 p-8 sm:p-10">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF0DC] text-[#790B13]">
@@ -287,7 +288,7 @@ export default function Contact() {
                       rows="4"
                       value={form.message}
                       onChange={updateField}
-                      placeholder="Tell us what needs doing, rooms or surfaces, and any timing that mattersâ€¦"
+                      placeholder="Tell us what needs doing, rooms or surfaces, and any timing that matters…"
                       className="w-full rounded-xl bg-[#FFF0DC] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/65 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70"
                     />
                   </div>
@@ -312,7 +313,7 @@ export default function Contact() {
                 </div>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

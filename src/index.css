@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 /*
   Design tokens â€” Clyde & Coat strict two-color palette.
@@ -234,7 +234,97 @@ body {
   -webkit-text-stroke: 1px color-mix(in srgb, var(--color-paper) 28%, transparent);
 }
 
+/* 7. IntroCurtain â€” compositor-only once-per-session reveal */
+@keyframes intro-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-rule-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.intro-fade-up {
+  opacity: 0;
+  animation: intro-fade-up 550ms var(--ease-editorial) forwards;
+}
+
+.intro-rule-draw {
+  opacity: 0;
+  transform-origin: center center;
+  animation: intro-rule-draw 600ms var(--ease-editorial) 180ms forwards;
+}
+
+/* Scroll reveal primitives: opacity and transforms only. */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 20px), 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-block.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-block.image-reveal {
+  transform: translate3d(0, var(--reveal-y, 20px), 0) scale(1.04);
+}
+
+.reveal-block.image-reveal.reveal-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.image-reveal {
+  transform: scale(1.04);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible .image-reveal {
+  transform: scale(1);
+}
+
+.editorial-card-lift {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card-lift:hover,
+.editorial-card-lift:focus-within {
+  transform: translate3d(0, -3px, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal-block,
+  .image-reveal,
+  .reveal-block.image-reveal,
+  .reveal-block.reveal-visible,
+  .reveal-block.image-reveal.reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .editorial-card-lift:hover,
+  .editorial-card-lift:focus-within {
+    transform: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
@@ -257,7 +347,6 @@ body {
 
   .bento-drawer {
     transform: none;
-    transition: none;
   }
 
   .card-lift:hover,
@@ -276,4 +365,9 @@ body {
     scroll-behavior: auto !important;
   }
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .image-reveal,
+  .group:hover .image-reveal {
+    scale: 1;
+  }
+}

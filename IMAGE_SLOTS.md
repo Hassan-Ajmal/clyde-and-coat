@@ -1,40 +1,40 @@
 # Image slots
 
-Every slot has a fixed 4:3 ratio. Place the JPG at its target path; `ImageSlot` resolves it automatically.
+Every slot has a fixed 4:3 ratio. All 29 slots are complete and wired via static ES imports directly in `src/pages/` (no placeholder overlays remain).
 
 ## Service detail pages
-- [ ] `src/assets/images/hero-glasgow-door.jpg` — ServiceDetailPage — 4:3 — Glasgow sandstone tenement front door with freshly painted timber woodwork, tidy entry and overcast Scottish daylight, editorial property photography, no people, no text or logos.
-- [ ] `src/assets/images/commercial-painting.jpg` — ServiceDetailPage — 4:3 — Traditional Glasgow sandstone shopfront with carefully prepared and freshly painted timber fascia and door, overcast Scottish daylight, realistic decorating project photography, no text or logos.
-- [ ] `src/assets/images/floor-sanding.jpg` — ServiceDetailPage — 4:3 — Timber floorboards being professionally sanded in a bright Glasgow tenement room, tall sash window and soft overcast Scottish daylight, realistic painting and decorating photography, no text or logos.
-- [ ] `src/assets/images/service-tiling-and-scaffolding.jpg` — ServiceDetailPage — 4:3 — Glasgow home renovation showing neatly installed wall tiles and safe exterior scaffolding beside sandstone masonry, soft overcast Scottish daylight, realistic trade photography, no people, no text or logos.
-- [ ] `src/assets/images/service-stone-cleaning.jpg` — ServiceDetailPage — 4:3 — Close view of Glasgow sandstone masonry during gentle stone cleaning, visible natural stone texture and careful surface treatment, overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/plastering-skimming.jpg` — ServiceDetailPage — 4:3 — Plasterer carefully skimming a Glasgow sandstone tenement interior wall before paint preparation, bay window and soft overcast Scottish daylight, realistic project photography, no text or logos.
-- [ ] `src/assets/images/service-joinery.jpg` — ServiceDetailPage — 4:3 — Joiner fitting clean timber skirting and door trim inside a Glasgow sandstone tenement room before painting, protected floor and overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/service-electricians.jpg` — ServiceDetailPage — 4:3 — Electrician fitting a simple ceiling light in a freshly prepared Glasgow tenement room, tidy tools and protected surfaces, soft overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/service-plumbing.jpg` — ServiceDetailPage — 4:3 — Plumber making a small pipe repair in a tidy Glasgow home before decorating, close editorial view of careful workmanship, soft overcast Scottish daylight, no text or logos.
+- [x] `src/assets/images/hero-glasgow-door.jpg` — ServiceDetailPage (`domestic-painters`) — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/commercial-painting.jpg` — ServiceDetailPage (`commercial-painters`) — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/floor-sanding.jpg` — ServiceDetailPage (`floor-sanding`) — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/service-tiling-and-scaffolding.jpg` — ServiceDetailPage (`tiling-and-scaffolding`) — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/service-stone-cleaning.jpg` — ServiceDetailPage (`stone-cleaning`) — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/plastering-skimming.jpg` — ServiceDetailPage (`plastering`) — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/service-joinery.jpg` — ServiceDetailPage (`joinery`) — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/service-electricians.jpg` — ServiceDetailPage (`electricians`) — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/service-plumbing.jpg` — ServiceDetailPage (`plumbing`) — 4:3 — Compressed & wired via static ES import.
 
 ## Area detail pages
-- [ ] `src/assets/images/area-west-end.jpg` — AreaDetailPage — 4:3 — West End Glasgow streetscape with sandstone tenements and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive West End Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-dennistoun.jpg` — AreaDetailPage — 4:3 — Dennistoun Glasgow streetscape with sandstone tenements and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Dennistoun Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-shawlands.jpg` — AreaDetailPage — 4:3 — Shawlands Glasgow streetscape with sandstone tenements and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Shawlands Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-hyndland.jpg` — AreaDetailPage — 4:3 — Hyndland Glasgow streetscape with sandstone tenements and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Hyndland Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-partick.jpg` — AreaDetailPage — 4:3 — Partick Glasgow streetscape with sandstone tenements and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Partick Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-bearsden.jpg` — AreaDetailPage — 4:3 — Bearsden streetscape with sandstone homes and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Bearsden Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-milngavie.jpg` — AreaDetailPage — 4:3 — Milngavie streetscape with sandstone homes and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Milngavie Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-newton-mearns.jpg` — AreaDetailPage — 4:3 — Newton Mearns streetscape with sandstone homes and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Newton Mearns Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-bishopbriggs.jpg` — AreaDetailPage — 4:3 — Bishopbriggs streetscape with sandstone homes and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Bishopbriggs Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
-- [ ] `src/assets/images/area-paisley.jpg` — AreaDetailPage — 4:3 — Paisley streetscape with sandstone homes and freshly painted door or window woodwork, soft overcast Scottish daylight, local decorating photography, no signs, text or logos. ? AreaDetailPage ? 4:3 ? Distinctive Paisley Glasgow streetscape with sandstone tenements and a freshly painted front door or window woodwork, soft overcast Scottish daylight, realistic local painting and decorating photography, no signs, text or logos.
+- [x] `src/assets/images/area-west-end.jpg` — AreaDetailPage (`west-end`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-dennistoun.jpg` — AreaDetailPage (`dennistoun`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-shawlands.jpg` — AreaDetailPage (`shawlands`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-hyndland.jpg` — AreaDetailPage (`hyndland`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-partick.jpg` — AreaDetailPage (`partick`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-bearsden.jpg` — AreaDetailPage (`bearsden`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-milngavie.jpg` — AreaDetailPage (`milngavie`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-newton-mearns.jpg` — AreaDetailPage (`newton-mearns`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-bishopbriggs.jpg` — AreaDetailPage (`bishopbriggs`) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/area-paisley.jpg` — AreaDetailPage (`paisley`) — 4:3 — Compressed & wired via static ES import.
 
 ## Work gallery
-- [ ] `src/assets/images/work-sitting-room.jpg` — WorkPage — 4:3 — Finished West End Glasgow sandstone tenement sitting room with freshly painted walls and woodwork, ornate cornicing and soft overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/work-shopfront-woodwork.jpg` — WorkPage — 4:3 — Shawlands Glasgow sandstone shopfront with carefully prepared and freshly painted timber woodwork, overcast Scottish daylight, no readable signs, text or logos.
-- [ ] `src/assets/images/work-floor-restoration.jpg` — WorkPage — 4:3 — Restored timber floorboards in a bright Dennistoun Glasgow flat, freshly sanded and sealed with tall sash windows and overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/work-exterior-door.jpg` — WorkPage — 4:3 — Hyndland Glasgow sandstone tenement entrance with a freshly painted timber door and clean iron railings, soft overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/work-wall-skim-prep.jpg` — WorkPage — 4:3 — Wall skimming and surface preparation in a Bearsden home, smooth plaster beside a window before painting, soft overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/work-bay-window-shutters.jpg` — WorkPage — 4:3 — Freshly painted timber shutters and crisp architrave around a Partick Glasgow tenement bay window, soft overcast Scottish daylight, no text or logos.
+- [x] `src/assets/images/work-01.jpg` — WorkPage (`01` Sitting room) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/work-02.jpg` — WorkPage (`02` Shopfront woodwork) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/work-03.jpg` — WorkPage (`03` Floor restoration) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/work-04.jpg` — WorkPage (`04` Exterior door) — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/plastering-skimming.jpg` — WorkPage (`05` Wall skim & prep) — 4:3 — Reused & wired via static ES import.
+- [x] `src/assets/images/work-06.jpg` — WorkPage (`06` Bay window shutters) — 4:3 — Compressed & wired via static ES import.
 
 ## Overview pages
-- [ ] `src/assets/images/services-overview.jpg` — ServicesPage — 4:3 — Painter preparing an interior wall in a Glasgow sandstone tenement, freshly painted woodwork, canvas dust sheets and overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/areas-overview.jpg` — AreasPage — 4:3 — Glasgow sandstone tenement street with freshly painted timber doors and window frames, quiet residential street and soft overcast Scottish daylight, no readable signs, text or logos.
-- [ ] `src/assets/images/marquee-decorating.jpg` — FaqPage — 4:3 — Freshly decorated Glasgow sandstone tenement bay-window room with crisp painted woodwork, ornate cornicing and soft overcast Scottish daylight, no text or logos.
-- [ ] `src/assets/images/contact-overview.jpg` — ContactPage — 4:3 — Painter’s prepared workspace inside a Glasgow sandstone tenement, canvas dust sheets and freshly painted woodwork in overcast Scottish daylight, no people, text or logos.
+- [x] `src/assets/images/services-overview.jpg` — ServicesPage — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/areas-overview.jpg` — AreasPage — 4:3 — Compressed & wired via static ES import.
+- [x] `src/assets/images/marquee-decorating.jpg` — FaqPage — 4:3 — Wired via static ES import.
+- [x] `src/assets/images/contact-overview.jpg` — ContactPage — 4:3 — Compressed & wired via static ES import.

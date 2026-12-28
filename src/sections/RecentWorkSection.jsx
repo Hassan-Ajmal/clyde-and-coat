@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { recentWork } from '../content.js'
 import beforeImage from '../assets/images/plastering-skimming.jpg'
 import afterImage from '../assets/images/marquee-decorating.jpg'
@@ -7,6 +7,7 @@ import floorSandingImage from '../assets/images/floor-sanding.jpg'
 import heroDoorImage from '../assets/images/hero-glasgow-door.jpg'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 const [headingStart, headingEnd] = recentWork.heading.split(recentWork.headingItalic)
 
@@ -62,7 +63,7 @@ export default function RecentWorkSection() {
     >
       <Container>
         {/* Header */}
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <p className="eyebrow eyebrow-light mb-6">{recentWork.eyebrow}</p>
           <h2 className="heading-section font-semibold tracking-[-0.025em] text-balance text-[#FFF0DC]">
             {headingStart}
@@ -74,10 +75,10 @@ export default function RecentWorkSection() {
           <p className="mt-5 max-w-2xl text-base leading-[1.65] text-[#FFF0DC]/72">
             {recentWork.sub}
           </p>
-        </div>
+        </Reveal>
 
-        {/* Part 1 â€” Interactive Before / After Comparison Slider */}
-        <div
+        {/* Part 1 — Interactive Before / After Comparison Slider */}
+        <Reveal
           ref={frameRef}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -157,14 +158,16 @@ export default function RecentWorkSection() {
             onBlur={() => setIsFocused(false)}
             className="sr-only"
           />
-        </div>
+        </Reveal>
 
-        {/* Part 2 â€” 6-card Recent Work Grid */}
+        {/* Part 2 — 6-card Recent Work Grid */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {recentWork.items.map((item) => (
-            <article
+          {recentWork.items.map((item, index) => (
+            <Reveal
+              as="article"
               key={item.number}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#FFF0DC]/18 bg-[#790B13]/50"
+              delay={index * 70}
+              className="group editorial-card-lift relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[#FFF0DC]/18 bg-[#790B13]/50"
             >
               <img
                 src={projectImages[item.imageKey]}
@@ -173,7 +176,7 @@ export default function RecentWorkSection() {
                 height="720"
                 loading="lazy"
                 decoding="async"
-                className={`h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.03] ${item.objectPosition}`}
+                className={`image-reveal h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.03] ${item.objectPosition}`}
               />
 
               {/* Subtle bottom gradient for legible caption */}
@@ -190,7 +193,7 @@ export default function RecentWorkSection() {
               {/* Top-right floating corner arrow */}
               <a
                 href="#/contact"
-                aria-label={`${item.title} in ${item.area} â€” request a quote`}
+                aria-label={`${item.title} in ${item.area} — request a quote`}
                 className="corner-arrow absolute top-4 right-4 z-10"
               >
                 <Icon name="ArrowUpRight" className="h-4 w-4" />
@@ -205,7 +208,7 @@ export default function RecentWorkSection() {
                   {item.area}
                 </span>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </Container>

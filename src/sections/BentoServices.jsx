@@ -1,7 +1,8 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { bentoServices, services } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 export default function BentoServices() {
   const [showAll, setShowAll] = useState(false)
@@ -13,7 +14,7 @@ export default function BentoServices() {
     >
       <Container>
         {/* Header */}
-        <div className="mb-12 max-w-3xl md:mb-14">
+        <Reveal className="mb-12 max-w-3xl md:mb-14">
           <p className="eyebrow eyebrow-light mb-5">{bentoServices.eyebrow}</p>
           <h2 className="heading-section font-semibold text-balance text-[#FFF0DC]">
             {bentoServices.heading}{' '}
@@ -24,19 +25,22 @@ export default function BentoServices() {
           <p className="mt-5 max-w-2xl text-base leading-[1.65] text-[#FFF0DC]/78">
             {bentoServices.sub}
           </p>
-        </div>
+        </Reveal>
 
         {/* Balanced 3x2 bento grid */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-          {bentoServices.cards.map((card) => {
+          {bentoServices.cards.map((card, index) => {
             const imageSrc = card.image
             const imageAlt = card.imageAlt
 
             return (
-              <article
+              <Reveal
+                as="article"
                 key={card.title}
+                delay={index * 70}
+                y={18}
                 tabIndex={0}
-                className="group relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#FFF0DC]/18 bg-[#790B13]/55 outline-none focus-visible:ring-2 focus-visible:ring-[#FFF0DC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#790B13]"
+                className="group editorial-card-lift relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#FFF0DC]/18 bg-[#790B13]/55 outline-none focus-visible:ring-2 focus-visible:ring-[#FFF0DC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#790B13]"
               >
                 {/* Full-bleed photo or clean architectural placeholder surface */}
                 {imageSrc ? (
@@ -48,7 +52,7 @@ export default function BentoServices() {
                       height="675"
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.04]"
+                      className="image-reveal h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
                     />
                   <div
                     aria-hidden="true"
@@ -84,7 +88,7 @@ export default function BentoServices() {
               {/* Top-right floating corner arrow button */}
               <a
                 href={card.href}
-                aria-label={`${card.title} â€” ${bentoServices.readMoreLabel}`}
+                aria-label={`${card.title} — ${bentoServices.readMoreLabel}`}
                 className="corner-arrow absolute top-4 right-4 z-20"
               >
                 <Icon name="ArrowUpRight" className="h-4 w-4" />
@@ -110,18 +114,18 @@ export default function BentoServices() {
                 <p className="text-sm leading-relaxed text-[#790B13]/80">{card.text}</p>
                 <a
                   href={card.href}
-                  className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#790B13] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
+                  className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#790B13] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#790B13]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#790B13]"
                 >
                   {bentoServices.readMoreLabel}
                   <Icon name="ArrowRight" className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </article>
+              </Reveal>
             )
           })}
 
           {/* 6th card: Stylised Glasgow Areas Map panel */}
-          <article className="group relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#FFF0DC] p-6 text-[#790B13]">
+          <Reveal as="article" delay={bentoServices.cards.length * 70} y={18} className="group editorial-card-lift relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#FFF0DC] p-6 text-[#790B13]">
             {/* Minimalist River Clyde + map grid SVG */}
             <svg
               viewBox="0 0 360 220"
@@ -193,13 +197,13 @@ export default function BentoServices() {
               </h3>
               <a
                 href={bentoServices.mapCard.ctaHref}
-                className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#790B13]/80 uppercase transition-colors hover:text-[#790B13]"
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#790B13]/80 uppercase transition-colors hover:text-[#790B13]"
               >
                 {bentoServices.mapCard.ctaLabel}
                 <Icon name="ArrowRight" className="h-3.5 w-3.5" />
               </a>
             </div>
-          </article>
+          </Reveal>
         </div>
 
         {/* Centred outlined "All services" toggle pill */}

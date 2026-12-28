@@ -3,6 +3,7 @@ import { about } from '../content.js'
 import plasteringSkimmingImage from '../assets/images/plastering-skimming.jpg'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 const [headingStart, headingEnd] = about.heading.split(about.headingItalic)
 
@@ -77,7 +78,7 @@ export default function AboutSection() {
       <Container>
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left column: editorial copy + expandable detail + count-up stat rows */}
-          <div className="lg:col-span-6">
+          <Reveal as="div" className="lg:col-span-6">
             <p className="eyebrow mb-6">{about.eyebrow}</p>
 
             <h2 className="heading-section font-semibold text-balance text-[#790B13]">
@@ -141,11 +142,11 @@ export default function AboutSection() {
                 </div>
               ))}
             </dl>
-          </div>
+          </Reveal>
 
           {/* Right column: tall rounded-[28px] aspect-[4/5] photo */}
-          <div className="lg:col-span-6">
-            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#790B13]/5">
+          <Reveal as="div" delay={100} className="lg:col-span-6">
+            <div className="group image-reveal relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-[#790B13]/5">
               <img
                 src={plasteringSkimmingImage}
                 alt={about.imageAlt}
@@ -156,7 +157,7 @@ export default function AboutSection() {
                 className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
               />
             </div>
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

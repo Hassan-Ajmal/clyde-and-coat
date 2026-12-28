@@ -59,8 +59,107 @@ export default function Footer() {
   const rollerInteractive = painted && !reducedMotion
 
   return (
-    <footer className="scroll-mt-24 border-t border-[#FFF0DC]/22 bg-[#790B13] pt-20 text-[#FFF0DC] md:pt-24">
-      <Container>
+    <footer className="scroll-mt-24 overflow-x-clip border-t border-[#FFF0DC]/22 bg-[#790B13] text-[#FFF0DC]">
+      {/* Glasgow skyline CTA banner */}
+      <div className="relative overflow-hidden border-b border-[#FFF0DC]/18 bg-[#790B13] pt-20 pb-24 md:pt-24 md:pb-28">
+        {/* Monochrome Glasgow landmark silhouette (tenement rooflines, Finnieston Crane, spire, arched horizon) */}
+        <svg
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="xMidYMax slice"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 w-full sm:h-40 md:h-48"
+        >
+          {/* Arched River Clyde horizon */}
+          <path
+            d="M0 198 Q720 156 1440 198 V220 H0 Z"
+            fill="#FFF0DC"
+            fillOpacity="0.06"
+          />
+          <path
+            d="M0 196 Q720 154 1440 196"
+            stroke="#FFF0DC"
+            strokeOpacity="0.16"
+            strokeWidth="1.25"
+          />
+
+          {/* Left Glasgow tenement roofline + chimneys */}
+          <path
+            d="M36 196 V136 H48 V120 H56 V136 H68 V120 H76 V136 H128 V124 H136 V136 H148 V124 H156 V136 H214 V116 H226 V100 H234 V116 H244 V100 H252 V116 H312 V146 H356 V196"
+            fill="#FFF0DC"
+            fillOpacity="0.07"
+          />
+          {/* Subtle gable roof */}
+          <path
+            d="M356 196 V142 L396 112 L436 142 V196"
+            fill="#FFF0DC"
+            fillOpacity="0.06"
+          />
+
+          {/* Finnieston Crane silhouette */}
+          <g stroke="#FFF0DC" strokeOpacity="0.14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {/* Lattice tower */}
+            <path d="M540 190 L550 86 H584 L594 190" fill="#FFF0DC" fillOpacity="0.05" />
+            <path d="M544 156 H590 M547 124 H587 M544 156 L587 124 M590 156 L547 124 M547 124 L584 86 M587 124 L550 86" />
+            {/* Cantilever jib & counterweight */}
+            <path d="M476 74 H708 L688 60 H488 Z" fill="#FFF0DC" fillOpacity="0.07" />
+            <path d="M567 60 V86 M506 74 L550 60 M632 74 L600 60 M662 74 L646 62 M682 74 L682 96" />
+          </g>
+
+          {/* Tall Victorian church spire (center-right) */}
+          <path
+            d="M848 192 V132 H858 V102 L872 34 L886 102 V132 H896 V192"
+            fill="#FFF0DC"
+            fillOpacity="0.07"
+          />
+          <path
+            d="M858 102 H886 M864 128 V142 M880 128 V142"
+            stroke="#FFF0DC"
+            strokeOpacity="0.12"
+            strokeWidth="1.5"
+          />
+
+          {/* Right tenement terrace & dome silhouette */}
+          <path
+            d="M990 194 V144 H1038 V126 Q1068 92 1098 126 V144 H1146 V122 H1156 V108 H1164 V122 H1228 V138 H1238 V124 H1246 V138 H1310 V118 H1322 V104 H1330 V118 H1342 V104 H1350 V118 H1408 V196"
+            fill="#FFF0DC"
+            fillOpacity="0.07"
+          />
+          <path d="M1068 95 V80" stroke="#FFF0DC" strokeOpacity="0.14" strokeWidth="1.5" />
+        </svg>
+
+        <Container className="relative z-10 flex flex-col items-center text-center">
+          <h2 className="heading-section font-semibold text-balance text-[#FFF0DC]">
+            Give your space{' '}
+            <span className="font-display font-medium text-[#FFF0DC] italic">
+              a fresh coat
+            </span>
+          </h2>
+
+          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
+            <a
+              href="#quote"
+              className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#FFF0DC] px-7 text-sm font-semibold tracking-[0.01em] text-[#790B13] transition-colors hover:bg-[#FFF0DC]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+            >
+              <span>Get a free quote</span>
+              <Icon
+                name="ArrowRight"
+                className="h-4 w-4 transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5"
+              />
+            </a>
+
+            <a
+              href={business.phoneHref}
+              className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[#FFF0DC]/30 px-6 text-sm font-semibold tracking-[0.01em] text-[#FFF0DC] tabular-nums transition-colors hover:border-[#FFF0DC]/65 hover:bg-[#FFF0DC]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF0DC]"
+            >
+              <Icon name="Phone" className="h-4 w-4" />
+              {business.phone}
+            </a>
+          </div>
+        </Container>
+      </div>
+
+      <Container className="pt-16 md:pt-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {/* Column 1: Dummy contact details + circular icon buttons */}
           <div>
@@ -121,12 +220,12 @@ export default function Footer() {
             <h3 className="mb-4 text-[11px] font-semibold tracking-[0.18em] text-[#FFF0DC] uppercase">
               Services
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {services.items.map((item) => (
                 <li key={item.title}>
                   <a
                     href={`#/services/${item.slug}`}
-                    className="inline-flex items-center gap-2.5 text-sm text-[#FFF0DC]/78 transition-colors hover:text-[#FFF0DC]"
+                    className="inline-flex items-center gap-2.5 py-1 text-sm leading-snug text-[#FFF0DC]/78 transition-colors hover:text-[#FFF0DC]"
                   >
                     <Icon name={item.icon} className="h-3.5 w-3.5 shrink-0 text-[#FFF0DC]/85" />
                     <span>{item.title}</span>
@@ -141,15 +240,29 @@ export default function Footer() {
             <h3 className="mb-4 text-[11px] font-semibold tracking-[0.18em] text-[#FFF0DC] uppercase">
               Areas
             </h3>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-[#FFF0DC]/78">
-              <ul className="space-y-2.5">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-[#FFF0DC]/78">
+              <ul className="space-y-1">
                 {areasColA.map((area) => (
-                  <li key={area.slug}><a className="inline-flex min-h-11 items-center hover:text-[#FFF0DC]" href={`#/areas/${area.slug}`}>{area.name}</a></li>
+                  <li key={area.slug}>
+                    <a
+                      className="inline-flex items-center py-1 leading-snug transition-colors hover:text-[#FFF0DC]"
+                      href={`#/areas/${area.slug}`}
+                    >
+                      {area.name}
+                    </a>
+                  </li>
                 ))}
               </ul>
-              <ul className="space-y-2.5">
+              <ul className="space-y-1">
                 {areasColB.map((area) => (
-                  <li key={area.slug}><a className="inline-flex min-h-11 items-center hover:text-[#FFF0DC]" href={`#/areas/${area.slug}`}>{area.name}</a></li>
+                  <li key={area.slug}>
+                    <a
+                      className="inline-flex items-center py-1 leading-snug transition-colors hover:text-[#FFF0DC]"
+                      href={`#/areas/${area.slug}`}
+                    >
+                      {area.name}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -160,12 +273,12 @@ export default function Footer() {
             <h3 className="mb-4 text-[11px] font-semibold tracking-[0.18em] text-[#FFF0DC] uppercase">
               Quick links
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center gap-2 text-sm text-[#FFF0DC]/78 transition-colors hover:text-[#FFF0DC]"
+                    className="inline-flex items-center gap-2 py-1 text-sm leading-snug text-[#FFF0DC]/78 transition-colors hover:text-[#FFF0DC]"
                   >
                     {link.label}
                   </a>
@@ -179,16 +292,17 @@ export default function Footer() {
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#FFF0DC]/22 pt-6 sm:flex-row sm:items-center">
           <p className="text-sm text-[#FFF0DC]/72">{footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href="#/"
-              className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#FFF0DC]/30 px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="group inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#FFF0DC]/30 px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[#FFF0DC] uppercase transition-colors hover:bg-[#FFF0DC] hover:text-[#790B13]"
             >
               Back to top
               <Icon
                 name="ArrowUp"
                 className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
               />
-            </a>
+            </button>
           </div>
         </div>
       </Container>

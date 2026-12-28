@@ -1,9 +1,10 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { spaces } from '../content.js'
 import floorSandingImage from '../assets/images/floor-sanding.jpg'
 import heroGlasgowDoorImage from '../assets/images/hero-glasgow-door.jpg'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 const rowImages = {
   interiors: floorSandingImage,
@@ -31,8 +32,10 @@ export default function SpacesSection() {
             const imageFirst = index === 0
 
             return (
-              <div
+              <Reveal
+                as="div"
                 key={row.id}
+                delay={index * 80}
                 className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
               >
                 <div
@@ -48,7 +51,7 @@ export default function SpacesSection() {
                       height="900"
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
+                      className="image-reveal h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
@@ -97,18 +100,20 @@ export default function SpacesSection() {
                     />
                   </button>
                 </div>
-              </div>
+              </Reveal>
             )
           })}
         </div>
 
         {/* Two side-by-side Portal Cards */}
         <div className="mt-20 grid grid-cols-1 gap-6 md:mt-24 md:grid-cols-2">
-          {spaces.portals.map((portal) => (
-            <a
+          {spaces.portals.map((portal, index) => (
+            <Reveal
+              as="a"
               key={portal.title}
               href={portal.href}
-              className="group flex min-h-[220px] flex-col justify-between rounded-[28px] border border-[#FFF0DC]/18 bg-[#790B13] p-8 text-[#FFF0DC] transition-colors hover:bg-[#790B13] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13] md:p-10"
+              delay={index * 70}
+              className="group editorial-card-lift flex min-h-[220px] flex-col justify-between rounded-[28px] border border-[#FFF0DC]/18 bg-[#790B13] p-8 text-[#FFF0DC] transition-colors hover:bg-[#790B13]/92 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#790B13] md:p-10"
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="eyebrow eyebrow-light">{portal.eyebrow}</p>
@@ -128,7 +133,7 @@ export default function SpacesSection() {
                   {portal.text}
                 </p>
               </div>
-            </a>
+            </Reveal>
           ))}
         </div>
       </Container>
