@@ -1,5 +1,8 @@
 import heroImage from './assets/images/hero-glasgow-door.jpg'
 import marqueeImage from './assets/images/marquee-decorating.jpg'
+import commercialPainting from './assets/images/commercial-painting.jpg'
+import floorSanding from './assets/images/floor-sanding.jpg'
+import plasteringSkimming from './assets/images/plastering-skimming.jpg'
 
 /*
   ============================================================
@@ -144,8 +147,8 @@ export const bentoServices = {
       title: 'Commercial Decorating',
       text: 'Offices, cafes and shopfronts painted around opening hours with low-odour finishes where needed.',
       href: '#quote',
-      image: null,
-      placeholderNote: 'Photo slot — commercial interior',
+      image: commercialPainting,
+      imageAlt: 'Painter brushing deep red paint onto a traditional Glasgow shopfront',
     },
     {
       index: '04',
@@ -153,8 +156,8 @@ export const bentoServices = {
       title: 'Floor Sanding & Trades',
       text: 'Timber floor sanding and sealing alongside plastering, joinery and related trades.',
       href: '#quote',
-      image: null,
-      placeholderNote: 'Photo slot — floor sanding',
+      image: floorSanding,
+      imageAlt: 'Floor sander working across a stripped pine floor in a bright tenement room',
     },
     {
       index: '05',
@@ -162,8 +165,8 @@ export const bentoServices = {
       title: 'Stone Cleaning & Plastering',
       text: 'Gentle masonry cleaning, skimming and surface repairs before finish coats go on.',
       href: '#quote',
-      image: null,
-      placeholderNote: 'Photo slot — stonework & plastering',
+      image: plasteringSkimming,
+      imageAlt: 'Plasterer skimming a wall with a trowel beside a bay window in a tenement flat',
     },
   ],
 }
@@ -208,49 +211,6 @@ export const spaces = {
       title: 'Commercial Decorating',
       text: 'Offices, cafes and shopfronts painted around your opening hours with low-odour finishes.',
       href: '#quote',
-    },
-  ],
-}
-
-export const featuredServices = {
-  id: 'featured-services',
-  eyebrow: 'What we do',
-  heading: 'Painting, decorating and the trades around it',
-  sub: 'Four of the jobs we take on most often. Each one starts with a written quote and a clear plan for the space.',
-  items: [
-    {
-      title: 'Interior Painting',
-      heading: 'Calm, even interiors built to last',
-      text: 'Walls, ceilings, woodwork and radiators prepped properly and finished in the colour you choose.',
-      photo: null,
-      photoDescription:
-        'Placeholder photo — a calm, freshly painted living room with a bay window and dust sheets folded away.',
-      imageAlt: 'Placeholder photo — freshly painted interior room',
-    },
-    {
-      title: 'Exterior Painting',
-      heading: 'Weatherproof masonry & woodwork',
-      text: 'Render, stonework, fascia, doors and window frames cleaned back and coated to stand up to Glasgow weather.',
-      photo: null,
-      photoDescription:
-        'Placeholder photo — a tenement exterior with fresh woodwork paint and scaffolding at the edge of frame.',
-      imageAlt: 'Placeholder photo — exterior masonry and painted woodwork',
-    },
-    {
-      title: 'Commercial Decorating',
-      text: 'Offices, cafes and shopfronts painted around your opening hours with low-odour finishes where needed.',
-      photo: null,
-      photoDescription:
-        'Placeholder photo — a cafe interior being painted before opening, counter covered with protective sheets.',
-      imageAlt: 'Placeholder photo — commercial space being decorated',
-    },
-    {
-      title: 'Floor Sanding & Trades',
-      text: 'Floor sanding and sealing alongside plastering, joinery and other trades so one team handles the sequence.',
-      photo: null,
-      photoDescription:
-        'Placeholder photo — timber floor mid-sanding with a floor sander and extraction hose in a bright room.',
-      imageAlt: 'Placeholder photo — timber floor being sanded',
     },
   ],
 }
@@ -442,18 +402,6 @@ export const areas = {
 }
 
 /*
-  Pricing was not supplied for Clyde & Coat. Do not invent rates —
-  add real prices or packages here once the client provides them.
-*/
-export const pricing = {
-  id: 'pricing',
-  eyebrow: 'Pricing',
-  heading: 'Every job is quoted in writing',
-  sub: 'Pricing details to be supplied. Call or send a request for a free written quote.',
-  plans: [],
-}
-
-/*
   SAMPLE PLACEHOLDERS ONLY — not real reviews. Replace with genuine,
   attributed client feedback before launch. No star ratings or review counts.
 */
@@ -512,12 +460,6 @@ export const faq = {
       a: 'Yes. Patching, skimming, filling and sanding can be handled first so the finish coat goes onto a sound, even surface.',
     },
   ],
-}
-
-export const cta = {
-  heading: 'Have a room, flat or shopfront in mind?',
-  text: 'Tell us what needs painting or decorating and we will arrange a visit and a written quote.',
-  button: { label: 'Get a free quote', href: '#quote' },
 }
 
 export const contact = {

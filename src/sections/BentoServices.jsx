@@ -2,24 +2,6 @@ import { useState } from 'react'
 import { bentoServices, services } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
-import commercialPainting from '../assets/images/commercial-painting.jpg'
-import floorSanding from '../assets/images/floor-sanding.jpg'
-import plasteringSkimming from '../assets/images/plastering-skimming.jpg'
-
-const cardImages = {
-  '03': {
-    src: commercialPainting,
-    alt: 'Painter brushing deep red paint onto a traditional Glasgow shopfront',
-  },
-  '04': {
-    src: floorSanding,
-    alt: 'Floor sander working across a stripped pine floor in a bright tenement room',
-  },
-  '05': {
-    src: plasteringSkimming,
-    alt: 'Plasterer skimming a wall with a trowel beside a bay window in a tenement flat',
-  },
-}
 
 export default function BentoServices() {
   const [showAll, setShowAll] = useState(false)
@@ -47,9 +29,8 @@ export default function BentoServices() {
         {/* Balanced 3x2 bento grid */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {bentoServices.cards.map((card) => {
-            const fallbackImage = cardImages[card.index]
-            const imageSrc = card.image ?? fallbackImage?.src
-            const imageAlt = card.imageAlt ?? fallbackImage?.alt
+            const imageSrc = card.image
+            const imageAlt = card.imageAlt
 
             return (
               <article

@@ -4,7 +4,7 @@ import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
 
 const inputBase =
-  'h-12 w-full rounded-xl bg-[#FFF0DC] pl-11 pr-4 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/55 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70'
+  'h-12 w-full rounded-xl bg-[#FFF0DC] pl-11 pr-4 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/65 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70'
 
 const initialForm = {
   name: '',
@@ -164,7 +164,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="User"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
                     />
                     <input
                       id="quote-name"
@@ -186,7 +186,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="Phone"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
                     />
                     <input
                       id="quote-phone"
@@ -208,7 +208,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="AtSign"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
                     />
                     <input
                       id="quote-email"
@@ -229,7 +229,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="MapPin"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
                     />
                     <input
                       id="quote-area"
@@ -250,7 +250,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="Briefcase"
-                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                      className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
                     />
                     <select
                       id="quote-service"
@@ -267,7 +267,7 @@ export default function Contact() {
                     </select>
                     <Icon
                       name="ChevronDown"
-                      className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/55"
+                      className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#790B13]/65"
                     />
                   </div>
                 </div>
@@ -279,7 +279,7 @@ export default function Contact() {
                   <div className="relative">
                     <Icon
                       name="MessageSquare"
-                      className="pointer-events-none absolute top-4 left-3.5 h-4 w-4 text-[#790B13]/55"
+                      className="pointer-events-none absolute top-4 left-3.5 h-4 w-4 text-[#790B13]/65"
                     />
                     <textarea
                       id="quote-message"
@@ -288,7 +288,7 @@ export default function Contact() {
                       value={form.message}
                       onChange={updateField}
                       placeholder="Tell us what needs doing, rooms or surfaces, and any timing that matters…"
-                      className="w-full rounded-xl bg-[#FFF0DC] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/55 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70"
+                      className="w-full rounded-xl bg-[#FFF0DC] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#790B13] outline-none placeholder:text-[#790B13]/65 transition-shadow focus:ring-2 focus:ring-[#FFF0DC]/70"
                     />
                   </div>
                 </div>
