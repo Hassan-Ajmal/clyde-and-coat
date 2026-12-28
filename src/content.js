@@ -242,6 +242,8 @@ export const process = {
   sub: 'Every project follows a calm, predictable sequence so you always know what happens next and when the space will be ready.',
   ctaLabel: 'Get a free quote',
   ctaHref: '#quote',
+  mergedLabel: 'Your finished space',
+  mergedLabelItalic: 'space',
   marqueeWord: 'CLYDE & COAT',
   accordion: [
     {

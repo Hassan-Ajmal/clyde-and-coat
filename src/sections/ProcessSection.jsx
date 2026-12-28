@@ -1,9 +1,224 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { process } from '../content.js'
 import Container from '../components/ui/Container.jsx'
 import Icon from '../components/ui/Icon.jsx'
 
 const [headingStart, headingEnd] = process.heading.split(process.headingItalic)
+const [mergedStart, mergedEnd] = process.mergedLabel.split(process.mergedLabelItalic)
+
+const TRIANGLE_AT = 0.45
+const MERGED_AT = 0.85
+
+const clamp01 = (value) => Math.min(1, Math.max(0, value))
+const lerp = (from, to, t) => from + (to - from) * t
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
+
+function pointAt(p, start, triangle, end) {
+  if (p <= TRIANGLE_AT) {
+    const t = easeInOutCubic(clamp01(p / TRIANGLE_AT))
+    return { x: lerp(start.x, triangle.x, t), y: lerp(start.y, triangle.y, t) }
+  }
+  const t = easeInOutCubic(clamp01((p - TRIANGLE_AT) / (MERGED_AT - TRIANGLE_AT)))
+  return { x: lerp(triangle.x, end.x, t), y: lerp(triangle.y, end.y, t) }
+}
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia(query).matches : false
+  )
+
+  useEffect(() => {
+    const mql = window.matchMedia(query)
+    const onChange = (event) => setMatches(event.matches)
+    setMatches(mql.matches)
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
+  }, [query])
+
+  return matches
+}
+
+function VennHeading({ className = '' }) {
+  return (
+    <h2 className={`heading-section font-semibold text-balance text-[#FFF0DC] ${className}`}>
+      {headingStart}
+      <span className="font-display font-medium text-[#FFF0DC] italic">
+        {process.headingItalic}
+      </span>
+      {headingEnd}
+    </h2>
+  )
+}
+
+function MergedLabel({ className = '' }) {
+  return (
+    <span
+      className={`block text-center font-display text-[1.9rem] leading-[1.04] font-medium tracking-[-0.02em] text-balance text-[#FFF0DC] md:text-[2.6rem] ${className}`}
+    >
+      {mergedStart}
+      <em className="italic">{process.mergedLabelItalic}</em>
+      {mergedEnd}
+    </span>
+  )
+}
+
+function VennQuoteLink({ className = '', style }) {
+  return (
+    <a
+      href={process.ctaHref}
+      style={style}
+      className={`group inline-flex min-h-12 items-center gap-3 rounded-full text-[#FFF0DC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFF0DC] ${className}`}
+    >
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#FFF0DC]/40 transition-colors duration-300 group-hover:bg-[#FFF0DC] group-hover:text-[#790B13] group-focus-visible:bg-[#FFF0DC] group-focus-visible:text-[#790B13]">
+        <Icon name="ArrowDown" className="h-5 w-5" />
+      </span>
+      <span className="text-sm font-semibold tracking-[0.01em]">{process.ctaLabel}</span>
+    </a>
+  )
+}
+
+function StaticVennBand() {
+  return (
+    <div className="py-16 md:py-24">
+      <Container>
+        <div className="flex flex-col items-center text-center">
+          <VennHeading />
+          <div className="relative mt-10 flex h-56 w-56 items-center justify-center rounded-full border border-[#FFF0DC]/35 md:h-72 md:w-72">
+            <MergedLabel className="px-5" />
+          </div>
+          <VennQuoteLink className="mt-8" />
+        </div>
+      </Container>
+    </div>
+  )
+}
+
+function VennMergeBand() {
+  const wrapperRef = useRef(null)
+  const [progress, setProgress] = useState(0)
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const isMobile = useMediaQuery('(max-width: 767px)')
+
+  useEffect(() => {
+    if (reducedMotion) return undefined
+    const wrapper = wrapperRef.current
+    if (!wrapper) return undefined
+
+    let frame = 0
+
+    const measure = () => {
+      frame = 0
+      const rect = wrapper.getBoundingClientRect()
+      const travel = rect.height - window.innerHeight
+      const next = travel > 0 ? clamp01(-rect.top / travel) : 0
+      setProgress(next)
+    }
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure)
+    }
+
+    measure()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [reducedMotion])
+
+  if (reducedMotion) return <StaticVennBand />
+
+  const p = progress
+  const labelsOpacity = 1 - clamp01((p - 0.2) / 0.2)
+  const mergedOpacity = clamp01((p - 0.55) / 0.25)
+  const ctaOpacity = clamp01((p - 0.72) / 0.23)
+
+  const spread = isMobile ? 80 : 170
+  const circles = [
+    { start: { x: -spread, y: 0 }, triangle: { x: -70, y: 25 }, end: { x: 0, y: 0 } },
+    { start: { x: 0, y: 0 }, triangle: { x: 0, y: -45 }, end: { x: 0, y: 0 } },
+    { start: { x: spread, y: 0 }, triangle: { x: 70, y: 25 }, end: { x: 0, y: 0 } },
+  ]
+  const steps = process.items.slice(0, 3)
+
+  return (
+    <div ref={wrapperRef} className="relative h-[220vh]">
+      <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden px-5">
+        <VennHeading className="mb-2 text-center md:mb-4" />
+
+        <div className="relative h-96 w-full md:h-[26rem]">
+          {steps.map((step, index) => {
+            const config = circles[index]
+            const { x, y } = pointAt(p, config.start, config.triangle, config.end)
+
+            return (
+              <div
+                key={`circle-${step.number}`}
+                aria-hidden="true"
+                className="absolute inset-0 m-auto h-56 w-56 rounded-full border border-[#FFF0DC]/35 md:h-72 md:w-72"
+                style={{
+                  transform: `translate3d(${x}px, ${y}px, 0)`,
+                  willChange: 'transform',
+                }}
+              />
+            )
+          })}
+
+          {steps.map((step, index) => {
+            const offsetX = circles[index].start.x
+            const transform = isMobile
+              ? `translate3d(calc(-50% + ${offsetX}px), 132px, 0)`
+              : `translate3d(calc(-50% + ${offsetX}px), -50%, 0)`
+
+            return (
+              <div
+                key={`label-${step.number}`}
+                className="pointer-events-none absolute top-1/2 left-1/2 w-24 text-center md:w-44"
+                style={{
+                  transform,
+                  opacity: labelsOpacity,
+                  visibility: labelsOpacity > 0.001 ? 'visible' : 'hidden',
+                  willChange: 'opacity',
+                }}
+              >
+                <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#FFF0DC]/65 tabular-nums md:text-[11px]">
+                  {step.number}
+                </span>
+                <span className="mt-1.5 block font-display text-[1.05rem] leading-[1.08] font-semibold tracking-[-0.01em] text-[#FFF0DC] md:mt-2 md:text-[1.6rem]">
+                  {step.title}
+                </span>
+              </div>
+            )
+          })}
+
+          <div
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            style={{
+              opacity: mergedOpacity,
+              visibility: mergedOpacity > 0.001 ? 'visible' : 'hidden',
+            }}
+          >
+            <MergedLabel className="w-48 md:w-60" />
+          </div>
+        </div>
+
+        <div className="flex h-12 items-center justify-center">
+          <VennQuoteLink
+            style={{
+              opacity: ctaOpacity,
+              visibility: ctaOpacity > 0.001 ? 'visible' : 'hidden',
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function ProcessSection() {
   const [openIndex, setOpenIndex] = useState(0)
@@ -142,29 +357,8 @@ export default function ProcessSection() {
         </div>
       </div>
 
-      {/* 3. Bottom Band — 3 Overlapping Hairline Venn Circles */}
-      <div className="py-16 md:py-24">
-        <Container>
-          <div className="flex flex-col items-center justify-center gap-6 md:flex-row md:gap-0">
-            {process.items.map((step) => (
-              <div
-                key={step.number}
-                className="flex h-64 w-64 shrink-0 flex-col items-center justify-center rounded-full border border-[#FFF0DC]/28 p-8 text-center md:-mx-6 md:h-72 md:w-72"
-              >
-                <span className="text-[11px] font-semibold tracking-[0.18em] text-[#FFF0DC]/65 tabular-nums">
-                  {step.number}
-                </span>
-                <h3 className="mt-3 font-display text-[1.6rem] leading-[1.1] font-semibold tracking-[-0.015em] text-[#FFF0DC]">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 max-w-[13rem] text-xs leading-relaxed text-[#FFF0DC]/72 sm:text-sm">
-                  {step.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </div>
+      {/* 3. Bottom Band — Scroll-Scrubbed Sticky Venn Merge */}
+      <VennMergeBand />
     </section>
   )
 }
