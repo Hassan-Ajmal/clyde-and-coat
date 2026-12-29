@@ -320,15 +320,14 @@ export default function Footer() {
             {footer.wordmark}
           </span>
 
-          {/* Top layer: freshly painted gradient revealed by clip-path */}
+          {/* Top layer: same-position paint revealed from left to right */}
           <span
             aria-hidden="true"
             className={`${wordmarkClasses} absolute inset-0 bg-gradient-to-r from-[#F3EFE8]/50 via-[#F3EFE8]/82 to-[#F3EFE8] bg-clip-text text-transparent`}
             style={{
-              transform: painted ? 'scaleX(1)' : 'scaleX(0)',
-              transformOrigin: 'left center',
-              transition: `transform ${ROLLER_TRANSITION}`,
-              willChange: reducedMotion ? 'auto' : 'transform',
+              clipPath: painted ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
+              transition: `clip-path ${ROLLER_TRANSITION}`,
+              willChange: reducedMotion ? 'auto' : 'clip-path',
             }}
           >
             {footer.wordmark}
