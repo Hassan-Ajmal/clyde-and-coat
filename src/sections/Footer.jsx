@@ -139,7 +139,7 @@ export default function Footer() {
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
             <a
               href="#quote"
-              className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#F3EFE8] px-7 text-sm font-semibold tracking-[0.01em] text-[#1E2723] transition-colors hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
+              className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#F3EFE8] px-7 text-sm font-semibold tracking-[0.01em] text-[#1E2723]  hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
             >
               <span>Get a free quote</span>
               <Icon
@@ -150,7 +150,7 @@ export default function Footer() {
 
             <a
               href={business.phoneHref}
-              className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[#F3EFE8]/30 px-6 text-sm font-semibold tracking-[0.01em] text-[#F3EFE8] tabular-nums transition-colors hover:border-[#F3EFE8]/65 hover:bg-[#F3EFE8]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
+              className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[#F3EFE8]/30 px-6 text-sm font-semibold tracking-[0.01em] text-[#F3EFE8] tabular-nums  hover:border-[#F3EFE8]/65 hover:bg-[#F3EFE8]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
             >
               <Icon name="Phone" className="h-4 w-4" />
               {business.phone}
@@ -173,7 +173,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${business.email}`}
-                  className="transition-colors hover:text-[#F3EFE8]"
+                  className="inline-flex min-h-11 items-center hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                 >
                   {business.email}{' '}
                   <span className="text-xs text-[#F3EFE8]/55">(dummy)</span>
@@ -182,7 +182,7 @@ export default function Footer() {
               <li>
                 <a
                   href={business.phoneHref}
-                  className="tabular-nums transition-colors hover:text-[#F3EFE8]"
+                  className="inline-flex min-h-11 items-center tabular-nums hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                 >
                   {business.phone}{' '}
                   <span className="text-xs text-[#F3EFE8]/55">(dummy)</span>
@@ -194,21 +194,21 @@ export default function Footer() {
               <a
                 href={business.phoneHref}
                 aria-label="Call dummy phone number"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F3EFE8]/30 text-[#F3EFE8] transition-colors hover:bg-[#F3EFE8] hover:text-[#1B221F]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F3EFE8]/30 text-[#F3EFE8]  hover:bg-[#F3EFE8] hover:text-[#1B221F]"
               >
                 <Icon name="Phone" className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${business.email}`}
                 aria-label="Email dummy address"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F3EFE8]/30 text-[#F3EFE8] transition-colors hover:bg-[#F3EFE8] hover:text-[#1B221F]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F3EFE8]/30 text-[#F3EFE8]  hover:bg-[#F3EFE8] hover:text-[#1B221F]"
               >
                 <Icon name="Mail" className="h-4 w-4" />
               </a>
               <a
                 href="#/areas"
                 aria-label="View Glasgow service areas"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F3EFE8]/30 text-[#F3EFE8] transition-colors hover:bg-[#F3EFE8] hover:text-[#1B221F]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F3EFE8]/30 text-[#F3EFE8]  hover:bg-[#F3EFE8] hover:text-[#1B221F]"
               >
                 <Icon name="MapPin" className="h-4 w-4" />
               </a>
@@ -225,7 +225,7 @@ export default function Footer() {
                 <li key={item.title}>
                   <a
                     href={`#/services/${item.slug}`}
-                    className="inline-flex items-center gap-2.5 py-1 text-sm leading-snug text-[#F3EFE8]/78 transition-colors hover:text-[#F3EFE8]"
+                    className="inline-flex min-h-11 items-center gap-2.5 py-2 text-sm leading-snug text-[#F3EFE8]/78 hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                   >
                     <Icon name={item.icon} className="h-3.5 w-3.5 shrink-0 text-[#F3EFE8]/85" />
                     <span>{item.title}</span>
@@ -245,7 +245,7 @@ export default function Footer() {
                 {areasColA.map((area) => (
                   <li key={area.slug}>
                     <a
-                      className="inline-flex items-center py-1 leading-snug transition-colors hover:text-[#F3EFE8]"
+                      className="inline-flex min-h-11 items-center py-2 leading-snug hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                       href={`#/areas/${area.slug}`}
                     >
                       {area.name}
@@ -257,7 +257,7 @@ export default function Footer() {
                 {areasColB.map((area) => (
                   <li key={area.slug}>
                     <a
-                      className="inline-flex items-center py-1 leading-snug transition-colors hover:text-[#F3EFE8]"
+                      className="inline-flex min-h-11 items-center py-2 leading-snug hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                       href={`#/areas/${area.slug}`}
                     >
                       {area.name}
@@ -278,7 +278,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center gap-2 py-1 text-sm leading-snug text-[#F3EFE8]/78 transition-colors hover:text-[#F3EFE8]"
+                    className="inline-flex min-h-11 items-center gap-2 py-2 text-sm leading-snug text-[#F3EFE8]/78 hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                   >
                     {link.label}
                   </a>
@@ -295,7 +295,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="group inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#F3EFE8]/30 px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[#F3EFE8] uppercase transition-colors hover:bg-[#F3EFE8] hover:text-[#1B221F]"
+              className="group inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#F3EFE8]/30 px-4 py-2 text-xs font-semibold tracking-[0.08em] text-[#F3EFE8] uppercase  hover:bg-[#F3EFE8] hover:text-[#1B221F]"
             >
               Back to top
               <Icon
@@ -325,9 +325,10 @@ export default function Footer() {
             aria-hidden="true"
             className={`${wordmarkClasses} absolute inset-0 bg-gradient-to-r from-[#F3EFE8]/50 via-[#F3EFE8]/82 to-[#F3EFE8] bg-clip-text text-transparent`}
             style={{
-              clipPath: painted ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
-              transition: `clip-path ${ROLLER_TRANSITION}`,
-              willChange: reducedMotion ? 'auto' : 'clip-path',
+              transform: painted ? 'scaleX(1)' : 'scaleX(0)',
+              transformOrigin: 'left center',
+              transition: `transform ${ROLLER_TRANSITION}`,
+              willChange: reducedMotion ? 'auto' : 'transform',
             }}
           >
             {footer.wordmark}

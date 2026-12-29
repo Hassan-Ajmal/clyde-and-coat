@@ -9,7 +9,7 @@ const styles = {
 }
 
 export default function Button({ href, variant = 'primary', className = '', children, ...props }) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-btn px-5 py-3 text-sm font-semibold transition-colors ${styles[variant]} ${className}`
+  const classes = `inline-flex items-center justify-center gap-2 rounded-btn px-5 py-3 text-sm font-semibold  ${styles[variant]} ${className}`
   if (href) {
     return (
       <a href={href} className={classes} {...props}>

@@ -74,13 +74,13 @@ export default function IntroCurtain() {
           Glasgow &middot; Est. Craft
         </p>
 
-        <h1
+        <p
           className="intro-fade-up mt-5 font-sans text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.03em] text-[#F3EFE8]"
           style={{ animationDelay: '90ms' }}
         >
           Clyde{' '}
           <span className="font-display font-medium text-[#F3EFE8] italic">&amp; Coat</span>
-        </h1>
+        </p>
 
         <span
           aria-hidden="true"
@@ -94,7 +94,7 @@ export default function IntroCurtain() {
           event.stopPropagation()
           dismiss()
         }}
-        className="absolute right-6 bottom-6 inline-flex min-h-11 items-center rounded-full border border-[#F3EFE8]/30 px-4 text-xs font-semibold tracking-[0.12em] text-[#F3EFE8]/85 uppercase transition-colors hover:bg-[#F3EFE8] hover:text-[#1E2723] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
+        className="absolute right-6 bottom-6 inline-flex min-h-11 items-center rounded-full border border-[#F3EFE8]/30 px-4 text-xs font-semibold tracking-[0.12em] text-[#F3EFE8]/85 uppercase  hover:bg-[#F3EFE8] hover:text-[#1E2723] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
       >
         Skip
       </button>

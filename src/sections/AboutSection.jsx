@@ -105,7 +105,7 @@ export default function AboutSection() {
               aria-expanded={expanded}
               aria-controls="about-more-copy"
               onClick={() => setExpanded((prev) => !prev)}
-              className="group mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#1B221F]/22 px-5 py-2 text-sm font-semibold tracking-[0.01em] text-[#1B221F] transition-colors hover:border-[#1B221F] hover:bg-[#1E2723] hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
+              className="group mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#1B221F]/22 px-5 py-2 text-sm font-semibold tracking-[0.01em] text-[#1B221F]  hover:border-[#1B221F] hover:bg-[#1E2723] hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
             >
               <span>{expanded ? about.readLessLabel : about.readMoreLabel}</span>
               <Icon

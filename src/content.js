@@ -37,6 +37,10 @@ export const navLinks = [
   { label: 'Contact', href: '#/contact' },
 ]
 
+export const accessibilityLabels = {
+  skipToMain: 'Skip to main content',
+}
+
 export const quoteCta = { label: 'Get a free quote', href: '#/contact' }
 
 export const mobileBar = {
@@ -65,6 +69,8 @@ export const hero = {
 
 export const photoMarquee = {
   label: 'Decorating services',
+  pauseLabel: 'Pause moving services',
+  resumeLabel: 'Resume moving services',
   image: marqueeImage,
   imageAlt:
     'Freshly decorated Glasgow sandstone tenement bay-window room with deep teal woodwork, warm sand walls, ornate cornicing, canvas dust sheets and wooden stepladder',
@@ -242,6 +248,8 @@ export const process = {
   mergedLabel: 'Your finished space',
   mergedLabelItalic: 'space',
   marqueeWord: 'CLYDE & COAT',
+  pauseMarqueeLabel: 'Pause moving wordmark',
+  resumeMarqueeLabel: 'Resume moving wordmark',
   accordion: [
     {
       number: '01',
@@ -383,6 +391,8 @@ export const recentWork = {
 
 export const areas = {
   id: 'areas', eyebrow: 'Areas we cover', heading: 'Glasgow and the surrounding towns',
+  pauseMarqueeLabel: 'Pause moving areas',
+  resumeMarqueeLabel: 'Resume moving areas',
   sub: 'If you are nearby and do not see your area listed, get in touch and we will let you know.',
   items: [
     { slug: 'west-end', name: 'West End', summary: 'Painting and decorating for West End homes and working spaces.' },
@@ -467,6 +477,12 @@ export const contact = {
   talkLabel: 'Prefer to talk?',
   // Front-end only form. Opens pre-filled mailto to dummy email on submit.
   formAction: '',
+  validation: {
+    name: 'Enter a name between 2 and 80 characters.',
+    phone: 'Enter a valid phone number with 7 to 15 digits.',
+    email: 'Enter a valid email address or leave the field blank.',
+    message: 'Enter a message between 10 and 1000 characters.',
+  },
   services: [
     'Domestic Painters',
     'Commercial Painters',
@@ -479,6 +495,14 @@ export const contact = {
     'Plumbing',
     'Something else',
   ],
+}
+
+export const notFound = {
+  eyebrow: 'Page not found',
+  heading: "We couldn't find that page.",
+  sub: 'Browse our services or return home.',
+  homeLabel: 'Home',
+  servicesLabel: 'Services',
 }
 
 export const footer = {

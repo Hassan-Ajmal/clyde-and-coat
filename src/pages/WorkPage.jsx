@@ -20,6 +20,7 @@ const workImages = {
 export function WorkPage() {
   return (
     <Section
+      headingAs="h1"
       eyebrow="Recent work"
       heading={<>Rooms and spaces across <span className="heading-accent">Glasgow</span></>}
       sub="A selection of decorating examples and project details."

@@ -40,7 +40,7 @@ export function AreaDetailPage({ area }) {
               <A href="#/">Home</A> / <A href="#/areas">Areas</A> / {area.name}
             </Breadcrumb>
             <p className="eyebrow mb-4">Service area</p>
-            <h1 className="heading-section font-semibold">
+            <h1 tabIndex={-1} className="heading-section font-semibold">
               Painting and decorating in <span className="heading-accent">{area.name}</span>
             </h1>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">{area.summary}</p>
@@ -70,7 +70,7 @@ export function AreaDetailPage({ area }) {
         </div>
         <A
           href="#/contact"
-          className="mt-9 min-h-12 rounded-btn bg-accent px-5 font-semibold text-paper transition-colors hover:bg-[#4C5F55]"
+          className="mt-9 min-h-12 rounded-btn bg-accent px-5 font-semibold text-paper  hover:bg-[#4C5F55]"
         >
           Request a quote &rarr;
         </A>

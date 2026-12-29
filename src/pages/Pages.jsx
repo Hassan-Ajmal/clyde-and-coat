@@ -18,7 +18,7 @@ export function ServicesPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <p className="eyebrow mb-4">What we do</p>
-            <h1 className="heading-section font-semibold">
+            <h1 tabIndex={-1} className="heading-section font-semibold">
               Services for homes and <span className="heading-accent">working spaces</span>
             </h1>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">
@@ -58,7 +58,7 @@ export function AreasPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <p className="eyebrow mb-4">Areas we cover</p>
-            <h1 className="heading-section font-semibold">
+            <h1 tabIndex={-1} className="heading-section font-semibold">
               Glasgow and <span className="heading-accent">nearby towns</span>
             </h1>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">
@@ -98,7 +98,7 @@ export function FaqPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <p className="eyebrow mb-4">{faq.eyebrow}</p>
-            <h1 className="heading-section font-semibold">
+            <h1 tabIndex={-1} className="heading-section font-semibold">
               Frequently asked <span className="heading-accent">questions</span>
             </h1>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">
@@ -139,7 +139,7 @@ export function ContactPage({ children }) {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <p className="eyebrow mb-4">Contact</p>
-            <h1 className="heading-section font-semibold">
+            <h1 tabIndex={-1} className="heading-section font-semibold">
               Let’s talk about <span className="heading-accent">your project</span>
             </h1>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">

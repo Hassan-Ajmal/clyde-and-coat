@@ -7,10 +7,18 @@ export function getRoute(hash = window.location.hash) {
   const path = hash.startsWith('#/') ? hash.slice(1) : '/'
   const parts = path.split('/').filter(Boolean)
   if (!parts.length) return { type: 'home' }
-  if (parts[0] === 'services') return parts[1] ? { type: 'service', slug: parts[1] } : { type: 'services' }
-  if (parts[0] === 'areas') return parts[1] ? { type: 'area', slug: parts[1] } : { type: 'areas' }
-  if (['work', 'faq', 'contact'].includes(parts[0])) return { type: parts[0] }
-  return { type: 'home' }
+  if (parts[0] === 'services') {
+    if (parts.length > 2) return { type: 'not-found' }
+    return parts[1] ? { type: 'service', slug: parts[1] } : { type: 'services' }
+  }
+  if (parts[0] === 'areas') {
+    if (parts.length > 2) return { type: 'not-found' }
+    return parts[1] ? { type: 'area', slug: parts[1] } : { type: 'areas' }
+  }
+  if (['work', 'faq', 'contact'].includes(parts[0])) {
+    return parts.length === 1 ? { type: parts[0] } : { type: 'not-found' }
+  }
+  return { type: 'not-found' }
 }
 
 export function useHashRoute() {
@@ -22,7 +30,7 @@ export function useHashRoute() {
         requestAnimationFrame(() => {
           const el = document.getElementById(next.section)
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth' })
+            el.scrollIntoView()
           }
         })
         return

@@ -5,7 +5,7 @@ import Icon from '../components/ui/Icon.jsx'
 import Reveal from '../components/Reveal.jsx'
 
 const inputBase =
-  'h-12 w-full rounded-xl bg-[#FAF7F2] pl-11 pr-4 text-sm text-[#1B221F] outline-none placeholder:text-[#1B221F]/70 transition-shadow focus:ring-2 focus:ring-[#F3EFE8]/70'
+  'h-12 w-full rounded-xl bg-[#FAF7F2] pl-11 pr-4 text-sm text-[#1B221F] placeholder:text-[#1B221F]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]'
 
 const initialForm = {
   name: '',
@@ -19,14 +19,14 @@ const initialForm = {
 
 export default function Contact() {
   const [form, setForm] = useState(initialForm)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(null)
   const [submitted, setSubmitted] = useState(false)
   const [copied, setCopied] = useState(false)
 
   function updateField(e) {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
-    if (error) setError('')
+    if (error) setError(null)
   }
 
   function buildSummary() {
@@ -54,20 +54,25 @@ export default function Contact() {
     const phonePattern = /^\+?[\d\s().-]+$/
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+    const invalidField = (field, message) => {
+      setError({ field, message })
+      document.getElementById(`quote-${field}`)?.focus()
+    }
+
     if (name.length < 2 || name.length > 80) {
-      setError('Enter a name between 2 and 80 characters.')
+      invalidField('name', contact.validation.name)
       return
     }
     if (!phonePattern.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
-      setError('Enter a valid phone number with 7 to 15 digits.')
+      invalidField('phone', contact.validation.phone)
       return
     }
     if (email && (email.length > 254 || !emailPattern.test(email))) {
-      setError('Enter a valid email address or leave the field blank.')
+      invalidField('email', contact.validation.email)
       return
     }
     if (message.length < 10 || message.length > 1000) {
-      setError('Enter a message between 10 and 1000 characters.')
+      invalidField('message', contact.validation.message)
       return
     }
 
@@ -75,7 +80,7 @@ export default function Contact() {
     const body = encodeURIComponent(buildSummary())
     const mailtoHref = `mailto:${business.email}?subject=${subject}&body=${body}`
 
-    setError('')
+    setError(null)
     setSubmitted(true)
     setCopied(false)
     window.location.href = mailtoHref
@@ -128,7 +133,7 @@ export default function Contact() {
                 href={business.phoneHref}
                 className="group mt-4 inline-flex min-h-12 items-center gap-4 text-[#F3EFE8] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3EFE8]"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F3EFE8]/35 transition-colors group-hover:bg-[#F3EFE8] group-hover:text-[#1B221F]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F3EFE8]/35  group-hover:bg-[#F3EFE8] group-hover:text-[#1B221F]">
                   <Icon name="Phone" className="h-5 w-5" />
                 </span>
                 <span className="font-sans text-xl font-semibold tracking-[-0.01em] tabular-nums sm:text-2xl">
@@ -144,7 +149,7 @@ export default function Contact() {
           {/* Right column: solid warm ivory inputs */}
           <Reveal as="div" delay={100} className="lg:col-span-7">
             {submitted ? (
-              <div className="rounded-[24px] border border-[#F3EFE8]/22 bg-[#F3EFE8]/10 p-8 sm:p-10">
+              <div role="status" className="rounded-[24px] border border-[#F3EFE8]/22 bg-[#F3EFE8]/10 p-8 sm:p-10">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F3EFE8] text-[#1B221F]">
                   <Icon name="Check" className="h-6 w-6" />
                 </div>
@@ -165,7 +170,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F3EFE8] px-5 py-2.5 text-sm font-semibold text-[#1E2723] transition-colors hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F3EFE8] px-5 py-2.5 text-sm font-semibold text-[#1E2723]  hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                   >
                     <Icon name={copied ? 'Check' : 'Copy'} className="h-4 w-4" />
                     {copied ? 'Summary copied' : 'Copy quote summary'}
@@ -173,7 +178,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#F3EFE8]/35 px-5 py-2.5 text-sm font-semibold text-[#F3EFE8] transition-colors hover:border-[#F3EFE8]/70"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#F3EFE8]/35 px-5 py-2.5 text-sm font-semibold text-[#F3EFE8]  hover:border-[#F3EFE8]/70"
                   >
                     Edit details
                   </button>
@@ -202,6 +207,9 @@ export default function Contact() {
                     />
                     <input
                       id="quote-name"
+                      autoComplete="name"
+                      aria-invalid={error?.field === 'name'}
+                      aria-describedby={error?.field === 'name' ? 'quote-form-error' : undefined}
                       name="name"
                       type="text"
                       required
@@ -225,6 +233,9 @@ export default function Contact() {
                     />
                     <input
                       id="quote-phone"
+                      autoComplete="tel"
+                      aria-invalid={error?.field === 'phone'}
+                      aria-describedby={error?.field === 'phone' ? 'quote-form-error' : undefined}
                       name="phone"
                       type="tel"
                       required
@@ -248,6 +259,9 @@ export default function Contact() {
                     />
                     <input
                       id="quote-email"
+                      autoComplete="email"
+                      aria-invalid={error?.field === 'email'}
+                      aria-describedby={error?.field === 'email' ? 'quote-form-error' : undefined}
                       name="email"
                       type="email"
                       maxLength={254}
@@ -270,6 +284,7 @@ export default function Contact() {
                     />
                     <input
                       id="quote-area"
+                      autoComplete="postal-code"
                       name="area"
                       type="text"
                       maxLength={80}
@@ -321,6 +336,8 @@ export default function Contact() {
                     />
                     <textarea
                       id="quote-message"
+                      aria-invalid={error?.field === 'message'}
+                      aria-describedby={error?.field === 'message' ? 'quote-form-error' : undefined}
                       name="message"
                       rows="4"
                       required
@@ -328,21 +345,21 @@ export default function Contact() {
                       value={form.message}
                       onChange={updateField}
                       placeholder="Tell us what needs doing, rooms or surfaces, and any timing that matters…"
-                      className="w-full rounded-xl bg-[#FAF7F2] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#1B221F] outline-none placeholder:text-[#1B221F]/70 transition-shadow focus:ring-2 focus:ring-[#F3EFE8]/70"
+                      className="w-full rounded-xl bg-[#FAF7F2] pt-3.5 pr-4 pb-3.5 pl-11 text-sm text-[#1B221F] placeholder:text-[#1B221F]/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-sm font-medium text-[#F3EFE8] sm:col-span-2">
-                    {error}
+                  <p id="quote-form-error" role="alert" className="text-sm font-medium text-[#F3EFE8] sm:col-span-2">
+                    {error.message}
                   </p>
                 )}
 
                 <div className="pt-2 sm:col-span-2">
                   <button
                     type="submit"
-                    className="group inline-flex min-h-14 w-full items-center justify-center gap-3.5 rounded-full bg-[#F3EFE8] py-2 pr-7 pl-2 text-sm font-semibold tracking-[0.01em] text-[#1E2723] transition-colors hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8] sm:w-auto"
+                    className="group inline-flex min-h-14 w-full items-center justify-center gap-3.5 rounded-full bg-[#F3EFE8] py-2 pr-7 pl-2 text-sm font-semibold tracking-[0.01em] text-[#1E2723]  hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8] sm:w-auto"
                   >
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F3EFE8] text-[#1E2723] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45">
                       <Icon name="ArrowUpRight" className="h-4 w-4" />

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import Navbar from './sections/Navbar.jsx'
 import MobileContactBar from './components/MobileContactBar.jsx'
 import FloatingDock from './components/FloatingDock.jsx'
@@ -23,21 +24,44 @@ import { AreaDetailPage } from './pages/AreaDetailPage.jsx'
 import { WorkPage } from './pages/WorkPage.jsx'
 import { FaqPage } from './pages/FaqPage.jsx'
 import { ContactPage } from './pages/ContactPage.jsx'
+import { NotFound } from './pages/pageUtils.jsx'
 
-function RouteView() {
-  const route = useHashRoute()
+function RouteView({ route }) {
   if (route.type === 'home') return <HomePage><Hero /><PhotoMarquee /><BentoServices /><AboutSection /><SpacesSection /><ProcessSection /><WhyChooseUs /><RecentWorkSection /><AreasFaqSection /><Contact /></HomePage>
   if (route.type === 'services') return <ServicesPage />
-  if (route.type === 'service') return <ServiceDetailPage service={services.items.find(x => x.slug === route.slug)} />
+  if (route.type === 'service') {
+    const service = services.items.find((item) => item.slug === route.slug)
+    return service ? <ServiceDetailPage service={service} /> : <NotFound />
+  }
   if (route.type === 'areas') return <AreasPage />
-  if (route.type === 'area') return <AreaDetailPage area={areas.items.find(x => x.slug === route.slug)} />
+  if (route.type === 'area') {
+    const area = areas.items.find((item) => item.slug === route.slug)
+    return area ? <AreaDetailPage area={area} /> : <NotFound />
+  }
   if (route.type === 'work') return <WorkPage />
   if (route.type === 'faq') return <FaqPage />
   if (route.type === 'contact') return <ContactPage><Contact /></ContactPage>
-  return null
+  return <NotFound />
 }
 
 export default function App() {
-  return <><IntroCurtain /><Navbar /><main className="overflow-x-clip"><RouteView /></main><Footer /><FloatingDock /><MobileContactBar /></>
+  const route = useHashRoute()
+  const routeKey = `${route.type}:${route.slug || ''}`
+  const previousRouteKey = useRef(routeKey)
+
+  useEffect(() => {
+    if (previousRouteKey.current === routeKey) return
+    previousRouteKey.current = routeKey
+
+    const target = route.section
+      ? document.getElementById(route.section)
+      : document.querySelector('#main-content h1')
+    if (target && !target.hasAttribute('tabindex') && !target.matches('a, button, input, select, textarea')) {
+      target.setAttribute('tabindex', '-1')
+    }
+    target?.focus({ preventScroll: true })
+  }, [routeKey, route.section])
+
+  return <><IntroCurtain /><Navbar /><main id="main-content" tabIndex={-1} className="overflow-x-clip"><RouteView route={route} /></main><Footer /><FloatingDock /><MobileContactBar /></>
 }
 

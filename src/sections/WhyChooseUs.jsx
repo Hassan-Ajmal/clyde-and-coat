@@ -24,7 +24,7 @@ export default function WhyChooseUs() {
 
           <a
             href={features.ctaHref}
-            className="group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-[#5E7368] px-6 text-sm font-semibold tracking-[0.01em] text-[#F3EFE8] transition-colors hover:bg-[#4C5F55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
+            className="group inline-flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-[#5E7368] px-6 text-sm font-semibold tracking-[0.01em] text-[#F3EFE8]  hover:bg-[#4C5F55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
           >
             <span>{features.ctaLabel}</span>
             <Icon

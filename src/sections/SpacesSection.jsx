@@ -73,21 +73,20 @@ export default function SpacesSection() {
                     {row.text}
                   </p>
 
-                  {isOpen && (
-                    <p
-                      id={`spaces-more-${row.id}`}
-                      className="mt-4 max-w-xl text-base leading-[1.65] text-[#1B221F]/72"
-                    >
-                      {row.moreText}
-                    </p>
-                  )}
+                  <p
+                    id={`spaces-more-${row.id}`}
+                    hidden={!isOpen}
+                    className="mt-4 max-w-xl text-base leading-[1.65] text-[#1B221F]/72"
+                  >
+                    {row.moreText}
+                  </p>
 
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`spaces-more-${row.id}`}
                     onClick={() => toggleRow(row.id)}
-                    className="group mt-6 inline-flex h-12 items-center gap-2.5 rounded-full border border-[#1B221F]/22 px-6 text-sm font-semibold tracking-[0.01em] text-[#1B221F] transition-colors hover:border-[#1B221F] hover:bg-[#1E2723] hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
+                    className="group mt-6 inline-flex h-12 items-center gap-2.5 rounded-full border border-[#1B221F]/22 px-6 text-sm font-semibold tracking-[0.01em] text-[#1B221F]  hover:border-[#1B221F] hover:bg-[#1E2723] hover:text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
                   >
                     <span>
                       {isOpen ? spaces.readLessLabel : spaces.readMoreLabel}
@@ -113,7 +112,7 @@ export default function SpacesSection() {
               key={portal.title}
               href={portal.href}
               delay={index * 70}
-              className="group editorial-card-lift flex min-h-[220px] flex-col justify-between rounded-[28px] border border-[#F3EFE8]/18 bg-[#1E2723] p-8 text-[#F3EFE8] transition-colors hover:bg-[#1E2723]/92 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3EFE8] md:p-10"
+              className="group editorial-card-lift flex min-h-[220px] flex-col justify-between rounded-[28px] border border-[#F3EFE8]/18 bg-[#1E2723] p-8 text-[#F3EFE8]  hover:bg-[#1E2723]/92 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3EFE8] md:p-10"
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="eyebrow eyebrow-light">{portal.eyebrow}</p>

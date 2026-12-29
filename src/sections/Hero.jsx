@@ -19,19 +19,19 @@ export default function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           <div className="lg:col-span-7">
             <Reveal as="p" className="eyebrow mb-6" y={12}>{hero.eyebrow}</Reveal>
-            <Reveal as="h1" delay={65} y={12} className="heading-hero font-bold text-balance text-[#1B221F]">
+            <Reveal as="h1" tabIndex={-1} delay={65} y={12} className="heading-hero font-bold text-balance text-[#1B221F]">
               {headingStart}<span className="heading-accent">{hero.headingItalic}</span>{headingEnd}
             </Reveal>
             <span aria-hidden="true" className="mt-8 block h-px w-20 bg-line" />
             <Reveal as="p" delay={130} y={12} className="mt-7 max-w-xl text-base leading-[1.65] text-muted sm:text-[1.0625rem]">{hero.sub}</Reveal>
             <Reveal delay={195} y={12} className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-              <a href={hero.primaryCta.href} className="group inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#5E7368] py-1.5 pr-6 pl-1.5 text-sm font-semibold tracking-[0.01em] text-[#F3EFE8] transition-colors hover:bg-[#4C5F55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]">
+              <a href={hero.primaryCta.href} className="group inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#5E7368] py-1.5 pr-6 pl-1.5 text-sm font-semibold tracking-[0.01em] text-[#F3EFE8]  hover:bg-[#4C5F55] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3EFE8] text-[#1B221F] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:rotate-45"><Icon name="ArrowUpRight" className="h-4 w-4" /></span>
                 <span>{hero.primaryCta.label}</span>
               </a>
-              <a href={hero.exploreCta.href} className="group inline-flex min-h-12 w-fit items-center gap-3 text-sm font-semibold tracking-[0.01em] text-[#1B221F] transition-colors hover:text-[#1B221F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B221F]">
+              <a href={hero.exploreCta.href} className="group inline-flex min-h-12 w-fit items-center gap-3 text-sm font-semibold tracking-[0.01em] text-[#1B221F]  hover:text-[#1B221F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B221F]">
                 <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-line bg-surface">{hero.image && <img src={hero.image} alt="" width="44" height="44" decoding="async" className="h-full w-full object-cover object-center transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:scale-110" />}</span>
-                <span className="inline-flex items-center gap-1 border-b border-transparent pb-0.5 transition-colors group-hover:border-[#5E7368]">{hero.exploreCta.label}<Icon name="ArrowUpRight" className="h-4 w-4 text-[#1B221F] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+                <span className="inline-flex items-center gap-1 border-b border-transparent pb-0.5  group-hover:border-[#5E7368]">{hero.exploreCta.label}<Icon name="ArrowUpRight" className="h-4 w-4 text-[#1B221F] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
               </a>
             </Reveal>
             <ul className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-6 text-[13px] font-medium tracking-[0.01em] text-muted">

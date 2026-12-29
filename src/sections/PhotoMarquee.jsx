@@ -1,13 +1,24 @@
+import { useState } from 'react'
 import { photoMarquee } from '../content.js'
 import Reveal from '../components/Reveal.jsx'
 
 export default function PhotoMarquee() {
+  const [paused, setPaused] = useState(false)
   return (
     <section
       aria-label={photoMarquee.label}
       className="w-full bg-paper px-3 py-6 md:px-6 md:py-10"
     >
       <Reveal className="image-reveal relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#1E2723] md:aspect-[21/9]">
+        <button
+          type="button"
+          aria-label={paused ? photoMarquee.resumeLabel : photoMarquee.pauseLabel}
+          aria-pressed={paused}
+          onClick={() => setPaused((value) => !value)}
+          className="absolute top-4 right-4 z-20 inline-flex min-h-11 items-center rounded-full border border-[#F3EFE8]/55 bg-[#1E2723]/80 px-4 text-xs font-semibold text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8] motion-reduce:hidden"
+        >
+          {paused ? photoMarquee.resumeLabel : photoMarquee.pauseLabel}
+        </button>
         <img
           src={photoMarquee.image}
           alt={photoMarquee.imageAlt}
@@ -27,7 +38,7 @@ export default function PhotoMarquee() {
         {/* Seamless scrolling marquee band */}
         <div className="marquee-viewport absolute inset-0 flex items-center">
           <div
-            className="marquee-track items-center"
+            className={`marquee-track items-center ${paused ? 'is-paused' : ''}`}
             style={{ '--marquee-duration': '28s' }}
           >
             {[0, 1].map((copyIndex) => (

@@ -39,8 +39,7 @@ export default function BentoServices() {
                 key={card.title}
                 delay={index * 70}
                 y={18}
-                tabIndex={0}
-                className="group editorial-card-lift relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#F3EFE8]/18 bg-[#FAF7F2]5 outline-none focus-visible:ring-2 focus-visible:ring-[#F3EFE8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1B221F]"
+                className="group editorial-card-lift relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-[#F3EFE8]/18 bg-[#FAF7F2]5"
               >
                 {/* Full-bleed photo or clean architectural placeholder surface */}
                 {imageSrc ? (
@@ -114,7 +113,7 @@ export default function BentoServices() {
                 <p className="text-sm leading-relaxed text-[#1B221F]/80">{card.text}</p>
                 <a
                   href={card.href}
-                  className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#1E2723] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#F3EFE8] uppercase transition-colors hover:bg-[#1E2723]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
+                  className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#1E2723] px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#F3EFE8] uppercase  hover:bg-[#1E2723]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
                 >
                   {bentoServices.readMoreLabel}
                   <Icon name="ArrowRight" className="h-3.5 w-3.5" />
@@ -197,7 +196,7 @@ export default function BentoServices() {
               </h3>
               <a
                 href={bentoServices.mapCard.ctaHref}
-                className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#1B221F]/80 uppercase transition-colors hover:text-[#1B221F]"
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold tracking-[0.06em] text-[#1B221F]/80 uppercase  hover:text-[#1B221F]"
               >
                 {bentoServices.mapCard.ctaLabel}
                 <Icon name="ArrowRight" className="h-3.5 w-3.5" />
@@ -213,7 +212,7 @@ export default function BentoServices() {
             aria-expanded={showAll}
             aria-controls="all-services-list"
             onClick={() => setShowAll((prev) => !prev)}
-            className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[#F3EFE8]/40 px-7 py-3 text-sm font-semibold tracking-[0.02em] text-[#F3EFE8] transition-colors hover:bg-[#F3EFE8] hover:text-[#1B221F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
+            className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[#F3EFE8]/40 px-7 py-3 text-sm font-semibold tracking-[0.02em] text-[#F3EFE8]  hover:bg-[#F3EFE8] hover:text-[#1B221F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
           >
             <span>
               {showAll ? bentoServices.hideServicesLabel : bentoServices.allServicesLabel}
@@ -228,11 +227,11 @@ export default function BentoServices() {
         </div>
 
         {/* Expandable full 9-service list */}
-        {showAll && (
-          <div
-            id="all-services-list"
-            className="mt-10 border-t border-[#F3EFE8]/22 pt-10"
-          >
+        <div
+          id="all-services-list"
+          hidden={!showAll}
+          className="mt-10 border-t border-[#F3EFE8]/22 pt-10"
+        >
             <ul className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
               {services.items.map((item, idx) => (
                 <li key={item.title}>
@@ -260,8 +259,7 @@ export default function BentoServices() {
                 </li>
               ))}
             </ul>
-          </div>
-        )}
+        </div>
       </Container>
     </section>
   )

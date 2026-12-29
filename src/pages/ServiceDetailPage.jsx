@@ -38,7 +38,7 @@ export function ServiceDetailPage({ service }) {
               <A href="#/">Home</A> / <A href="#/services">Services</A> / {service.title}
             </Breadcrumb>
             <p className="eyebrow mb-4">Service</p>
-            <h1 className="heading-section font-semibold">
+            <h1 tabIndex={-1} className="heading-section font-semibold">
               {service.title} <span className="heading-accent">in Glasgow</span>
             </h1>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">{service.summary}</p>
@@ -72,7 +72,7 @@ export function ServiceDetailPage({ service }) {
             </ul>
             <A
               href="#/contact"
-              className="mt-8 min-h-12 rounded-btn bg-accent px-5 font-semibold text-paper transition-colors hover:bg-[#4C5F55]"
+              className="mt-8 min-h-12 rounded-btn bg-accent px-5 font-semibold text-paper  hover:bg-[#4C5F55]"
             >
               Ask for a written quote &rarr;
             </A>

@@ -72,7 +72,7 @@ function VennQuoteLink({ className = '', style }) {
       style={style}
       className={`group inline-flex min-h-12 items-center gap-3 rounded-full text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3EFE8] ${className}`}
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F3EFE8]/40 transition-colors duration-300 group-hover:bg-[#F3EFE8] group-hover:text-[#1B221F] group-focus-visible:bg-[#F3EFE8] group-focus-visible:text-[#1B221F]">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F3EFE8]/40  duration-300 group-hover:bg-[#F3EFE8] group-hover:text-[#1B221F] group-focus-visible:bg-[#F3EFE8] group-focus-visible:text-[#1B221F]">
         <Icon name="ArrowDown" className="h-5 w-5" />
       </span>
       <span className="text-sm font-semibold tracking-[0.01em]">{process.ctaLabel}</span>
@@ -222,6 +222,7 @@ function VennMergeBand() {
 
 export default function ProcessSection() {
   const [openIndex, setOpenIndex] = useState(0)
+  const [pausedMarquee, setPausedMarquee] = useState(false)
 
   function handleToggle(index) {
     setOpenIndex((prev) => (prev === index ? -1 : index))
@@ -254,7 +255,7 @@ export default function ProcessSection() {
 
               <a
                 href={process.ctaHref}
-                className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-[#F3EFE8] px-6 text-sm font-semibold tracking-[0.01em] text-[#1E2723] transition-colors hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
+                className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-[#F3EFE8] px-6 text-sm font-semibold tracking-[0.01em] text-[#1E2723]  hover:bg-[#F3EFE8]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8]"
               >
                 <span>{process.ctaLabel}</span>
                 <Icon
@@ -273,15 +274,16 @@ export default function ProcessSection() {
                 return (
                   <div
                     key={item.number}
-                    className="rounded-[20px] border border-[#F3EFE8]/20 bg-[#F3EFE8]/[0.03] transition-colors hover:border-[#F3EFE8]/35"
+                    className="rounded-[20px] border border-[#F3EFE8]/20 bg-[#F3EFE8]/[0.03]  hover:border-[#F3EFE8]/35"
                   >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => handleToggle(index)}
-                      className="flex min-h-12 w-full items-center justify-between gap-4 px-6 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8] sm:px-7 sm:py-5"
-                    >
+                    <h3 className="m-0">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => handleToggle(index)}
+                        className="flex min-h-12 w-full items-center justify-between gap-4 px-6 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8] sm:px-7 sm:py-5"
+                      >
                       <span className="flex items-baseline gap-4">
                         <span className="text-[11px] font-semibold tracking-[0.16em] text-[#F3EFE8]/55 tabular-nums">
                           {item.number}
@@ -299,19 +301,16 @@ export default function ProcessSection() {
                           }`}
                         />
                       </span>
-                    </button>
+                      </button>
+                    </h3>
 
                     <div
                       id={panelId}
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-editorial)] motion-reduce:transition-none ${
-                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                      }`}
+                      hidden={!isOpen}
                     >
-                      <div className="overflow-hidden">
-                        <p className="px-6 pb-6 pl-[3.65rem] text-sm leading-[1.65] text-[#F3EFE8]/72 sm:px-7 sm:pb-6 sm:pl-[3.9rem] sm:text-base">
-                          {item.text}
-                        </p>
-                      </div>
+                      <p className="px-6 pb-6 pl-[3.65rem] text-sm leading-[1.65] text-[#F3EFE8]/72 sm:px-7 sm:pb-6 sm:pl-[3.9rem] sm:text-base">
+                        {item.text}
+                      </p>
                     </div>
                   </div>
                 )
@@ -322,12 +321,19 @@ export default function ProcessSection() {
       </div>
 
       {/* 2. Middle Band — Ghosted Outlined Marquee */}
-      <div
-        aria-hidden="true"
-        className="marquee-viewport border-y border-[#F3EFE8]/15 py-6 md:py-8"
-      >
+      <div className="relative border-y border-[#F3EFE8]/15 py-6 md:py-8">
+        <button
+          type="button"
+          aria-label={pausedMarquee ? process.resumeMarqueeLabel : process.pauseMarqueeLabel}
+          aria-pressed={pausedMarquee}
+          onClick={() => setPausedMarquee((value) => !value)}
+          className="absolute top-2 right-4 z-10 inline-flex min-h-11 items-center rounded-full border border-[#F3EFE8]/45 bg-[#1E2723] px-3 text-xs font-semibold text-[#F3EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE8] motion-reduce:hidden"
+        >
+          {pausedMarquee ? process.resumeMarqueeLabel : process.pauseMarqueeLabel}
+        </button>
+        <div aria-hidden="true" className="marquee-viewport">
         <div
-          className="marquee-track items-center"
+          className={`marquee-track items-center ${pausedMarquee ? 'is-paused' : ''}`}
           style={{ '--marquee-duration': '32s' }}
         >
           {[0, 1].map((copyIndex) => (
@@ -354,6 +360,7 @@ export default function ProcessSection() {
               ))}
             </div>
           ))}
+        </div>
         </div>
       </div>
 

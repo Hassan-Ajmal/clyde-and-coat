@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+:where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 /*
   Design tokens â€” Clyde & Coat quiet-luxury three-color palette.
   Warm Alabaster (#F3EFE8), Deep Slate/Espresso (#1B221F / #1E2723), and Muted Glasgow Sage (#5E7368).
@@ -170,6 +175,10 @@ body {
   width: max-content;
   will-change: transform;
   animation: marquee-scroll var(--marquee-duration, 28s) linear infinite;
+}
+
+.marquee-track.is-paused {
+  animation-play-state: paused;
 }
 
 .marquee-viewport:hover .marquee-track,

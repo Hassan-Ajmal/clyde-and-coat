@@ -9,6 +9,7 @@ const [headingStart, headingEnd] = faq.heading.split(faq.headingItalic)
 
 export default function AreasFaqSection() {
   const [openIndex, setOpenIndex] = useState(0)
+  const [pausedAreas, setPausedAreas] = useState(false)
 
   function handleToggle(index) {
     setOpenIndex((prev) => (prev === index ? -1 : index))
@@ -16,18 +17,28 @@ export default function AreasFaqSection() {
 
   return (
     <section className="overflow-x-clip bg-[#F3EFE8] text-[#1B221F]">
+      <h2 className="sr-only">{areas.heading}</h2>
       {/* 1. Top Band — Mixed-Font Areas Marquee */}
       <div
         id={areas.id}
         className="scroll-mt-24 border-y border-[#1B221F]/15 py-10 md:py-14"
       >
-        <Container className="mb-6">
+        <Container className="mb-6 flex items-center justify-between gap-4">
           <Reveal as="p" className="eyebrow">{areas.eyebrow}</Reveal>
+          <button
+            type="button"
+            aria-label={pausedAreas ? areas.resumeMarqueeLabel : areas.pauseMarqueeLabel}
+            aria-pressed={pausedAreas}
+            onClick={() => setPausedAreas((value) => !value)}
+            className="inline-flex min-h-11 items-center rounded-full border border-[#1B221F]/35 px-3 text-xs font-semibold text-[#1B221F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F] motion-reduce:hidden"
+          >
+            <Icon name={pausedAreas ? 'Play' : 'Pause'} className="h-4 w-4" />
+          </button>
         </Container>
 
-        <div className="marquee-viewport w-full" aria-label={areas.heading}>
+        <div className="marquee-viewport w-full" aria-label={areas.heading} aria-hidden="true">
           <div
-            className="marquee-track items-center"
+            className={`marquee-track items-center ${pausedAreas ? 'is-paused' : ''}`}
             style={{ '--marquee-duration': '34s' }}
           >
             {[0, 1].map((copyIndex) => (
@@ -86,13 +97,14 @@ export default function AreasFaqSection() {
 
                 return (
                   <Reveal as="div" key={item.q} delay={index * 65} className="border-t border-[#1B221F]/18">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => handleToggle(index)}
-                      className="flex min-h-12 w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#1B221F]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
-                    >
+                    <h3 className="m-0">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => handleToggle(index)}
+                        className="flex min-h-12 w-full items-center justify-between gap-4 py-5 text-left hover:text-[#1B221F]/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B221F]"
+                      >
                       <span className="font-display text-[1.4rem] leading-snug font-semibold tracking-[-0.015em] text-[#1B221F] sm:text-[1.6rem]">
                         {item.q}
                       </span>
@@ -104,19 +116,16 @@ export default function AreasFaqSection() {
                           }`}
                         />
                       </span>
-                    </button>
+                      </button>
+                    </h3>
 
                     <div
                       id={panelId}
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[var(--ease-editorial)] motion-reduce:transition-none ${
-                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                      }`}
+                      hidden={!isOpen}
                     >
-                      <div className="overflow-hidden">
-                        <p className="max-w-2xl pb-6 text-sm leading-[1.65] text-[#1B221F]/72 sm:text-base">
-                          {item.a}
-                        </p>
-                      </div>
+                      <p className="max-w-2xl pb-6 text-sm leading-[1.65] text-[#1B221F]/72 sm:text-base">
+                        {item.a}
+                      </p>
                     </div>
                   </Reveal>
                 )
