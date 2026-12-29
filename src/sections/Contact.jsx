@@ -14,6 +14,7 @@ const initialForm = {
   area: '',
   service: contact.services[0],
   message: '',
+  website: '',
 }
 
 export default function Contact() {
@@ -43,8 +44,30 @@ export default function Contact() {
   function handleSubmit(e) {
     e.preventDefault()
 
-    if (!form.name.trim() || !form.phone.trim()) {
-      setError('Please enter your name and phone number.')
+    if (form.website.trim()) return
+
+    const name = form.name.trim()
+    const phone = form.phone.trim()
+    const email = form.email.trim()
+    const message = form.message.trim()
+    const phoneDigits = phone.replace(/\D/g, '')
+    const phonePattern = /^\+?[\d\s().-]+$/
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+    if (name.length < 2 || name.length > 80) {
+      setError('Enter a name between 2 and 80 characters.')
+      return
+    }
+    if (!phonePattern.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setError('Enter a valid phone number with 7 to 15 digits.')
+      return
+    }
+    if (email && (email.length > 254 || !emailPattern.test(email))) {
+      setError('Enter a valid email address or leave the field blank.')
+      return
+    }
+    if (message.length < 10 || message.length > 1000) {
+      setError('Enter a message between 10 and 1000 characters.')
       return
     }
 
@@ -158,6 +181,16 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <input
+                  type="text"
+                  name="website"
+                  value={form.website}
+                  onChange={updateField}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                />
                 <div>
                   <label htmlFor="quote-name" className="sr-only">
                     Full Name
@@ -172,6 +205,7 @@ export default function Contact() {
                       name="name"
                       type="text"
                       required
+                      maxLength={80}
                       value={form.name}
                       onChange={updateField}
                       placeholder="Full Name *"
@@ -194,6 +228,7 @@ export default function Contact() {
                       name="phone"
                       type="tel"
                       required
+                      maxLength={24}
                       value={form.phone}
                       onChange={updateField}
                       placeholder="Phone Number *"
@@ -215,6 +250,7 @@ export default function Contact() {
                       id="quote-email"
                       name="email"
                       type="email"
+                      maxLength={254}
                       value={form.email}
                       onChange={updateField}
                       placeholder="Email Address"
@@ -236,6 +272,7 @@ export default function Contact() {
                       id="quote-area"
                       name="area"
                       type="text"
+                      maxLength={80}
                       value={form.area}
                       onChange={updateField}
                       placeholder="Postcode / Area (e.g. G12)"
@@ -286,6 +323,8 @@ export default function Contact() {
                       id="quote-message"
                       name="message"
                       rows="4"
+                      required
+                      maxLength={1000}
                       value={form.message}
                       onChange={updateField}
                       placeholder="Tell us what needs doing, rooms or surfaces, and any timing that matters…"

@@ -235,10 +235,11 @@ export default function BentoServices() {
           >
             <ul className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
               {services.items.map((item, idx) => (
-                <li
-                  key={item.title}
-                  className="flex gap-4 border-b border-[#F3EFE8]/16 pb-6"
-                >
+                <li key={item.title}>
+                  <a
+                    href={`#/services/${item.slug}`}
+                    className="flex gap-4 border-b border-[#F3EFE8]/16 pb-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3EFE8]"
+                  >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#F3EFE8]/28 text-[#F3EFE8]">
                     <Icon name={item.icon} className="h-4 w-4" />
                   </span>
@@ -255,6 +256,7 @@ export default function BentoServices() {
                       {item.text}
                     </p>
                   </div>
+                  </a>
                 </li>
               ))}
             </ul>
